@@ -1,6 +1,7 @@
 import type { ImageMetadata } from 'astro';
 
-// Featured portfolio tiles (the visible grid)
+// Featured portfolio tiles (the visible grid): eight tiles, two rows of four.
+// Jeddah Development (gallery photo 25) stays in the View More gallery.
 import p1 from '../assets/images/portfolio/main/1-sl.png';
 import p2 from '../assets/images/portfolio/main/2-bl.png';
 import p3 from '../assets/images/portfolio/main/3-sl.png';
@@ -8,7 +9,6 @@ import p4 from '../assets/images/portfolio/main/4-rapk.png';
 import p5 from '../assets/images/portfolio/main/5-mon.png';
 import p6 from '../assets/images/portfolio/main/6-mon.png';
 import p7 from '../assets/images/portfolio/main/7-dyn.png';
-import p8 from '../assets/images/portfolio/main/8-fl.png';
 import p9 from '../assets/images/portfolio/29.jpg';
 
 export interface PortfolioTile {
@@ -32,7 +32,6 @@ export const portfolioTiles: PortfolioTile[] = [
   { image: p5, title: 'Montage Wadi Safar', subtitle: 'MIDP', galleryNumber: 14, credit: myWork },
   { image: p6, title: 'Montage Wadi Safar', subtitle: 'Utilities Cross Section', galleryNumber: 18, credit: myWork },
   { image: p7, title: 'Dynamo Script', subtitle: 'Piperun From Polylines', galleryNumber: 26, credit: myWork },
-  { image: p8, title: 'Jeddah Development', subtitle: 'Turn Images Into 3D', galleryNumber: 25, credit: myWork },
 ];
 
 // Full gallery (1..29) shown in the "View More" lightbox.
