@@ -880,48 +880,29 @@ html[data-doc-hidden] .soft-pulse {
 #home {
   min-block-size: 100svh;
 }
+.hero-title-part {
+  white-space: nowrap;
+}
+/* When the full title can't fit on one line, it breaks after
+   "BIM Coordinator" and the '&' is dropped. */
+.hero-title.is-wrapped .hero-title-amp {
+  display: none;
+}
+.hero-title.is-wrapped .hero-title-part {
+  display: block;
+}
+
+/* Proof strip: large screens only (from 1028px). */
 .hero-proof {
-  display: grid;
+  display: none;
   margin: 0;
   padding: 0;
   list-style: none;
   border-block: 1px solid var(--border-strong);
 }
-.hero-proof-item {
-  display: grid;
-  grid-template-columns: 8.6rem 1fr;
-  align-items: baseline;
-  gap: 0.75rem;
-  padding-block: 0.7rem;
-  text-align: start;
-}
-.hero-proof-item + .hero-proof-item {
-  border-block-start: 1px solid var(--border);
-}
-.hero-proof-value {
-  color: var(--text);
-  font-size: 1.15rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-}
-.hero-proof-label {
-  color: var(--text-muted);
-  font-size: 0.92rem;
-  line-height: 1.35;
-}
-.hero-scroll {
-  display: block;
-  margin-block: clamp(0.6rem, 2svh, 1.4rem);
-}
-@media (max-width: 339.98px) {
-  .hero-proof-item {
-    grid-template-columns: 1fr;
-    gap: 0.1rem;
-  }
-}
-@media (min-width: 768px) {
+@media (min-width: 1028px) {
   .hero-proof {
+    display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     padding-block: clamp(0.9rem, 2.2svh, 1.6rem);
   }
@@ -939,11 +920,17 @@ html[data-doc-hidden] .soft-pulse {
     border-inline-start: 1px solid var(--border-strong);
   }
   .hero-proof-value {
+    color: var(--text);
     font-size: clamp(1.3rem, 0.7rem + 1.3vw, 2.1rem);
+    font-weight: 700;
     line-height: 1.1;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
   }
   .hero-proof-label {
+    color: var(--text-muted);
     font-size: clamp(0.88rem, 0.8rem + 0.25vw, 1.05rem);
+    line-height: 1.35;
   }
 }
 

@@ -4,6 +4,10 @@ import { Icon } from 'astro-icon/components';
 import { site, hero } from '@data/site';
 import heroImg from '../../assets/Hero-PImg.png';
 
+// The title's two halves; the '&' between them shows only while the title
+// fits on one line (see the script below).
+const [titleStart, titleEnd] = hero.title.split(' & ');
+
 const heroImageWidths = [212, 240, 320, 360, 424, 480, 640, 720, 848, 960, 1122];
 ---
 
@@ -16,7 +20,10 @@ const heroImageWidths = [212, 240, 320, 360, 424, 480, 640, 720, 848, 960, 1122]
   >
     <div class="hero-copy w-full max-w-[680px] 992:flex-1">
       <h1 class="hero-el hero-name font-heading">{hero.name}</h1>
-      <p class="hero-el hero-title text-gradient font-heading font-bold">{hero.title}</p>
+      <p class="hero-el hero-title text-gradient font-heading font-bold" data-hero-title>
+        <span class="hero-title-part" data-title-start>{titleStart}</span><span class="hero-title-amp">&nbsp;&amp;</span>
+        <span class="hero-title-part" data-title-end>{titleEnd}</span>
+      </p>
       <p
         class="hero-el hero-tagline mx-auto max-w-[650px] text-center text-base text-text-muted sm:text-lg 992:mx-0 992:text-start xl:text-2xl"
       >
@@ -87,3 +94,21 @@ const heroImageWidths = [212, 240, 320, 360, 424, 480, 640, 720, 848, 960, 1122]
     <Icon name="fa6-solid:chevron-down" class="h-6 w-6" aria-hidden="true" />
   </a>
 </section>
+
+<script>
+  // When the whole title (with its '&') can't fit on one line, set it as two
+  // lines without the '&'. The check always runs with the one-line form, so
+  // switching can't flip the result.
+  const title = document.querySelector<HTMLElement>('[data-hero-title]');
+  const start = title?.querySelector<HTMLElement>('[data-title-start]');
+  const end = title?.querySelector<HTMLElement>('[data-title-end]');
+  if (title && start && end) {
+    const update = () => {
+      title.classList.remove('is-wrapped');
+      title.classList.toggle('is-wrapped', end.offsetTop > start.offsetTop);
+    };
+    update();
+    new ResizeObserver(update).observe(title);
+    document.fonts?.ready.then(update);
+  }
+</script>
