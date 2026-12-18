@@ -52,6 +52,15 @@ const desktopLinks = navLinks.filter((l) => l.href !== '#contact' && l.href !== 
       >
         Get in Touch
       </a>
+      <!-- Small screens: the contact action stays in the bar as an icon. -->
+      <a
+        href="#contact"
+        class="neu-btn nav-cta-link grid h-10 w-10 place-items-center rounded-full text-primary-text lg:hidden"
+        aria-label="Get in touch"
+        title="Get in touch"
+      >
+        <Icon name="fa6-solid:envelope" class="h-4 w-4" aria-hidden="true" />
+      </a>
       <!-- Mobile menu toggle -->
       <button
         id="mobile-menu-btn"

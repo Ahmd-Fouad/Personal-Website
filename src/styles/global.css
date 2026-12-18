@@ -488,7 +488,7 @@
 
   .hero-title {
     margin-block-end: clamp(0.75rem, 2svh, 1.35rem);
-    font-size: clamp(1.05rem, 5.6cqi, 2.85rem);
+    font-size: clamp(1.2rem, 6.5cqi, 3rem);
     line-height: 1.12;
     letter-spacing: 0;
     max-inline-size: 100%;
@@ -877,11 +877,12 @@ html[data-doc-hidden] .soft-pulse {
 /* The name and animated role share the same container-relative scale on
    phones/tablets, with the primary heading held about 10% larger. This
    unlayered rule intentionally outranks the utility text-size classes. */
-@media (max-width: 991.98px) {
-  .hero-name {
-    font-size: clamp(1.15rem, 6.15cqi, 3rem);
-    line-height: 1.12;
-  }
+/* The name is the largest element in the hero (about 1.3x the role line)
+   at every width. This unlayered rule intentionally outranks the utility
+   text-size classes. */
+.hero-name {
+  font-size: clamp(1.6rem, 8.4cqi, 3.6rem);
+  line-height: 1.1;
 }
 
 @media (max-height: 760px) and (max-width: 991.98px) {
