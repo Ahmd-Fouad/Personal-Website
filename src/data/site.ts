@@ -54,8 +54,7 @@ export const socials: SocialLink[] = [
 
 export const hero = {
   greeting: site.name,
-  // Shown in full as static text (no typing animation) so the whole job title
-  // is always readable, including with reduced motion and on first paint.
+  headline: 'BIM Coordinator',
   headlines: ['BIM Coordinator', 'Infrastructure Engineer'],
   tagline:
     'Coordinating ISO 19650 BIM delivery for roads and wet and dry utilities, from contractor-side modelling and shop drawings to consultant-side oversight of RTA infrastructure projects.',

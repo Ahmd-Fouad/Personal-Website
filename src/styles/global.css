@@ -492,13 +492,8 @@
     line-height: 1.12;
     letter-spacing: 0;
     max-inline-size: 100%;
-    filter: drop-shadow(0 10px 28px color-mix(in oklab, var(--accent) 24%, transparent));
-  }
-
-  /* Full job title as static text: each part on its own line, never cut. */
-  .hero-title-part {
-    display: block;
     white-space: nowrap;
+    filter: drop-shadow(0 10px 28px color-mix(in oklab, var(--accent) 24%, transparent));
   }
 
   .hero-tagline {
@@ -584,6 +579,34 @@
     height: 100%;
     object-fit: cover;
     object-position: 50% 50%;
+  }
+
+  .typewriter-title {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: min(100%, calc(var(--typewriter-ch, 28) * 0.64em));
+    max-inline-size: 100%;
+    min-block-size: 1.12em;
+    vertical-align: bottom;
+    white-space: nowrap;
+  }
+
+  .typewriter-text {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .typewriter-cursor {
+    inline-size: max(2px, 0.08em);
+    block-size: 0.9em;
+    margin-inline-start: 0.08em;
+    border-radius: 999px;
+    background: currentColor;
+    opacity: 0.86;
+    transform: translateY(0.05em);
+    animation: caretBlink 1s steps(2, end) infinite;
   }
 
   .download-icon {
@@ -740,6 +763,10 @@
   }
 
   @media (min-width: 992px) {
+    .typewriter-title {
+      justify-content: flex-start;
+    }
+
     .hero-img-frame,
     .hero-img::after {
       border-radius: 2.45rem;
@@ -804,6 +831,10 @@
 @keyframes softPulse {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.65; }
+}
+@keyframes caretBlink {
+  0%, 48% { opacity: 0.86; }
+  49%, 100% { opacity: 0; }
 }
 @keyframes gallerySpin {
   to { transform: rotate(360deg); }
@@ -968,7 +999,7 @@ html.no-js [data-modal-overlay] {
   }
   .reveal { opacity: 1 !important; transform: none !important; }
   .hero-img { animation: none !important; opacity: 1 !important; transform: none !important; }
-  .floating, .floating-slow, .floating-reverse, .soft-pulse, .download-icon { animation: none !important; }
+  .floating, .floating-slow, .floating-reverse, .soft-pulse, .typewriter-cursor, .download-icon { animation: none !important; }
   .download-icon { transform: none !important; }
   .project-modal,
   .project-modal > .neu-card {
