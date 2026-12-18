@@ -665,8 +665,8 @@
     object-fit: cover;
   }
 
-  .modal-media--contain .modal-media-preview {
-    object-fit: contain;
+  .modal-media--stretch .modal-media-preview {
+    object-fit: fill;
   }
 
   .gallery-media-preview {

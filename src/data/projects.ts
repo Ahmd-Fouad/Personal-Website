@@ -20,8 +20,8 @@ export interface Project {
   title: string;
   modalTitle?: string; // when the modal heading differs from the card
   image: ImageMetadata;
-  /** Show the whole cover image in the detail popup instead of cropping it to fill. */
-  modalImageFit?: 'contain';
+  /** Stretch the whole cover image to fill the detail popup instead of cropping it. */
+  modalImageFit?: 'stretch';
   location: string;
   companyShort: string; // shown on the card
   company: string; // shown in the modal details
@@ -38,7 +38,7 @@ export const projects: Project[] = [
     title: 'Hessa Junction',
     modalTitle: 'R1121-PK01: Development of the Junction Between Al Khail Road and Hessa Street',
     image: r1121Pk01,
-    modalImageFit: 'contain',
+    modalImageFit: 'stretch',
     location: 'Dubai, UAE',
     companyShort: 'Parsons',
     company: 'Parsons Corporation',
@@ -58,7 +58,7 @@ export const projects: Project[] = [
     title: 'JVC Access',
     modalTitle: 'R1121-PK02: Development of Access to Jumeirah Village Circle from Hessa Street',
     image: r1121Pk02,
-    modalImageFit: 'contain',
+    modalImageFit: 'stretch',
     location: 'Dubai, UAE',
     companyShort: 'Parsons',
     company: 'Parsons Corporation',
