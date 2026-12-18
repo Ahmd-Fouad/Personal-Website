@@ -60,6 +60,18 @@ export const hero = {
     'Coordinating ISO 19650 BIM delivery for roads and wet & dry utilities — from contractor-side modelling and shop drawings on Aldar and Modon projects to consultant-side oversight of RTA projects in Dubai.',
 } as const;
 
+// Headline figures from the CV, shown as a drawing title block under the
+// road cross-section.
+export const titleBlock = {
+  record: [
+    { value: '500+', label: 'Clashes resolved before submission' },
+    { value: '300+', label: 'Shop drawings delivered' },
+    { value: '~35%', label: 'Less modelling time with Dynamo' },
+    { value: '10+', label: 'Infrastructure projects in the UAE & GCC' },
+  ],
+  now: { label: 'Now', value: 'Parsons · RTA', note: 'Consultant-side BIM oversight' },
+} as const;
+
 export const about = {
   paragraphs: [
     'I’m a BIM Coordinator and Infrastructure Engineer with 4+ years of experience delivering coordinated road and utility models across 10+ major infrastructure projects in the UAE and GCC, for clients including RTA and Aldar.',

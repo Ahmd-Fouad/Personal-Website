@@ -1,0 +1,104 @@
+---
+import CrossSection from '../ui/CrossSection.astro';
+import { titleBlock } from '@data/site';
+---
+
+<!-- Road cross-section with the utility corridor, then the CV's headline
+     figures set out like the title block of a drawing sheet. -->
+<section id="corridor" class="corridor relative" aria-label="Typical road cross-section and key figures">
+  <div class="corridor-xs">
+    <CrossSection />
+  </div>
+
+  <div class="container-x">
+    <dl class="title-block neu-card reveal">
+      {
+        titleBlock.record.map((item) => (
+          <div class="tb-cell">
+            <dt class="tb-label">{item.label}</dt>
+            <dd class="tb-value font-heading">{item.value}</dd>
+          </div>
+        ))
+      }
+      <div class="tb-cell tb-now">
+        <dt class="tb-label">{titleBlock.now.label}</dt>
+        <dd>
+          <span class="tb-now-value">{titleBlock.now.value}</span>
+          <span class="block text-sm text-text-muted">{titleBlock.now.note}</span>
+        </dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<style>
+  .corridor {
+    padding-block: clamp(1.5rem, 4svh, 2.5rem) var(--section-pad-bottom);
+  }
+  .corridor-xs {
+    border-top: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  /* Title block: label/value cells, ruled like the corner of a drawing sheet. */
+  .title-block {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-block-start: 0.5rem;
+    border-radius: 1.25rem;
+    overflow: hidden;
+  }
+  .tb-cell {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 0.45rem;
+    padding: 1rem 1.1rem 1.1rem;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .tb-cell:nth-child(2n) {
+    border-right: 0;
+  }
+  .tb-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1.45;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  .tb-value {
+    font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--accent-text);
+  }
+  .tb-now {
+    grid-column: 1 / -1;
+    flex-direction: column;
+    border-bottom: 0;
+  }
+  .tb-now-value {
+    display: block;
+    font-weight: 700;
+    font-size: 1.125rem;
+    color: var(--text);
+  }
+  @media (min-width: 992px) {
+    .title-block {
+      grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.25fr);
+    }
+    .tb-cell {
+      border-bottom: 0;
+    }
+    .tb-cell:nth-child(2n) {
+      border-right: 1px solid var(--border);
+    }
+    .tb-now {
+      grid-column: auto;
+      border-right: 0 !important;
+      justify-content: center;
+    }
+  }
+</style>

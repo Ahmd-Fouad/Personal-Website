@@ -42,6 +42,15 @@
   --shadow-dark: rgba(0, 0, 0, 0.6);
   --shadow-light: rgba(255, 255, 255, 0.045);
   --glow: rgba(198, 172, 143, 0.35);
+
+  /* Utility colour code for the road cross-section drawing. */
+  --u-sewer: #4cb874;
+  --u-storm: #33b9c6;
+  --u-water: #6aa6ff;
+  --u-irr: #a983f2;
+  --u-elec: #ff6b5b;
+  --u-tel: #ffa443;
+  --clash: #ff4f73;
 }
 
 /* ---- LIGHT THEME (soft-UI cream) ---- */
@@ -67,6 +76,14 @@
   --shadow-dark: rgba(94, 80, 63, 0.28);
   --shadow-light: rgba(255, 255, 255, 0.9);
   --glow: rgba(160, 127, 86, 0.3);
+
+  --u-sewer: #23864a;
+  --u-storm: #0a8792;
+  --u-water: #1a5fd0;
+  --u-irr: #7442c8;
+  --u-elec: #cc3326;
+  --u-tel: #c9650b;
+  --clash: #d3164a;
 }
 
 /* ---- Neumorphic shadow scale (theme-aware via the vars above) ---- */
@@ -976,7 +993,7 @@ html[data-doc-hidden] .soft-pulse {
 /* Progressive enhancement: when scripting is unavailable, expose the mobile
    navigation directly and remove inert modal affordances. Project cards render
    their detail content inside <noscript> blocks. */
-@media (max-width: 1023.98px) {
+@media (max-width: 767.98px) {
   html.no-js #mobile-menu {
     display: block;
   }

@@ -3,99 +3,158 @@ import { Icon } from 'astro-icon/components';
 import { videoSlides } from '@data/education';
 ---
 
-<div class="showreel-divider-before section-divider"></div>
-<section id="showreel" class="relative w-full bg-ink" aria-label="Project showreel">
-  <div id="video-track" class="scrollbar-none flex snap-x snap-mandatory overflow-x-auto scroll-smooth">
-    {
-      videoSlides.map((slide, index) => (
-        <figure class="video-slide relative w-full shrink-0 snap-center" data-video-slide>
-          {/* The frame keeps the videos' own 7:3 ratio, so nothing is cropped
-              and the native controls always sit inside the visible area. */}
-          <div class="video-frame relative mx-auto w-full overflow-hidden bg-ink">
-            {/* Source stays detached until the reel nears the viewport; then
-                only the cover frame (media fragment) is fetched. Playback
-                starts on click, never automatically. */}
-            <video
-              class="video-el absolute inset-0 h-full w-full object-contain"
-              playsinline
-              muted
-              preload="none"
-              aria-label={slide.title}
-              data-cover-time={slide.coverTime}
-            >
-              <source data-src={slide.src} type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
-            <button
-              type="button"
-              class="video-cover absolute inset-0 z-20 flex w-full flex-col items-center justify-center gap-3 text-cream"
-              data-video-play
-              aria-label={`Play video: ${slide.title}`}
-            >
-              <span class="video-play-btn grid h-16 w-16 place-items-center rounded-full bg-slate/80 text-primary shadow-lg transition-transform duration-300">
-                <Icon name="fa6-solid:play" class="h-6 w-6 ps-0.5" aria-hidden="true" />
-              </span>
-            </button>
-            <p
-              class="video-status absolute start-3 top-3 z-30 rounded-full bg-slate/80 px-3 py-1 text-xs font-semibold text-cream"
-              data-video-status
-              role="status"
-              hidden
-            >
-            </p>
-          </div>
-          <figcaption class="video-caption px-14 py-3 text-center text-cream">
-            <span class="block text-xs uppercase tracking-wider opacity-75">
-              Video {index + 1} of {videoSlides.length}
-            </span>
-            <span class="block font-semibold sm:text-lg">{slide.title}</span>
-            <span class="block text-sm opacity-80">{slide.subtitle}</span>
-          </figcaption>
-        </figure>
-      ))
-    }
-  </div>
+<section id="showreel" class="section-pad relative bg-bg-2/40" aria-labelledby="showreel-title">
+  <div class="section-divider absolute inset-x-0 top-0"></div>
+  <div class="container-x">
+    <header class="reel-head reveal">
+      <h2 id="showreel-title" class="section-heading font-heading text-4xl font-bold sm:text-5xl">
+        Project <span class="text-gradient">Showreel</span>
+      </h2>
+      <p class="reel-meta">{videoSlides.length} videos · walkthroughs and design animations</p>
+    </header>
 
-  <button
-    type="button"
-    id="video-prev"
-    class="video-nav absolute start-3 z-40 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-slate/70 text-primary transition-transform duration-300 hover:scale-105 hover:bg-slate"
-    aria-label="Previous video"
-  >
-    <Icon name="fa6-solid:chevron-left" class="h-4 w-4" aria-hidden="true" />
-  </button>
-  <button
-    type="button"
-    id="video-next"
-    class="video-nav absolute end-3 z-40 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-slate/70 text-primary transition-transform duration-300 hover:scale-105 hover:bg-slate"
-    aria-label="Next video"
-  >
-    <Icon name="fa6-solid:chevron-right" class="h-4 w-4" aria-hidden="true" />
-  </button>
+    <div class="reel reveal relative">
+      <div id="video-track" class="scrollbar-none flex snap-x snap-mandatory overflow-x-auto scroll-smooth">
+        {
+          videoSlides.map((slide, index) => (
+            <figure class="video-slide relative w-full shrink-0 snap-center" data-video-slide>
+              {/* The frame keeps the videos' own 7:3 ratio, so nothing is
+                  cropped and the native controls sit inside the frame. */}
+              <div class="video-frame relative w-full overflow-hidden bg-ink">
+                {/* Source stays detached until the reel nears the viewport;
+                    then only the cover frame (media fragment) is fetched.
+                    Playback starts on click, never automatically. */}
+                <video
+                  class="video-el absolute inset-0 h-full w-full object-contain"
+                  playsinline
+                  muted
+                  preload="none"
+                  aria-label={slide.title}
+                  data-cover-time={slide.coverTime}
+                >
+                  <source data-src={slide.src} type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
+                <button
+                  type="button"
+                  class="video-cover absolute inset-0 z-20 grid w-full place-items-center"
+                  data-video-play
+                  aria-label={`Play video: ${slide.title}`}
+                >
+                  <span class="reel-btn video-play-btn grid h-12 w-12 place-items-center sm:h-16 sm:w-16">
+                    <Icon name="fa6-solid:play" class="h-5 w-5 ps-0.5 sm:h-6 sm:w-6" aria-hidden="true" />
+                  </span>
+                </button>
+                <p
+                  class="video-status absolute start-3 top-3 z-30 rounded-md bg-ink/80 px-3 py-1 text-xs font-semibold text-cream"
+                  data-video-status
+                  role="status"
+                  hidden
+                >
+                </p>
+              </div>
+              <figcaption class="video-caption">
+                <span class="reel-count">
+                  Video {String(index + 1).padStart(2, '0')} / {String(videoSlides.length).padStart(2, '0')}
+                </span>
+                <span class="block font-semibold text-text sm:text-lg">{slide.title}</span>
+                <span class="block text-sm text-text-muted">{slide.subtitle}</span>
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+
+      <button
+        type="button"
+        id="video-prev"
+        class="reel-btn video-nav absolute start-2 z-40 grid h-9 w-9 sm:start-3 sm:h-10 sm:w-10 -translate-y-1/2 place-items-center"
+        aria-label="Previous video"
+      >
+        <Icon name="fa6-solid:chevron-left" class="h-4 w-4" aria-hidden="true" />
+      </button>
+      <button
+        type="button"
+        id="video-next"
+        class="reel-btn video-nav absolute end-2 z-40 grid h-9 w-9 sm:end-3 sm:h-10 sm:w-10 -translate-y-1/2 place-items-center"
+        aria-label="Next video"
+      >
+        <Icon name="fa6-solid:chevron-right" class="h-4 w-4" aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+  <div class="section-divider absolute inset-x-0 bottom-0"></div>
 </section>
-<div class="showreel-divider-after section-divider"></div>
 
 <style>
-  /* Videos are 2520×1080 (7:3). Capping the height keeps the reel compact on
-     wide screens while the width shrinks to match, so nothing is cropped. */
+  /* Heading on the left, a short factual note on the right, over a rule. */
+  .reel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    margin-block-end: var(--heading-gap);
+    padding-block-end: 1rem;
+    border-bottom: 1px solid var(--border-strong);
+  }
+  .reel-head .section-heading {
+    margin: 0;
+    text-align: start;
+  }
+  .reel-meta,
+  .reel-count {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  .reel-count {
+    display: block;
+    margin-block-end: 0.2rem;
+    color: var(--accent-text);
+  }
+
+  /* The reel is a container so the arrows can sit on the middle of the
+     7:3 frame (not the caption) at every width. */
+  .reel {
+    container-type: inline-size;
+  }
   .video-frame {
     aspect-ratio: 7 / 3;
-    max-inline-size: min(100%, calc(min(62vh, 560px) * 7 / 3));
+    border: 1px solid var(--border-strong);
+    border-radius: 1rem;
+    box-shadow: var(--nu-md);
   }
-  /* Arrows sit on the middle of the video frame (not the caption) and stay
-     clear of the native control bar along the bottom edge. */
   .video-nav {
-    top: calc(min(100vw, min(62vh, 560px) * 7 / 3) * 3 / 7 / 2);
+    top: calc(100cqi * 3 / 14);
+  }
+  .video-caption {
+    padding: 0.9rem 0.25rem 0;
+  }
+
+  /* Square-ish dark controls over the video, accent on hover. */
+  .reel-btn {
+    border: 1px solid rgba(234, 224, 213, 0.35);
+    border-radius: 0.6rem;
+    background: rgba(10, 9, 8, 0.72);
+    color: var(--brand-cream);
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .reel-btn:hover,
+  .reel-btn:focus-visible,
+  .video-cover:hover .reel-btn,
+  .video-cover:focus-visible .reel-btn {
+    background: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: var(--brand-ink);
   }
   .video-cover {
     background:
-      linear-gradient(to top, rgba(10, 8, 6, 0.55), transparent 55%),
-      radial-gradient(circle at 50% 50%, transparent 30%, rgba(10, 8, 6, 0.35));
+      linear-gradient(to top, rgba(10, 8, 6, 0.45), transparent 55%),
+      radial-gradient(circle at 50% 50%, transparent 30%, rgba(10, 8, 6, 0.3));
     cursor: pointer;
-  }
-  .video-cover:hover .video-play-btn,
-  .video-cover:focus-visible .video-play-btn {
-    transform: scale(1.08);
   }
   .video-slide.is-started .video-cover {
     display: none;
@@ -107,7 +166,7 @@ import { videoSlides } from '@data/education';
     content: "";
     position: absolute;
     inset: -0.4rem;
-    border-radius: 999px;
+    border-radius: 0.8rem;
     border: 3px solid transparent;
     border-top-color: var(--accent);
     animation: videoSpin 0.9s linear infinite;
@@ -116,13 +175,5 @@ import { videoSlides } from '@data/education';
     to {
       transform: rotate(360deg);
     }
-  }
-  /* Full-bleed media still observes the shared boundary rhythm: the divider
-     sits between breathing room on both sides instead of touching the frame. */
-  .showreel-divider-before {
-    margin-block-end: var(--section-pad-top);
-  }
-  .showreel-divider-after {
-    margin-block-start: var(--section-pad-bottom);
   }
 </style>
