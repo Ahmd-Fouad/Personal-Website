@@ -74,10 +74,12 @@ import { titleBlock } from '@data/site';
     line-height: 1;
     color: var(--accent-text);
   }
-  .tb-now {
-    grid-column: 1 / -1;
-    flex-direction: column;
+  /* Three figures plus "Now" fill a 2 x 2 grid; the bottom row has no rule. */
+  .tb-cell:nth-last-child(-n + 2) {
     border-bottom: 0;
+  }
+  .tb-now {
+    flex-direction: column;
   }
   .tb-now-value {
     display: block;
@@ -87,7 +89,7 @@ import { titleBlock } from '@data/site';
   }
   @media (min-width: 992px) {
     .title-block {
-      grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.25fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.25fr);
     }
     .tb-cell {
       border-bottom: 0;
@@ -96,7 +98,6 @@ import { titleBlock } from '@data/site';
       border-right: 1px solid var(--border);
     }
     .tb-now {
-      grid-column: auto;
       border-right: 0 !important;
       justify-content: center;
     }

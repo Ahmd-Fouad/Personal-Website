@@ -72,7 +72,6 @@ export const titleBlock = {
     { value: '500+', label: 'Clashes resolved before submission' },
     { value: '300+', label: 'Shop drawings delivered' },
     { value: '~35%', label: 'Less modelling time with Dynamo' },
-    { value: '10+', label: 'Infrastructure projects in the UAE & GCC' },
   ],
   now: { label: 'Now', value: 'Parsons · RTA', note: 'Consultant-side BIM oversight' },
 } as const;
