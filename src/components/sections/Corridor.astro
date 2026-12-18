@@ -1,0 +1,79 @@
+---
+import CrossSection from '../ui/CrossSection.astro';
+import { titleBlock } from '@data/site';
+---
+
+<!-- Road cross-section with the utility corridor, then the CV's headline
+     figures set out like the title block of a drawing sheet. -->
+<section id="corridor" class="corridor relative" aria-label="Typical road cross-section and key figures">
+  <div class="corridor-xs">
+    <CrossSection />
+  </div>
+
+  <div class="container-x">
+    <dl class="title-block neu-card reveal">
+      {
+        titleBlock.record.map((item) => (
+          <div class="tb-cell">
+            <dt class="tb-label">{item.label}</dt>
+            <dd class="tb-value font-heading">{item.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  .corridor {
+    padding-block:
+      clamp(2.75rem, 7svh, 4.5rem)
+      calc(var(--section-pad-bottom) + clamp(1rem, 3svh, 2rem));
+  }
+  .corridor-xs {
+    border-top: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  /* Title block: label/value cells, ruled like the corner of a drawing sheet.
+     Stacked on phones, one row of three from 640px. */
+  .title-block {
+    display: grid;
+    margin-block-start: 0.5rem;
+    border-radius: 1.25rem;
+    overflow: hidden;
+  }
+  .tb-cell {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 0.45rem;
+    padding: 1rem 1.1rem 1.1rem;
+  }
+  .tb-cell + .tb-cell {
+    border-top: 1px solid var(--border);
+  }
+  .tb-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1.45;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  .tb-value {
+    font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--accent-text);
+  }
+  @media (min-width: 640px) {
+    .title-block {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .tb-cell + .tb-cell {
+      border-top: 0;
+      border-left: 1px solid var(--border);
+    }
+  }
+</style>

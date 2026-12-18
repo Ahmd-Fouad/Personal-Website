@@ -42,6 +42,15 @@
   --shadow-dark: rgba(0, 0, 0, 0.6);
   --shadow-light: rgba(255, 255, 255, 0.045);
   --glow: rgba(198, 172, 143, 0.35);
+
+  /* Utility colour code for the road cross-section drawing. */
+  --u-sewer: #4cb874;
+  --u-storm: #33b9c6;
+  --u-water: #6aa6ff;
+  --u-irr: #a983f2;
+  --u-elec: #ff6b5b;
+  --u-tel: #ffa443;
+  --clash: #ff4f73;
 }
 
 /* ---- LIGHT THEME (soft-UI cream) ---- */
@@ -67,6 +76,14 @@
   --shadow-dark: rgba(94, 80, 63, 0.28);
   --shadow-light: rgba(255, 255, 255, 0.9);
   --glow: rgba(160, 127, 86, 0.3);
+
+  --u-sewer: #23864a;
+  --u-storm: #0a8792;
+  --u-water: #1a5fd0;
+  --u-irr: #7442c8;
+  --u-elec: #cc3326;
+  --u-tel: #c9650b;
+  --clash: #d3164a;
 }
 
 /* ---- Neumorphic shadow scale (theme-aware via the vars above) ---- */
@@ -468,11 +485,11 @@
      between. On exceptionally short screens the min-block-size lets the page
      scroll naturally rather than crushing content further. */
   .hero-inner {
-    min-block-size: 100svh;
+    flex: 1;
     gap: clamp(1.4rem, 3.2svh, 2.5rem);
     padding-block:
       calc(var(--nav-h, 4.5rem) + clamp(0.5rem, 1.5svh, 1.5rem))
-      clamp(3rem, 8svh, 5.5rem);
+      clamp(1.5rem, 4svh, 3rem);
   }
 
   .hero-copy {
@@ -487,12 +504,12 @@
   }
 
   .hero-title {
-    margin-block-end: clamp(0.75rem, 2svh, 1.35rem);
-    font-size: clamp(1.2rem, 6.5cqi, 3rem);
-    line-height: 1.12;
+    margin-block: clamp(0.6rem, 1.8svh, 1.1rem) clamp(0.75rem, 2svh, 1.35rem);
+    font-size: clamp(1rem, 4.6cqi, 1.9rem);
+    line-height: 1.2;
     letter-spacing: 0;
     max-inline-size: 100%;
-    white-space: nowrap;
+    text-wrap: balance;
     filter: drop-shadow(0 10px 28px color-mix(in oklab, var(--accent) 24%, transparent));
   }
 
@@ -579,34 +596,6 @@
     height: 100%;
     object-fit: cover;
     object-position: 50% 50%;
-  }
-
-  .typewriter-title {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    inline-size: min(100%, calc(var(--typewriter-ch, 28) * 0.64em));
-    max-inline-size: 100%;
-    min-block-size: 1.12em;
-    vertical-align: bottom;
-    white-space: nowrap;
-  }
-
-  .typewriter-text {
-    display: inline-block;
-    overflow: hidden;
-    white-space: nowrap;
-  }
-
-  .typewriter-cursor {
-    inline-size: max(2px, 0.08em);
-    block-size: 0.9em;
-    margin-inline-start: 0.08em;
-    border-radius: 999px;
-    background: currentColor;
-    opacity: 0.86;
-    transform: translateY(0.05em);
-    animation: caretBlink 1s steps(2, end) infinite;
   }
 
   .download-icon {
@@ -763,10 +752,6 @@
   }
 
   @media (min-width: 992px) {
-    .typewriter-title {
-      justify-content: flex-start;
-    }
-
     .hero-img-frame,
     .hero-img::after {
       border-radius: 2.45rem;
@@ -880,9 +865,73 @@ html[data-doc-hidden] .soft-pulse {
 /* The name is the largest element in the hero (about 1.3x the role line)
    at every width. This unlayered rule intentionally outranks the utility
    text-size classes. */
+/* The name sits on one line at every width: its size follows the copy
+   column (cqi) so it shrinks with the screen instead of wrapping. */
 .hero-name {
-  font-size: clamp(1.6rem, 8.4cqi, 3.6rem);
-  line-height: 1.1;
+  font-size: min(clamp(1.4rem, 9cqi, 4.75rem), 8.5svh);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+}
+
+/* Proof strip at the foot of the home section: hairline above and below,
+   three items split by hairlines; stacked rows on phones. */
+#home {
+  min-block-size: 100svh;
+}
+.hero-title-part {
+  white-space: nowrap;
+}
+/* When the full title can't fit on one line, it breaks after
+   "BIM Coordinator" and the '&' is dropped. */
+.hero-title.is-wrapped .hero-title-amp {
+  display: none;
+}
+.hero-title.is-wrapped .hero-title-part {
+  display: block;
+}
+
+/* Proof strip: large screens only (from 1028px). */
+.hero-proof {
+  display: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block: 1px solid var(--border-strong);
+}
+@media (min-width: 1028px) {
+  .hero-proof {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-block: clamp(0.9rem, 2.2svh, 1.6rem);
+  }
+  .hero-proof-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.3rem clamp(1rem, 3vw, 2.5rem);
+  }
+  .hero-proof-item:first-child {
+    padding-inline-start: 0;
+  }
+  .hero-proof-item + .hero-proof-item {
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--border-strong);
+  }
+  .hero-proof-value {
+    color: var(--text);
+    font-size: clamp(1.3rem, 0.7rem + 1.3vw, 2.1rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .hero-proof-label {
+    color: var(--text-muted);
+    font-size: clamp(0.88rem, 0.8rem + 0.25vw, 1.05rem);
+    line-height: 1.35;
+  }
 }
 
 @media (max-height: 760px) and (max-width: 991.98px) {
@@ -976,7 +1025,7 @@ html[data-doc-hidden] .soft-pulse {
 /* Progressive enhancement: when scripting is unavailable, expose the mobile
    navigation directly and remove inert modal affordances. Project cards render
    their detail content inside <noscript> blocks. */
-@media (max-width: 1023.98px) {
+@media (max-width: 767.98px) {
   html.no-js #mobile-menu {
     display: block;
   }
@@ -1000,7 +1049,7 @@ html.no-js [data-modal-overlay] {
   }
   .reveal { opacity: 1 !important; transform: none !important; }
   .hero-img { animation: none !important; opacity: 1 !important; transform: none !important; }
-  .floating, .floating-slow, .floating-reverse, .soft-pulse, .typewriter-cursor, .download-icon { animation: none !important; }
+  .floating, .floating-slow, .floating-reverse, .soft-pulse, .download-icon { animation: none !important; }
   .download-icon { transform: none !important; }
   .project-modal,
   .project-modal > .neu-card {

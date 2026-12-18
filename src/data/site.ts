@@ -53,11 +53,26 @@ export const socials: SocialLink[] = [
 ];
 
 export const hero = {
-  greeting: site.name,
-  headline: 'BIM Coordinator',
-  headlines: ['BIM Coordinator', 'Infrastructure Engineer'],
+  name: 'Ahmed Osman Fouad',
+  title: 'BIM Coordinator & Infrastructure Engineer',
   tagline:
     'Coordinating ISO 19650 BIM delivery for roads and wet & dry utilities — from contractor-side modelling and shop drawings on Aldar and Modon projects to consultant-side oversight of RTA projects in Dubai.',
+  // Proof strip at the foot of the home section.
+  proof: [
+    { value: '4+ years', label: 'Infrastructure experience' },
+    { value: '10+ projects', label: 'Across the UAE and GCC' },
+    { value: 'Parsons / RTA', label: 'Consultant-side BIM oversight' },
+  ],
+} as const;
+
+// Headline figures from the CV, shown as a drawing title block under the
+// road cross-section.
+export const titleBlock = {
+  record: [
+    { value: '500+', label: 'Clashes resolved before submission' },
+    { value: '300+', label: 'Shop drawings delivered' },
+    { value: '~35%', label: 'Less modelling time with Dynamo' },
+  ],
 } as const;
 
 export const about = {
