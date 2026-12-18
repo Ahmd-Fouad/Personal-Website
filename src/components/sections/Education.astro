@@ -3,7 +3,7 @@ import { Icon } from 'astro-icon/components';
 import SectionHeading from '../ui/SectionHeading.astro';
 import { education } from '@data/education';
 
-const { academic, certifications, graduation } = education;
+const { academic, certifications, courses, graduation } = education;
 ---
 
 <section id="education" class="section-pad relative">
@@ -38,6 +38,40 @@ const { academic, certifications, graduation } = education;
             certifications.items.map((item) => (
               <li class="flex items-baseline gap-2">
                 <Icon name="fa6-solid:award" class="shrink-0 text-primary-text" aria-hidden="true" />
+                <span>
+                  {item.name}
+                  {item.year && <span class="text-text-faint"> ({item.year})</span>}
+                  {item.verifyUrl && (
+                    <>
+                      {' · '}
+                      <a
+                        href={item.verifyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-primary-text underline underline-offset-4"
+                      >
+                        Verify
+                      </a>
+                    </>
+                  )}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Courses -->
+      <div class="neu-card neu-card-hover reveal rounded-3xl p-6 md:order-3 md:col-span-2 xl:p-8">
+        <div class="floating mb-2 text-center text-3xl text-primary-text md:text-start">
+          <Icon name={courses.icon} class="inline-block h-8 w-8" aria-hidden="true" />
+        </div>
+        <h3 class="mb-4 text-center text-2xl font-bold md:text-start">{courses.title}</h3>
+        <ul class="grid gap-2 text-text-muted md:grid-cols-2">
+          {
+            courses.items.map((item) => (
+              <li class="flex items-baseline gap-2">
+                <Icon name="fa6-solid:chevron-right" class="mt-1 h-3 w-3 shrink-0 text-primary-text" aria-hidden="true" />
                 <span>{item}</span>
               </li>
             ))
@@ -46,7 +80,7 @@ const { academic, certifications, graduation } = education;
       </div>
 
       <!-- Graduation Project -->
-      <div class="neu-card neu-card-hover reveal rounded-3xl p-6 md:order-3 md:col-span-2 xl:p-8">
+      <div class="neu-card neu-card-hover reveal rounded-3xl p-6 md:order-4 md:col-span-2 xl:p-8">
         <div class="floating mb-2 text-center text-3xl text-primary-text md:text-start">
           <Icon name={graduation.icon} class="inline-block h-8 w-8" aria-hidden="true" />
         </div>

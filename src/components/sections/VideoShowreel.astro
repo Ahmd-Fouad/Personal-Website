@@ -4,53 +4,54 @@ import { videoSlides } from '@data/education';
 ---
 
 <div class="showreel-divider-before section-divider"></div>
-<section id="showreel" class="relative h-[360px] w-full overflow-hidden bg-primary" aria-label="Project showreel">
-  <div id="video-track" class="scrollbar-none flex h-full snap-x snap-mandatory overflow-x-auto scroll-smooth">
+<section id="showreel" class="relative w-full bg-ink" aria-label="Project showreel">
+  <div id="video-track" class="scrollbar-none flex snap-x snap-mandatory overflow-x-auto scroll-smooth">
     {
       videoSlides.map((slide, index) => (
-        <div class="video-slide relative h-full w-full shrink-0 snap-center" data-video-slide>
-          {/* Sources remain detached until JS reaches their loading phase. */}
-          <video
-            class="video-el h-full w-full object-cover"
-            muted
-            loop
-            playsinline
-            preload={index === 0 ? 'auto' : 'none'}
-            aria-label={slide.label}
-          >
-            <source data-src={slide.src} type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
-          <div class="pointer-events-none absolute inset-0 z-10 bg-ink/25"></div>
-          <button
-            type="button"
-            class="video-toggle absolute left-1/2 top-1/2 z-30 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-slate/70 text-primary shadow-lg transition-transform duration-300 hover:scale-105 hover:bg-slate"
-            data-video-toggle
-            aria-label={`Play ${slide.label}`}
-            aria-pressed="false"
-          >
-            <Icon name="fa6-solid:play" class="video-icon-play h-6 w-6 ps-0.5" aria-hidden="true" />
-            <Icon name="fa6-solid:pause" class="video-icon-pause hidden h-6 w-6" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            class="video-fs absolute bottom-4 end-4 z-30 grid h-10 w-10 place-items-center rounded-full bg-slate/70 text-primary shadow-lg transition-transform duration-300 hover:scale-105 hover:bg-slate"
-            data-video-fullscreen
-            aria-label={`Enter full screen: ${slide.label}`}
-          >
-            <Icon name="fa6-solid:expand" class="video-icon-expand h-4 w-4" aria-hidden="true" />
-            <Icon name="fa6-solid:compress" class="video-icon-compress hidden h-4 w-4" aria-hidden="true" />
-          </button>
-          {/* Small always-accessible status line; JS fills it while media is
-              loading or when a source fails, so the slide is never silent. */}
-          <p
-            class="video-status absolute bottom-4 start-4 z-30 rounded-full bg-slate/80 px-3 py-1 text-xs font-semibold text-cream"
-            data-video-status
-            role="status"
-            hidden
-          >
-          </p>
-        </div>
+        <figure class="video-slide relative w-full shrink-0 snap-center" data-video-slide>
+          {/* The frame keeps the videos' own 7:3 ratio, so nothing is cropped
+              and the native controls always sit inside the visible area. */}
+          <div class="video-frame relative mx-auto w-full overflow-hidden bg-ink">
+            {/* Source stays detached until the reel nears the viewport; then
+                only the cover frame (media fragment) is fetched. Playback
+                starts on click, never automatically. */}
+            <video
+              class="video-el absolute inset-0 h-full w-full object-contain"
+              playsinline
+              muted
+              preload="none"
+              aria-label={slide.title}
+              data-cover-time={slide.coverTime}
+            >
+              <source data-src={slide.src} type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+            <button
+              type="button"
+              class="video-cover absolute inset-0 z-20 flex w-full flex-col items-center justify-center gap-3 text-cream"
+              data-video-play
+              aria-label={`Play video: ${slide.title}`}
+            >
+              <span class="video-play-btn grid h-16 w-16 place-items-center rounded-full bg-slate/80 text-primary shadow-lg transition-transform duration-300">
+                <Icon name="fa6-solid:play" class="h-6 w-6 ps-0.5" aria-hidden="true" />
+              </span>
+            </button>
+            <p
+              class="video-status absolute start-3 top-3 z-30 rounded-full bg-slate/80 px-3 py-1 text-xs font-semibold text-cream"
+              data-video-status
+              role="status"
+              hidden
+            >
+            </p>
+          </div>
+          <figcaption class="video-caption px-14 py-3 text-center text-cream">
+            <span class="block text-xs uppercase tracking-wider opacity-75">
+              Video {index + 1} of {videoSlides.length}
+            </span>
+            <span class="block font-semibold sm:text-lg">{slide.title}</span>
+            <span class="block text-sm opacity-80">{slide.subtitle}</span>
+          </figcaption>
+        </figure>
       ))
     }
   </div>
@@ -58,7 +59,7 @@ import { videoSlides } from '@data/education';
   <button
     type="button"
     id="video-prev"
-    class="absolute start-3 top-1/2 z-40 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-slate/70 text-primary transition-transform duration-300 hover:scale-105 hover:bg-slate"
+    class="video-nav absolute start-3 z-40 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-slate/70 text-primary transition-transform duration-300 hover:scale-105 hover:bg-slate"
     aria-label="Previous video"
   >
     <Icon name="fa6-solid:chevron-left" class="h-4 w-4" aria-hidden="true" />
@@ -66,7 +67,7 @@ import { videoSlides } from '@data/education';
   <button
     type="button"
     id="video-next"
-    class="absolute end-3 top-1/2 z-40 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-slate/70 text-primary transition-transform duration-300 hover:scale-105 hover:bg-slate"
+    class="video-nav absolute end-3 z-40 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-slate/70 text-primary transition-transform duration-300 hover:scale-105 hover:bg-slate"
     aria-label="Next video"
   >
     <Icon name="fa6-solid:chevron-right" class="h-4 w-4" aria-hidden="true" />
@@ -75,59 +76,46 @@ import { videoSlides } from '@data/education';
 <div class="showreel-divider-after section-divider"></div>
 
 <style>
-  .video-slide.is-playing .video-icon-play {
+  /* Videos are 2520×1080 (7:3). Capping the height keeps the reel compact on
+     wide screens while the width shrinks to match, so nothing is cropped. */
+  .video-frame {
+    aspect-ratio: 7 / 3;
+    max-inline-size: min(100%, calc(min(62vh, 560px) * 7 / 3));
+  }
+  /* Arrows sit on the middle of the video frame (not the caption) and stay
+     clear of the native control bar along the bottom edge. */
+  .video-nav {
+    top: calc(min(100vw, min(62vh, 560px) * 7 / 3) * 3 / 7 / 2);
+  }
+  .video-cover {
+    background:
+      linear-gradient(to top, rgba(10, 8, 6, 0.55), transparent 55%),
+      radial-gradient(circle at 50% 50%, transparent 30%, rgba(10, 8, 6, 0.35));
+    cursor: pointer;
+  }
+  .video-cover:hover .video-play-btn,
+  .video-cover:focus-visible .video-play-btn {
+    transform: scale(1.08);
+  }
+  .video-slide.is-started .video-cover {
     display: none;
   }
-  .video-slide.is-playing .video-icon-pause {
-    display: block;
+  .video-slide.is-waiting .video-play-btn {
+    position: relative;
   }
-  /* Subtle loading state around the existing play/pause control while the
-     source is buffering (JS toggles is-waiting on the slide). */
-  .video-toggle::after {
+  .video-slide.is-waiting .video-play-btn::after {
     content: "";
     position: absolute;
     inset: -0.4rem;
     border-radius: 999px;
     border: 3px solid transparent;
     border-top-color: var(--accent);
-    opacity: 0;
-    transition: opacity 0.2s ease;
-    pointer-events: none;
-  }
-  .video-slide.is-waiting .video-toggle::after {
-    opacity: 1;
     animation: videoSpin 0.9s linear infinite;
   }
   @keyframes videoSpin {
     to {
       transform: rotate(360deg);
     }
-  }
-  /* Idle controls are subtle over the ambient reel but stay operable; they
-     lift to full opacity on hover/focus for a clearly visible affordance. */
-  .video-slide.is-playing .video-toggle,
-  .video-slide.is-playing .video-fs {
-    opacity: 0.55;
-  }
-  .video-toggle:hover,
-  .video-toggle:focus-visible,
-  .video-fs:hover,
-  .video-fs:focus-visible {
-    opacity: 1;
-  }
-  /* Native fullscreen on the slide keeps the custom controls overlaid; the
-     video letterboxes instead of cropping while it fills the screen. */
-  .video-slide:fullscreen {
-    background: #000;
-  }
-  .video-slide:fullscreen .video-el {
-    object-fit: contain;
-  }
-  .video-slide.is-fullscreen .video-icon-expand {
-    display: none;
-  }
-  .video-slide.is-fullscreen .video-icon-compress {
-    display: block;
   }
   /* Full-bleed media still observes the shared boundary rhythm: the divider
      sits between breathing room on both sides instead of touching the frame. */

@@ -13,9 +13,7 @@ import {
 import {
   initSmoothScroll,
   initHeroAnimation,
-  initTypewriterTitle,
   initScrollReveals,
-  initSkillBars,
 } from './animations';
 import {
   initProjectModalMedia,
@@ -55,9 +53,7 @@ function boot() {
 
     // Animations
     initHeroAnimation();
-    initTypewriterTitle();
     initScrollReveals();
-    initSkillBars();
   } catch (err) {
     console.error('Failed to initialize page scripts', err);
   }

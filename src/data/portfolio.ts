@@ -17,18 +17,22 @@ export interface PortfolioTile {
   subtitle: string;
   /** Filename number (1-29) of this tile's matching photo in the full gallery. */
   galleryNumber: number;
+  /** Who made the image, shown in the always-visible caption. */
+  credit: string;
 }
 
+const myWork = 'My work';
+
 export const portfolioTiles: PortfolioTile[] = [
-  { image: p9, title: 'Hessa Junction', subtitle: 'Roads & Utilities 3D Model', galleryNumber: 29 },
-  { image: p1, title: 'Saadiyat Lagoons', subtitle: 'Navisworks Checking', galleryNumber: 1 },
-  { image: p2, title: 'BalGhaiylam', subtitle: '2D Shop drawing', galleryNumber: 10 },
-  { image: p3, title: 'Saadiyat Lagoons', subtitle: 'Storm Profile', galleryNumber: 7 },
-  { image: p4, title: 'Mina Al-Arab', subtitle: 'Utilities Corridor', galleryNumber: 15 },
-  { image: p5, title: 'Montage Wadi Safar', subtitle: 'MIDP', galleryNumber: 14 },
-  { image: p6, title: 'Montage Wadi Safar', subtitle: 'Utilities Cross Section', galleryNumber: 18 },
-  { image: p7, title: 'Dynamo Script', subtitle: 'Piperun From Polylines', galleryNumber: 26 },
-  { image: p8, title: 'Jeddah Development', subtitle: 'Turn Images Into 3D', galleryNumber: 25 },
+  { image: p9, title: 'Hessa Junction', subtitle: 'Roads & Utilities 3D Model', galleryNumber: 29, credit: myWork },
+  { image: p1, title: 'Saadiyat Lagoons', subtitle: 'Navisworks Checking', galleryNumber: 1, credit: myWork },
+  { image: p2, title: 'BalGhaiylam', subtitle: '2D Shop Drawing', galleryNumber: 10, credit: myWork },
+  { image: p3, title: 'Saadiyat Lagoons', subtitle: 'Storm Profile', galleryNumber: 7, credit: myWork },
+  { image: p4, title: 'Mina Al Arab', subtitle: 'Utilities Corridor', galleryNumber: 15, credit: myWork },
+  { image: p5, title: 'Montage Wadi Safar', subtitle: 'MIDP', galleryNumber: 14, credit: myWork },
+  { image: p6, title: 'Montage Wadi Safar', subtitle: 'Utilities Cross Section', galleryNumber: 18, credit: myWork },
+  { image: p7, title: 'Dynamo Script', subtitle: 'Piperun From Polylines', galleryNumber: 26, credit: myWork },
+  { image: p8, title: 'Jeddah Development', subtitle: 'Turn Images Into 3D', galleryNumber: 25, credit: myWork },
 ];
 
 // Full gallery (1..29) shown in the "View More" lightbox.

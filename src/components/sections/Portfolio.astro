@@ -32,7 +32,7 @@ const imageWidths = (image: { width: number }, candidates: number[]) => {
             >
               <Image
                 src={tile.image}
-                alt={`${tile.title} - ${tile.subtitle}`}
+                alt={`${tile.title}: ${tile.subtitle} (${tile.credit})`}
                 widths={imageWidths(tile.image, portfolioThumbWidths)}
                 sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw"
                 quality={portfolioImageQuality}
@@ -40,9 +40,10 @@ const imageWidths = (image: { width: number }, candidates: number[]) => {
                 decoding="async"
                 class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
-              <span class="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-ink/70 text-center text-cream opacity-0 backdrop-blur-[2px] transition-opacity duration-300 group-hover:opacity-100">
-                <span class="text-xl font-bold">{tile.title}</span>
-                <span class="text-lg">{tile.subtitle}</span>
+              <span class="image-credit absolute inset-x-0 bottom-0 flex flex-col gap-0.5 px-4 pb-3 pt-10 text-start">
+                <span class="text-lg font-bold leading-tight">{tile.title}</span>
+                <span class="text-sm">{tile.subtitle}</span>
+                <span class="text-xs opacity-80">Image: {tile.credit}</span>
               </span>
             </button>
           </figure>

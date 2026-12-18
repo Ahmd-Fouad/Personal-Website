@@ -1,13 +1,20 @@
 ---
 import { Icon } from 'astro-icon/components';
 import SectionHeading from '../ui/SectionHeading.astro';
-import { skillGroups } from '@data/skills';
+import { skillGroups, type SkillLevel } from '@data/skills';
+
+const levelRank: Record<SkillLevel, number> = { Expert: 3, Advanced: 2, Working: 1 };
 ---
 
 <section id="skills" class="section-pad relative bg-bg-2/40">
   <div class="section-divider absolute inset-x-0 top-0"></div>
   <div class="container-x">
     <SectionHeading lead="Technical" highlight="Skills" />
+    <p class="reveal mx-auto -mt-4 mb-10 max-w-3xl text-center text-sm text-text-muted">
+      <strong class="text-primary-text">Expert</strong>: lead tool, used daily ·
+      <strong class="text-primary-text">Advanced</strong>: regular production use ·
+      <strong class="text-primary-text">Working</strong>: used on projects when needed
+    </p>
 
     <div class="mx-auto grid max-w-6xl gap-8 md:grid-cols-2">
       {
@@ -17,19 +24,21 @@ import { skillGroups } from '@data/skills';
               <Icon name={group.icon} class="inline-block h-9 w-9" aria-hidden="true" />
             </div>
             <h3 class="mb-6 text-center text-2xl font-bold md:text-start">{group.title}</h3>
-            <div class="space-y-4">
+            <ul class="space-y-3">
               {group.skills.map((skill) => (
-                <div>
-                  <div class="mb-1 flex justify-between text-sm">
-                    <span>{skill.name}</span>
-                    <span class="text-text-muted">{skill.level}%</span>
-                  </div>
-                  <div class="skill-track">
-                    <div class="skill-fill" data-width={skill.level} />
-                  </div>
-                </div>
+                <li class="flex items-center justify-between gap-3">
+                  <span>{skill.name}</span>
+                  <span class="flex shrink-0 items-center gap-2">
+                    <span class="skill-level-dots" aria-hidden="true">
+                      {[1, 2, 3].map((step) => (
+                        <span class:list={['skill-level-dot', step <= levelRank[skill.level] && 'is-on']} />
+                      ))}
+                    </span>
+                    <span class:list={['skill-level', `skill-level--${skill.level.toLowerCase()}`]}>{skill.level}</span>
+                  </span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         ))
       }

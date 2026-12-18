@@ -395,29 +395,43 @@
     border: 1px solid var(--border-strong);
   }
 
-  /* Skill meter */
-  .skill-track {
+  /* Skill level: three-step indicator plus a text label (no percentages). */
+  .skill-level-dots {
+    display: inline-flex;
+    gap: 3px;
+  }
+  .skill-level-dot {
+    inline-size: 14px;
+    block-size: 7px;
+    border-radius: 999px;
     background: color-mix(in oklab, var(--accent) 20%, transparent);
     box-shadow: var(--nu-inset-sm);
-    border-radius: 999px;
-    height: 9px;
-    overflow: hidden;
   }
-  .skill-fill {
-    height: 100%;
-    width: 0;
-    border-radius: 999px;
+  .skill-level-dot.is-on {
     background: linear-gradient(90deg, var(--accent), var(--brand-cream));
-    transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1);
-    position: relative;
+    box-shadow: none;
   }
-  .skill-fill::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    left: -100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-    animation: shimmer 2.2s infinite;
+  .skill-level {
+    min-inline-size: 5.5rem;
+    border-radius: 999px;
+    padding: 0.1rem 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-align: center;
+    color: var(--text-muted);
+    border: 1px solid var(--border-strong);
+  }
+  .skill-level--expert {
+    color: var(--accent-text);
+    border-color: color-mix(in oklab, var(--accent) 55%, transparent);
+  }
+
+  /* Image source captions: always visible (not hover-only) for touch users. */
+  .image-credit {
+    color: var(--brand-cream);
+    background: linear-gradient(to top, rgba(10, 8, 6, 0.88), rgba(10, 8, 6, 0.62) 65%, transparent);
+    line-height: 1.35;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
   }
 
   /* Accent gradient text (headings) */
@@ -484,8 +498,13 @@
     line-height: 1.12;
     letter-spacing: 0;
     max-inline-size: 100%;
-    white-space: nowrap;
     filter: drop-shadow(0 10px 28px color-mix(in oklab, var(--accent) 24%, transparent));
+  }
+
+  /* Full job title as static text: each part on its own line, never cut. */
+  .hero-title-part {
+    display: block;
+    white-space: nowrap;
   }
 
   .hero-tagline {
@@ -571,34 +590,6 @@
     height: 100%;
     object-fit: cover;
     object-position: 50% 50%;
-  }
-
-  .typewriter-title {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    inline-size: min(100%, calc(var(--typewriter-ch, 28) * 0.64em));
-    max-inline-size: 100%;
-    min-block-size: 1.12em;
-    vertical-align: bottom;
-    white-space: nowrap;
-  }
-
-  .typewriter-text {
-    display: inline-block;
-    overflow: hidden;
-    white-space: nowrap;
-  }
-
-  .typewriter-cursor {
-    inline-size: max(2px, 0.08em);
-    block-size: 0.9em;
-    margin-inline-start: 0.08em;
-    border-radius: 999px;
-    background: currentColor;
-    opacity: 0.86;
-    transform: translateY(0.05em);
-    animation: caretBlink 1s steps(2, end) infinite;
   }
 
   .download-icon {
@@ -755,10 +746,6 @@
   }
 
   @media (min-width: 992px) {
-    .typewriter-title {
-      justify-content: flex-start;
-    }
-
     .hero-img-frame,
     .hero-img::after {
       border-radius: 2.45rem;
@@ -776,6 +763,12 @@
      divider. Lenis reads the same scroll-margin, keeping one offset system. */
   .section-pad[id] {
     scroll-margin-top: calc(var(--anchor-title-gap) - var(--section-pad-top));
+  }
+
+  /* Any other anchor target (showreel, hero) still lands below the fixed
+     navbar instead of under it. */
+  section[id]:not(.section-pad) {
+    scroll-margin-top: var(--nav-h, 4.5rem);
   }
 
   .section-heading {
@@ -806,9 +799,6 @@
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(12px); }
 }
-@keyframes shimmer {
-  100% { left: 100%; }
-}
 @keyframes gradientShift {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
@@ -817,10 +807,6 @@
 @keyframes softPulse {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.65; }
-}
-@keyframes caretBlink {
-  0%, 48% { opacity: 0.86; }
-  49%, 100% { opacity: 0; }
 }
 @keyframes gallerySpin {
   to { transform: rotate(360deg); }
@@ -985,7 +971,7 @@ html.no-js [data-modal-overlay] {
   }
   .reveal { opacity: 1 !important; transform: none !important; }
   .hero-img { animation: none !important; opacity: 1 !important; transform: none !important; }
-  .floating, .floating-slow, .floating-reverse, .soft-pulse, .typewriter-cursor, .download-icon { animation: none !important; }
+  .floating, .floating-slow, .floating-reverse, .soft-pulse, .download-icon { animation: none !important; }
   .download-icon { transform: none !important; }
   .project-modal,
   .project-modal > .neu-card {

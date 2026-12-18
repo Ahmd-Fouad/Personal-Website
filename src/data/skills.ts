@@ -1,6 +1,8 @@
+export type SkillLevel = 'Expert' | 'Advanced' | 'Working';
+
 export interface Skill {
   name: string;
-  level: number;
+  level: SkillLevel;
 }
 
 export interface SkillGroup {
@@ -10,18 +12,21 @@ export interface SkillGroup {
   skills: Skill[];
 }
 
+// Levels replace the old percentages: Expert = daily lead tool, Advanced =
+// regular production use, Working = used on projects when needed.
+// Civil 3D, Navisworks and Dynamo lead their groups as core tools.
 export const skillGroups: SkillGroup[] = [
   {
     title: 'BIM & Modelling',
     icon: 'fa6-solid:cube',
     motion: 'floating',
     skills: [
-      { name: 'Civil 3D', level: 85 },
-      { name: 'Navisworks Manage', level: 90 },
-      { name: 'Revit', level: 75 },
-      { name: 'AutoCAD', level: 95 },
-      { name: 'Inventor', level: 70 },
-      { name: 'Civil 3D Part Builder', level: 80 },
+      { name: 'Civil 3D', level: 'Expert' },
+      { name: 'Navisworks Manage', level: 'Expert' },
+      { name: 'AutoCAD', level: 'Expert' },
+      { name: 'Civil 3D Part Builder', level: 'Advanced' },
+      { name: 'Revit', level: 'Working' },
+      { name: 'Inventor', level: 'Working' },
     ],
   },
   {
@@ -29,12 +34,12 @@ export const skillGroups: SkillGroup[] = [
     icon: 'fa6-solid:diagram-project',
     motion: 'floating-reverse',
     skills: [
-      { name: 'Dynamo', level: 90 },
-      { name: 'C#', level: 70 },
-      { name: 'Autodesk Construction Cloud (ACC)', level: 95 },
-      { name: 'Asite', level: 80 },
-      { name: 'Autodesk Forma', level: 65 },
-      { name: 'Sheet Set Manager (SSM)', level: 90 },
+      { name: 'Dynamo', level: 'Expert' },
+      { name: 'Autodesk Construction Cloud (ACC)', level: 'Expert' },
+      { name: 'Sheet Set Manager (SSM)', level: 'Expert' },
+      { name: 'Asite', level: 'Advanced' },
+      { name: 'C#', level: 'Working' },
+      { name: 'Autodesk Forma', level: 'Working' },
     ],
   },
   {
@@ -42,12 +47,12 @@ export const skillGroups: SkillGroup[] = [
     icon: 'fa6-solid:compass-drafting',
     motion: 'floating-slow',
     skills: [
-      { name: 'ISO 19650 Information Management', level: 85 },
-      { name: 'EIR Compliance, BEP, MIDP & TIDP', level: 85 },
-      { name: 'Federated Coordination & Clash Detection', level: 90 },
-      { name: 'BIM QA/QC & Model Auditing', level: 85 },
-      { name: 'Shop Drawings & As-builts', level: 90 },
-      { name: '4D Construction Simulation', level: 85 },
+      { name: 'Federated Coordination & Clash Detection', level: 'Expert' },
+      { name: 'Shop Drawings & As-builts', level: 'Expert' },
+      { name: 'ISO 19650 Information Management', level: 'Advanced' },
+      { name: 'EIR Compliance, BEP, MIDP & TIDP', level: 'Advanced' },
+      { name: 'BIM QA/QC & Model Auditing', level: 'Advanced' },
+      { name: '4D Construction Simulation', level: 'Advanced' },
     ],
   },
   {
@@ -55,11 +60,11 @@ export const skillGroups: SkillGroup[] = [
     icon: 'fa6-solid:chart-line',
     motion: 'floating',
     skills: [
-      { name: 'WaterGEMS', level: 75 },
-      { name: 'SewerGEMS', level: 80 },
-      { name: 'Quantity Take-offs (Cut/Fill)', level: 80 },
-      { name: 'Power BI', level: 70 },
-      { name: 'Microsoft Office', level: 95 },
+      { name: 'Microsoft Office', level: 'Expert' },
+      { name: 'SewerGEMS', level: 'Advanced' },
+      { name: 'Quantity Take-offs (Cut/Fill)', level: 'Advanced' },
+      { name: 'WaterGEMS', level: 'Working' },
+      { name: 'Power BI', level: 'Working' },
     ],
   },
 ];
@@ -76,9 +81,9 @@ export const process: ProcessStep[] = [
       'Reviewing the EIR and project scope, then setting up the BEP, MIDP/TIDP, and CDE workflows the team delivers against.',
   },
   {
-    title: '3D Modeling & BIM Setup',
+    title: '3D Modelling & BIM Setup',
     description:
-      'Creating detailed 3D models in Civil3D with proper standards, families, and project templates.',
+      'Creating detailed 3D models in Civil 3D with proper standards, styles, and project templates.',
   },
   {
     title: 'Coordination & Clash Detection',

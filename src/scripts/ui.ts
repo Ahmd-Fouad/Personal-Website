@@ -724,112 +724,46 @@ interface ShowreelItem {
   slide: HTMLElement;
   video: HTMLVideoElement;
   source: HTMLSourceElement;
-  toggle: HTMLButtonElement;
-  fsBtn: HTMLButtonElement | null;
+  playBtn: HTMLButtonElement;
   statusEl: HTMLElement | null;
-  label: string;
-  playPending: boolean;
+  coverTime: number;
   sourceAttached: boolean;
-  metadataReady: boolean;
-  frameReady: boolean;
-  canPlay: boolean;
-  previouslyPlayed: boolean;
-  userPaused: boolean;
-  autoPaused: boolean;
-  failed: boolean;
-  loading: boolean;
 }
 
-type FullscreenVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
-
 /**
- * Video-first showreel with phased loading and intelligent autoplay. The first
- * media URL is attached with full preload as soon as the priority Hero image
- * has loaded and decoded. The remaining URLs stay detached until the reel is
- * within 800px of the viewport, then each is attached exactly once. Playback
- * pauses when the reel leaves the viewport, the tab is hidden, or another
- * slide is selected; a slide the user manually paused never auto-resumes.
- * Autoplay is skipped under prefers-reduced-motion or Save-Data, leaving the
- * manual controls in charge without changing the source lifecycle.
+ * Click-to-play showreel. Nothing autoplays. When the reel comes within
+ * 800px of the viewport each video gets its source with a media fragment
+ * (#t=cover) and preload="metadata", so the browser paints that frame as the
+ * cover image without downloading the clip. Clicking the cover starts
+ * playback with the native controls (play/pause, seek, volume, fullscreen),
+ * which sit inside the uncropped 7:3 frame. Changing slide, leaving the
+ * viewport or hiding the tab pauses playback.
  */
 export function initShowreel(): void {
   const track = document.getElementById('video-track');
   if (!track || track.dataset.showreelInitialized === 'true') return;
   track.dataset.showreelInitialized = 'true';
-  const showreelTrack = track;
 
-  const slides = Array.from(track.querySelectorAll<HTMLElement>('[data-video-slide]'));
-  const items = slides
+  const items = Array.from(track.querySelectorAll<HTMLElement>('[data-video-slide]'))
     .map((slide): ShowreelItem | null => {
       const video = slide.querySelector<HTMLVideoElement>('video');
       const source = video?.querySelector<HTMLSourceElement>('source');
-      const toggle = slide.querySelector<HTMLButtonElement>('[data-video-toggle]');
-      if (!video || !source || !toggle) return null;
+      const playBtn = slide.querySelector<HTMLButtonElement>('[data-video-play]');
+      if (!video || !source || !playBtn) return null;
+      const coverTime = Number(video.dataset.coverTime ?? 0);
       return {
         slide,
         video,
         source,
-        toggle,
-        fsBtn: slide.querySelector<HTMLButtonElement>('[data-video-fullscreen]'),
+        playBtn,
         statusEl: slide.querySelector<HTMLElement>('[data-video-status]'),
-        label: video.getAttribute('aria-label') ?? 'showreel video',
-        playPending: false,
-        sourceAttached: Boolean(source.src),
-        metadataReady: video.readyState >= HTMLMediaElement.HAVE_METADATA,
-        frameReady: video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA,
-        canPlay: video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA,
-        previouslyPlayed: false,
-        userPaused: false,
-        autoPaused: false,
-        failed: false,
-        loading: false,
+        coverTime: Number.isFinite(coverTime) ? coverTime : 0,
+        sourceAttached: false,
       };
     })
     .filter((item): item is ShowreelItem => item !== null);
 
   if (!items.length) return;
-
-  const connection = (
-    navigator as Navigator & { connection?: { saveData?: boolean } }
-  ).connection;
-  const saveData = connection?.saveData === true;
-  const autoplayEligible = () => !prefersReducedMotion() && !saveData;
-
-  // True while the reel is "sufficiently visible" (≥40% in the viewport).
-  let sectionVisible = false;
-  let proximityReached = false;
-
-  const syncControl = (item: ShowreelItem) => {
-    const playing = !item.video.paused && !item.video.ended;
-    item.slide.classList.toggle('is-playing', playing);
-    item.toggle.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} ${item.label}`);
-    item.toggle.setAttribute('aria-pressed', String(playing));
-  };
-
-  const syncState = (item: ShowreelItem) => {
-    // The spinner overlays the video without hiding its latest decoded frame.
-    item.slide.classList.toggle('is-waiting', item.loading);
-    item.slide.dataset.mediaState = item.failed
-      ? 'failed'
-      : item.canPlay
-        ? 'can-play'
-        : item.frameReady
-          ? 'frame-ready'
-          : item.metadataReady
-            ? 'metadata-ready'
-            : item.sourceAttached
-              ? 'loading'
-              : 'cold';
-  };
-
-  const pauseAll = (except?: ShowreelItem) => {
-    items.forEach((item) => {
-      if (item !== except && !item.video.paused) {
-        item.autoPaused = true;
-        item.video.pause();
-      }
-    });
-  };
 
   const setStatus = (item: ShowreelItem, message: string) => {
     if (!item.statusEl) return;
@@ -837,309 +771,80 @@ export function initShowreel(): void {
     item.statusEl.hidden = message === '';
   };
 
-  /**
-   * Attach the real media URL and start fetching; safe to call repeatedly.
-   * Only the first call assigns the source and invokes load(); later calls may
-   * promote preload without resetting playback or buffered data.
-   */
-  const prepareItem = (item: ShowreelItem, mode: 'auto' | 'metadata' = 'auto') => {
-    if (item.sourceAttached) {
-      if (mode === 'auto' && item.video.preload !== 'auto') item.video.preload = 'auto';
-      return;
-    }
-    const mediaUrl = item.source.dataset.src;
-    if (!mediaUrl) return;
+  /** Attach the source once, fetching only metadata and the cover frame. */
+  const attach = (item: ShowreelItem) => {
+    if (item.sourceAttached) return;
+    const url = item.source.dataset.src;
+    if (!url) return;
     item.sourceAttached = true;
-    item.failed = false;
-    item.source.src = mediaUrl;
-    item.video.preload = mode;
-    // The only ordinary load() call in the lifecycle: attach this source once,
-    // then retain it for the page session. Navigation and fullscreen never
-    // detach, reassign, or reload it.
+    item.source.src = item.coverTime > 0 ? `${url}#t=${item.coverTime}` : url;
+    item.video.preload = 'metadata';
     item.video.load();
-    syncState(item);
   };
 
-  /** Promote the active video and its immediate circular neighbours without
-   * reassigning sources or calling load() again. */
-  function promoteActiveNeighborhood(item: ShowreelItem): void {
-    const index = items.indexOf(item);
-    const next = items[(index + 1) % items.length];
-    const previous = items[(index - 1 + items.length) % items.length];
-    prepareItem(item, 'auto');
-    if (next !== item) prepareItem(next, 'auto');
-    if (previous !== item && previous !== next) prepareItem(previous, 'auto');
-  }
-
-  const playItem = async (item: ShowreelItem, viaAutoplay: boolean) => {
-    if (item.playPending || !item.video.paused) return;
-
-    if (!item.source.dataset.src) {
-      item.toggle.setAttribute('aria-label', `Play unavailable: ${item.label}`);
-      return;
-    }
-
-    pauseAll(item);
-    item.autoPaused = false;
-    item.playPending = true;
-    item.toggle.setAttribute('aria-busy', 'true');
-    // A subtle ring overlays the existing control until the real video owns a
-    // decoded frame; the video element itself always remains visible.
-    item.loading = !item.frameReady;
-    syncState(item);
-    setStatus(item, item.frameReady ? '' : 'Loading video…');
-
-    if (viaAutoplay) {
-      // Autoplay must begin muted; the attribute also covers the window
-      // between load() and the play() promise settling.
-      item.video.muted = true;
-      item.video.autoplay = true;
-    }
-    prepareItem(item, 'auto');
-
-    try {
-      await item.video.play();
-    } catch {
-      // Autoplay rejection or a network failure: clear the autoplay intent and
-      // leave the video with a usable Play control.
-      item.video.autoplay = false;
-      item.loading = false;
-      setStatus(item, '');
-      syncState(item);
-      syncControl(item);
-    } finally {
-      item.playPending = false;
-      item.toggle.removeAttribute('aria-busy');
-    }
-  };
-
-  const syncFullscreenState = () => {
-    const fsEl = document.fullscreenElement;
+  const pauseAll = (except?: ShowreelItem) => {
     items.forEach((item) => {
-      const active = fsEl !== null && (fsEl === item.slide || item.slide.contains(fsEl));
-      item.slide.classList.toggle('is-fullscreen', active);
-      item.fsBtn?.setAttribute(
-        'aria-label',
-        active ? `Exit full screen: ${item.label}` : `Enter full screen: ${item.label}`,
-      );
+      if (item !== except && !item.video.paused) item.video.pause();
     });
   };
-  document.addEventListener('fullscreenchange', syncFullscreenState);
+
+  const play = async (item: ShowreelItem) => {
+    pauseAll(item);
+    attach(item);
+    item.slide.classList.add('is-waiting');
+    item.video.preload = 'auto';
+    try {
+      // Start from the beginning, not from the cover frame.
+      if (item.video.readyState >= HTMLMediaElement.HAVE_METADATA) item.video.currentTime = 0;
+      else item.video.addEventListener('loadedmetadata', () => (item.video.currentTime = 0), { once: true });
+      await item.video.play();
+      item.slide.classList.add('is-started');
+      item.video.controls = true;
+      item.video.focus({ preventScroll: true });
+    } catch {
+      setStatus(item, 'Video could not start. Please try again.');
+    } finally {
+      item.slide.classList.remove('is-waiting');
+    }
+  };
 
   items.forEach((item) => {
-    item.video.muted = true;
-    item.video.addEventListener('play', () => {
-      item.previouslyPlayed = true;
-      item.autoPaused = false;
-      syncControl(item);
-    });
-    item.video.addEventListener('pause', () => {
-      // Any pause cancels pending autoplay intent so buffered data arriving
-      // later cannot restart a video the user (or viewport exit) stopped.
-      item.video.autoplay = false;
-      item.loading = false;
-      item.toggle.removeAttribute('aria-busy');
-      if (!item.failed) setStatus(item, '');
-      syncState(item);
-      syncControl(item);
-    });
-    // First-frame readiness begins at `loadeddata` (readyState ≥
-    // HAVE_CURRENT_DATA); `waiting`/`canplay`/`playing` then track any
-    // mid-playback buffering stalls.
-    item.video.addEventListener('loadedmetadata', () => {
-      item.metadataReady = true;
-      syncState(item);
-    });
-    item.video.addEventListener('loadeddata', () => {
-      if (
-        item.video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA &&
-        item.video.videoWidth > 0 &&
-        item.video.videoHeight > 0
-      ) {
-        item.frameReady = true;
-        item.loading =
-          !item.video.paused && item.video.readyState < HTMLMediaElement.HAVE_FUTURE_DATA;
-        syncState(item);
-        if (proximityReached && activeItem() === item) promoteActiveNeighborhood(item);
-      }
-    });
-    item.video.addEventListener('playing', () => {
-      item.frameReady = true;
-      item.canPlay = true;
-      item.loading = false;
-      item.toggle.removeAttribute('aria-busy');
-      syncState(item);
-      setStatus(item, '');
-    });
-    item.video.addEventListener('canplay', () => {
-      item.canPlay = true;
-      item.loading = false;
-      item.toggle.removeAttribute('aria-busy');
-      syncState(item);
-      setStatus(item, '');
-      if (proximityReached && activeItem() === item) promoteActiveNeighborhood(item);
-    });
+    item.playBtn.addEventListener('click', () => void play(item));
+    item.video.addEventListener('playing', () => setStatus(item, ''));
     item.video.addEventListener('waiting', () => {
-      if (!item.video.paused) {
-        item.loading = true;
-        item.toggle.setAttribute('aria-busy', 'true');
-        setStatus(item, item.frameReady ? 'Buffering video…' : 'Loading video…');
-        syncState(item);
-      }
+      if (!item.video.paused) setStatus(item, 'Buffering video…');
     });
-    item.video.addEventListener('stalled', () => {
-      if (!item.video.paused && item.video.readyState < HTMLMediaElement.HAVE_FUTURE_DATA) {
-        item.loading = true;
-        item.toggle.setAttribute('aria-busy', 'true');
-        setStatus(item, item.frameReady ? 'Buffering video…' : 'Loading video…');
-        syncState(item);
-      }
-    });
-    item.video.addEventListener('error', () => {
-      item.failed = true;
-      item.loading = false;
-      item.frameReady = false;
-      item.canPlay = false;
-      item.toggle.removeAttribute('aria-busy');
-      syncState(item);
-      setStatus(item, 'Video failed to load.');
-      syncControl(item);
-    });
-    item.toggle.addEventListener('click', () => {
-      if (item.video.paused) {
-        item.userPaused = false;
-        item.autoPaused = false;
-        void playItem(item, false);
-      } else {
-        item.userPaused = true;
-        item.autoPaused = false;
-        item.video.pause();
-      }
-    });
-    item.fsBtn?.addEventListener('click', async () => {
-      try {
-        if (document.fullscreenElement) {
-          await document.exitFullscreen();
-          return;
-        }
-        if (item.slide.requestFullscreen) {
-          // Fullscreen the slide (not the bare video) so the custom
-          // play/pause and fullscreen controls stay available.
-          await item.slide.requestFullscreen();
-        } else {
-          // iOS Safari offers no element fullscreen; fall back to the
-          // native video player fullscreen.
-          (item.video as FullscreenVideo).webkitEnterFullscreen?.();
-        }
-      } catch {
-        // Rejected request (permissions/user-agent policy): controls stay
-        // usable and no unhandled rejection surfaces.
-      }
-    });
-    syncState(item);
+    item.video.addEventListener('error', () => setStatus(item, 'Video failed to load.'));
+    item.source.addEventListener('error', () => setStatus(item, 'Video failed to load.'));
   });
 
-  // The slide nearest the track's horizontal centre is the "active" one.
-  function activeItem(): ShowreelItem {
-    const center = showreelTrack.scrollLeft + showreelTrack.clientWidth / 2;
-    let nearest = items[0];
-    let bestDistance = Number.POSITIVE_INFINITY;
-    items.forEach((item) => {
-      const slideCenter = item.slide.offsetLeft + item.slide.clientWidth / 2;
-      const distance = Math.abs(center - slideCenter);
-      if (distance < bestDistance) {
-        bestDistance = distance;
-        nearest = item;
-      }
-    });
-    return nearest;
-  }
-
-  /** Attach every remaining source once the reel is near. The active slide
-   * and its immediate circular neighbours receive full preload; any more
-   * distant slide starts with metadata only. */
-  const prepareApproachingItems = () => {
-    if (proximityReached) return;
-    proximityReached = true;
-
-    const active = activeItem();
-    const activeIndex = items.indexOf(active);
-    items.forEach((item, index) => {
-      const distance = Math.abs(index - activeIndex);
-      const circularDistance = Math.min(distance, items.length - distance);
-      prepareItem(item, circularDistance <= 1 ? 'auto' : 'metadata');
-    });
-  };
-
-  /** Start muted playback of the active slide when every gate allows it. */
-  const maybeAutoplay = () => {
-    if (!sectionVisible || document.hidden || !autoplayEligible()) return;
-    const active = activeItem();
-    if (active.userPaused) return;
-    void playItem(active, true);
-  };
-
-  // Give the first video a full-preload head start immediately after the
-  // priority Hero portrait has loaded and decoded. No window-load gate, idle
-  // callback, or fixed delay sits between Hero readiness and source attach.
-  let firstWarmStarted = false;
-  const warmFirst = () => {
-    if (firstWarmStarted) return;
-    firstWarmStarted = true;
-    prepareItem(items[0], 'auto');
-  };
-  const heroPortrait = document.querySelector<HTMLImageElement>('.hero-portrait');
-  const afterHeroDecode = () => {
-    if (!heroPortrait || typeof heroPortrait.decode !== 'function') {
-      warmFirst();
-      return;
-    }
-    void heroPortrait.decode().then(warmFirst, warmFirst);
-  };
-
-  if (!heroPortrait || (heroPortrait.complete && heroPortrait.naturalWidth > 0)) {
-    afterHeroDecode();
-  } else {
-    heroPortrait.addEventListener('load', afterHeroDecode, { once: true });
-    heroPortrait.addEventListener('error', warmFirst, { once: true });
-  }
-
   if ('IntersectionObserver' in window) {
-    // Attach videos 2â€“4 once, 800px before the reel reaches the viewport.
-    const warm = new IntersectionObserver(
+    const near = new IntersectionObserver(
       (entries) => {
         if (!entries.some((entry) => entry.isIntersecting)) return;
-        prepareApproachingItems();
-        warm.disconnect();
+        items.forEach(attach);
+        near.disconnect();
       },
       { rootMargin: '800px 0px' },
     );
-    warm.observe(track);
+    near.observe(track);
 
-    const player = new IntersectionObserver(
+    const visible = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          sectionVisible = entry.isIntersecting && entry.intersectionRatio >= 0.4;
-          if (sectionVisible) maybeAutoplay();
-          // Only a full exit pauses — between 0–40% visibility playback
-          // continues, so there is no flicker at the threshold edge.
-          else if (!entry.isIntersecting) pauseAll();
-        });
+        if (entries.some((entry) => !entry.isIntersecting)) pauseAll();
       },
-      { threshold: [0, 0.4] },
+      { threshold: 0 },
     );
-    player.observe(track);
+    visible.observe(track);
+  } else {
+    items.forEach(attach);
   }
 
-  // Hidden tab pauses playback; returning resumes only slides that were
-  // auto-paused (a manual pause is remembered via userPaused).
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) pauseAll();
-    else maybeAutoplay();
   });
 
-  // Swiping to another slide pauses the rest and prepares/plays the newly
-  // nearest slide in the next animation frame — no arbitrary settle delay.
+  // Swiping or using the arrows pauses whatever is playing on other slides.
   let scrollFrame = 0;
   track.addEventListener(
     'scroll',
@@ -1147,11 +852,14 @@ export function initShowreel(): void {
       if (scrollFrame) return;
       scrollFrame = window.requestAnimationFrame(() => {
         scrollFrame = 0;
-        const active = activeItem();
+        const center = track.scrollLeft + track.clientWidth / 2;
+        const active = items.reduce((best, item) =>
+          Math.abs(item.slide.offsetLeft + item.slide.clientWidth / 2 - center) <
+          Math.abs(best.slide.offsetLeft + best.slide.clientWidth / 2 - center)
+            ? item
+            : best,
+        );
         pauseAll(active);
-        prepareApproachingItems();
-        promoteActiveNeighborhood(active);
-        maybeAutoplay();
       });
     },
     { passive: true },

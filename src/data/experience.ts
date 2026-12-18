@@ -43,7 +43,7 @@ export const experience: Experience[] = [
     company: 'SSH International',
     role: 'Infrastructure Design & BIM Engineer',
     period: 'Feb 2024 - Apr 2025',
-    location: 'Cairo, Egypt',
+    location: 'Cairo, Egypt (Gulf projects)',
     points: [
       'Designed sewerage, stormwater, potable water, and irrigation networks in SewerGEMS and WaterGEMS.',
       'Built detailed Civil 3D wet and dry utility models and ran Navisworks review cycles for clash detection and resolution.',
@@ -60,7 +60,7 @@ export const experience: Experience[] = [
     company: 'Trojan Construction Group',
     role: 'BIM Infrastructure Engineer',
     period: 'Nov 2022 - Feb 2024',
-    location: 'Cairo, Egypt',
+    location: 'Cairo, Egypt (Gulf projects)',
     points: [
       'Modelled complete wet and dry utility networks in Civil 3D to LOD 400 across three Abu Dhabi master developments.',
       'Produced coordinated 2D shop drawings, resolving model discrepancies before issue.',

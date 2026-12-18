@@ -17,11 +17,28 @@ const ogImageAlt = `${site.author} — ${site.role}`;
 // a simple WebPage schema so they do not claim to be the person's profile URL.
 const personSchema = {
   '@type': 'Person',
+  '@id': `${site.url}/#person`,
   name: site.name,
-  jobTitle: site.role,
+  alternateName: site.author,
+  jobTitle: 'BIM Coordinator',
+  description,
+  image: ogImage,
   email: `mailto:${contact.email}`,
   telephone: contact.phone,
   address: { '@type': 'PostalAddress', addressLocality: 'Dubai', addressCountry: 'AE' },
+  worksFor: { '@type': 'Organization', name: 'Parsons Corporation', url: 'https://www.parsons.com' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Zagazig University' },
+  knowsAbout: [
+    'Building Information Modelling (BIM)',
+    'ISO 19650',
+    'BIM coordination',
+    'Clash detection',
+    'Civil 3D',
+    'Navisworks',
+    'Dynamo',
+    'Roads and utilities infrastructure',
+  ],
+  knowsLanguage: ['ar', 'en'],
   url: `${site.url}/`,
   sameAs: socials.map((social) => social.href),
 };
@@ -68,6 +85,7 @@ const structuredData = Astro.url.pathname === '/'
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={ogImageAlt} />
     <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_US" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
