@@ -13,6 +13,7 @@ import {
 import {
   initSmoothScroll,
   initHeroAnimation,
+  initTypewriterTitle,
   initScrollReveals,
   initSkillBars,
 } from './animations';
@@ -54,6 +55,7 @@ function boot() {
 
     // Animations
     initHeroAnimation();
+    initTypewriterTitle();
     initScrollReveals();
     initSkillBars();
   } catch (err) {

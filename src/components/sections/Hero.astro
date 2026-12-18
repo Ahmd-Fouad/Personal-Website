@@ -4,6 +4,8 @@ import { Icon } from 'astro-icon/components';
 import { site, hero } from '@data/site';
 import heroImg from '../../assets/Hero-PImg.png';
 
+const headlineCharacterCount = Math.max(...hero.headlines.map((title) => title.length));
+const headlineLabels = hero.headlines.join(' / ');
 const heroImageWidths = [212, 240, 320, 360, 424, 480, 640, 720, 848, 960, 1122];
 ---
 
@@ -20,8 +22,21 @@ const heroImageWidths = [212, 240, 320, 360, 424, 480, 640, 720, 848, 960, 1122]
       >
         {hero.greeting}
       </h1>
-      <h2 class="hero-el hero-title text-gradient text-center font-bold 992:text-start">
-        {hero.headlines.map((title) => <span class="hero-title-part">{title}</span>)}
+      <h2
+        class="hero-el hero-title text-gradient text-center font-bold 992:text-start"
+        aria-label={headlineLabels}
+      >
+        <span
+          class="typewriter-title"
+          data-typewriter
+          data-text={hero.headline}
+          data-texts={hero.headlines.join('|')}
+          style={`--typewriter-ch: ${headlineCharacterCount}`}
+          aria-hidden="true"
+        >
+          <span class="typewriter-text" data-typewriter-text>{hero.headline}</span>
+          <span class="typewriter-cursor" aria-hidden="true"></span>
+        </span>
       </h2>
       <p
         class="hero-el hero-tagline mx-auto max-w-[650px] text-center text-base text-text-muted sm:text-lg 992:mx-0 992:text-start xl:text-2xl"
@@ -29,18 +44,18 @@ const heroImageWidths = [212, 240, 320, 360, 424, 480, 640, 720, 848, 960, 1122]
         {hero.tagline}
       </p>
       <div
-        class="hero-el hero-actions flex w-full flex-wrap items-center justify-center gap-3 sm:gap-4 992:justify-start"
+        class="hero-el hero-actions flex w-full flex-col items-center justify-center gap-3 480:flex-row 480:flex-nowrap sm:gap-4 992:justify-start"
       >
         <a
-          href="#contact"
-          class="neu-btn hero-action w-full max-w-[15rem] rounded-full py-3 text-center text-lg font-semibold 480:w-52"
+          href="#projects"
+          class="neu-btn hero-action inline-flex w-full max-w-72 items-center justify-center rounded-full whitespace-nowrap px-3 py-3 text-center text-base font-semibold 480:w-auto 480:min-w-0 480:max-w-52 480:flex-1 480:basis-0 480:text-lg"
         >
-          Contact Me
+          View Projects
         </a>
         <a
           href={site.cvPath}
           download={site.cvDownloadName}
-          class="neu-btn hero-action download-cv inline-flex w-full max-w-[15rem] items-center justify-center gap-2 rounded-full py-3 text-lg font-semibold 480:w-52"
+          class="neu-btn hero-action download-cv inline-flex w-full max-w-72 items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 py-3 text-base font-semibold 480:w-auto 480:min-w-0 480:max-w-52 480:flex-1 480:basis-0 480:text-lg"
         >
           Download CV
           <Icon
@@ -53,7 +68,7 @@ const heroImageWidths = [212, 240, 320, 360, 424, 480, 640, 720, 848, 960, 1122]
     </div>
 
     <div
-      class="hero-el hero-img w-[min(64vw,13.25rem,27svh)] shrink-0 480:w-[min(15rem,30svh)] 992:w-[min(20rem,48svh)] lg:w-[min(22.5rem,50svh)] xl:w-[min(26.5rem,56svh)] 2xl:w-[min(30rem,56svh)]"
+      class="hero-el hero-img w-[min(56vw,11.5rem,23svh)] shrink-0 480:w-[min(13rem,26svh)] 992:w-[min(17.5rem,42svh)] lg:w-[min(19.5rem,44svh)] xl:w-[min(23rem,49svh)] 2xl:w-[min(26rem,49svh)]"
     >
       <div class="hero-img-frame">
       <Image
