@@ -10,7 +10,10 @@ const projectCardWidths = [320, 480, 640, 960, 1280, 1600];
 const projectModalWidths = [640, 800, 1200, 1600];
 const projectImageQuality = 90;
 // e.g. "UAE · Saudi Arabia · Kuwait", in order of first appearance.
-const countries = [...new Set(projects.map((p) => p.location.split(',').pop()!.trim()))].join(' · ');
+const countryNames: Record<string, string> = { KSA: 'Saudi Arabia', KW: 'Kuwait' };
+const countries = [...new Set(projects.map((p) => p.location.split(',').pop()!.trim()))]
+  .map((code) => countryNames[code] ?? code)
+  .join(' · ');
 const imageWidths = (image: { width: number }, candidates: number[]) => {
   const within = candidates.filter((width) => width <= image.width);
   return within.length ? within : [image.width];
@@ -46,7 +49,7 @@ const imageWidths = (image: { width: number }, candidates: number[]) => {
               </p>
               <h3 class="project-title mt-1.5">{project.title}</h3>
               <p class="mt-1 text-[0.95rem] text-text-muted">
-                {project.role}, {project.company}
+                {project.role}, {project.companyShort}
               </p>
               <button
                 type="button"
