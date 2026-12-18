@@ -57,7 +57,7 @@ export const hero = {
   headline: 'BIM Coordinator',
   headlines: ['BIM Coordinator', 'Infrastructure Engineer'],
   tagline:
-    'Coordinating ISO 19650 BIM delivery for roads and wet and dry utilities, from contractor-side modelling and shop drawings to consultant-side oversight of RTA infrastructure projects.',
+    'Coordinating ISO 19650 BIM delivery for roads and wet & dry utilities — from contractor-side modelling and shop drawings on Aldar and Modon projects to consultant-side oversight of RTA projects in Dubai.',
 } as const;
 
 export const about = {
