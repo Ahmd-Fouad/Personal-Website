@@ -10,6 +10,8 @@ import balGhaiylam from '../assets/images/Bal Ghaiylam.png';
 import shura from '../assets/images/shura island.png';
 import alSader from '../assets/images/projects/al-sader.png';
 import alJurf from '../assets/images/projects/al-jurf-phase-3b.png';
+import r1121Pk01 from '../assets/images/projects/r1121-1-al-khail-hessa.jpg';
+import r1121Pk02 from '../assets/images/projects/r1121-2-jvc-access.jpg';
 
 // Every cover image is a local asset run through Astro's image pipeline
 // (astro:assets / Sharp), so `image` is always resolved ImageMetadata.
@@ -29,6 +31,44 @@ export interface Project {
 
 // New projects first; previous project order remains preserved.
 export const projects: Project[] = [
+  {
+    id: 10,
+    title: 'Al Khail Road & Hessa Street Junction',
+    modalTitle: 'R1121-PK01: Development of the Junction Between Al Khail Road and Hessa Street',
+    image: r1121Pk01,
+    location: 'Dubai, UAE',
+    companyShort: 'Parsons',
+    company: 'Parsons Corporation',
+    role: 'BIM Coordinator (Consultant)',
+    year: '2026',
+    description:
+      'Contract R1121-PK01 for Dubai’s Roads and Transport Authority (RTA) develops the junction between Hessa Street and Al Khail Road: road corridors and ramps, bridges, an underpass, and wet and dry utilities segregated by authority. The contractor delivers an LOD 400 construction model and an LOD 500 as-built and asset information model under ISO 19650, with Parsons as the consultant overseeing BIM delivery.',
+    contributions: [
+      'Review the contractor’s BIM Mobilization Plan, BEP and information delivery schedule against the EIR and ISO 19650.',
+      'Monitor LOD 400/500 compliance, CDE workflows and information exchange procedures.',
+      'Lead BIM coordination meetings and track implementation progress.',
+      'Issue technical review comments with corrective actions.',
+    ],
+  },
+  {
+    id: 11,
+    title: 'Hessa Street Access to JVC',
+    modalTitle: 'R1121-PK02: Development of Access to Jumeirah Village Circle from Hessa Street',
+    image: r1121Pk02,
+    location: 'Dubai, UAE',
+    companyShort: 'Parsons',
+    company: 'Parsons Corporation',
+    role: 'BIM Coordinator (Consultant)',
+    year: '2026',
+    description:
+      'Contract R1121-PK02 for RTA improves access to Jumeirah Village Circle from Hessa Street, between Al Khail Road and Sheikh Mohammed Bin Zayed Road. The scope covers the IC02 and IC05 interchanges and their bridges, the IC4-UP1 underpass, road corridors, and eleven utility networks (four wet, seven dry), coordinated in one federated model georeferenced to Dubai Local TM.',
+    contributions: [
+      'Review the contractor’s BIM Mobilization Plan, BEP and information delivery schedule against the EIR and ISO 19650.',
+      'Monitor LOD 400/500 compliance, CDE workflows and information exchange procedures.',
+      'Lead BIM coordination meetings and track implementation progress.',
+      'Issue technical review comments with corrective actions.',
+    ],
+  },
   {
     id: 8,
     title: 'Al-Sadr Housing',
@@ -75,7 +115,7 @@ export const projects: Project[] = [
     image: montage,
     location: 'Riyadh, KSA',
     companyShort: 'SSH',
-    company: 'SSH International',
+    company: 'SSH Consultant',
     role: 'BIM Modeler',
     year: '2025',
     description:
@@ -95,7 +135,7 @@ export const projects: Project[] = [
     image: mina,
     location: 'Ras Al Khaimah, UAE',
     companyShort: 'SSH',
-    company: 'SSH International',
+    company: 'SSH Consultant',
     role: 'BIM Modeler',
     year: '2025',
     description:
@@ -113,7 +153,7 @@ export const projects: Project[] = [
     image: s5,
     location: 'Sabah Al-Ahmad, KW',
     companyShort: 'SSH',
-    company: 'SSH International',
+    company: 'SSH Consultant',
     role: 'BIM Modeler',
     year: '2025',
     description:
@@ -131,7 +171,7 @@ export const projects: Project[] = [
     image: baniyas,
     location: 'Abu Dhabi, UAE',
     companyShort: 'Trojan',
-    company: 'Trojan Construction Group',
+    company: 'Trojan Company',
     role: 'BIM Modeler',
     year: '2024',
     description:
@@ -149,7 +189,7 @@ export const projects: Project[] = [
     image: saadiyat,
     location: 'Abu Dhabi, UAE',
     companyShort: 'Trojan',
-    company: 'Trojan Construction Group',
+    company: 'Trojan Company',
     role: 'BIM Modeler',
     year: '2024',
     description:
@@ -167,7 +207,7 @@ export const projects: Project[] = [
     image: balGhaiylam,
     location: 'Abu Dhabi, UAE',
     companyShort: 'Trojan',
-    company: 'Trojan Construction Group',
+    company: 'Trojan Company',
     role: 'BIM Modeler',
     year: '2024',
     description:

@@ -13,6 +13,9 @@ export const education = {
     icon: 'fa6-solid:certificate',
     title: 'Certifications & Courses',
     items: [
+      'Autodesk Certified Professional: Civil 3D',
+      'Autodesk Certified Professional: Navisworks',
+      'Autodesk Certified Professional: ACC',
       'BIM Coordination Diploma (Niqat Global)',
       'Advanced Dynamo for Civil 3D (Autodesk)',
       'Advanced Civil 3D, Advanced Navisworks Manage, Revit Coordination Workshop (Niqat Global)',
@@ -23,8 +26,8 @@ export const education = {
   graduation: {
     icon: 'fa6-solid:graduation-cap',
     title: 'Graduation Project',
-    subject: 'Sanitary Engineering',
-    grade: 'Grade: Excellent With Honor (94%)',
+    subject: 'Complete Water-Cycle System',
+    grade: 'Grade: Excellent',
     points: [
       'Designed a complete water cycle system covering collection, purification, distribution, and sewage treatment processes.',
       'Developed water and wastewater networks to transport treated water from the source to consumers and collect sewage for treatment.',
