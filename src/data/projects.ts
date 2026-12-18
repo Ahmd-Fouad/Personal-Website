@@ -33,13 +33,13 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: 10,
-    title: 'Al Khail Road & Hessa Street Junction',
+    title: 'Hessa Junction',
     modalTitle: 'R1121-PK01: Development of the Junction Between Al Khail Road and Hessa Street',
     image: r1121Pk01,
     location: 'Dubai, UAE',
     companyShort: 'Parsons',
     company: 'Parsons Corporation',
-    role: 'BIM Coordinator (Consultant)',
+    role: 'BIM Coordinator',
     year: '2026',
     description:
       'Contract R1121-PK01 for Dubai’s Roads and Transport Authority (RTA) develops the junction between Hessa Street and Al Khail Road: road corridors and ramps, bridges, an underpass, and wet and dry utilities segregated by authority. The contractor delivers an LOD 400 construction model and an LOD 500 as-built and asset information model under ISO 19650, with Parsons as the consultant overseeing BIM delivery.',
@@ -52,13 +52,13 @@ export const projects: Project[] = [
   },
   {
     id: 11,
-    title: 'Hessa Street Access to JVC',
+    title: 'JVC Access',
     modalTitle: 'R1121-PK02: Development of Access to Jumeirah Village Circle from Hessa Street',
     image: r1121Pk02,
     location: 'Dubai, UAE',
     companyShort: 'Parsons',
     company: 'Parsons Corporation',
-    role: 'BIM Coordinator (Consultant)',
+    role: 'BIM Coordinator',
     year: '2026',
     description:
       'Contract R1121-PK02 for RTA improves access to Jumeirah Village Circle from Hessa Street, between Al Khail Road and Sheikh Mohammed Bin Zayed Road. The scope covers the IC02 and IC05 interchanges and their bridges, the IC4-UP1 underpass, road corridors, and eleven utility networks (four wet, seven dry), coordinated in one federated model georeferenced to Dubai Local TM.',
