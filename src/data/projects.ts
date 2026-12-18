@@ -108,7 +108,8 @@ export const projects: Project[] = [
   },
   {
     id: 9,
-    title: 'Qasr Al-Jurf (Phase 3B)',
+    title: 'Qasr Al-Jurf',
+    modalTitle: 'Qasr Al-Jurf (Phase 3B)',
     image: alJurf,
     imageCredit: imageCredits.developerRender,
     location: 'Abu Dhabi, UAE',
