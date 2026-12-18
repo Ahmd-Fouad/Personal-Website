@@ -114,12 +114,19 @@ const desktopLinks = navLinks.filter((l) => l.href !== '#contact' && l.href !== 
     z-index: 0;
     width: var(--nav-indicator-w, 0px);
     height: 2.35rem;
-    border: 1px solid var(--border);
+    border: 1px solid color-mix(in oklab, var(--accent) 42%, transparent);
     border-radius: 999px;
-    background:
-      radial-gradient(circle at 28% 18%, color-mix(in oklab, var(--accent) 28%, transparent), transparent 38%),
-      color-mix(in oklab, var(--accent) 13%, transparent);
-    box-shadow: var(--nu-inset-sm), 0 8px 24px -18px var(--accent);
+    /* Soft accent glass: lighter at the top, a fine top highlight and a
+       warm glow underneath, so the pill reads as a raised, lit control. */
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--accent) 26%, transparent),
+      color-mix(in oklab, var(--accent) 10%, transparent)
+    );
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, var(--brand-cream) 22%, transparent),
+      inset 0 -1px 0 color-mix(in oklab, var(--accent) 18%, transparent),
+      0 10px 22px -12px color-mix(in oklab, var(--accent) 70%, transparent);
     opacity: 0;
     transform: translate3d(var(--nav-indicator-x, 0px), -50%, 0) scaleX(0.96);
     transform-origin: center;
@@ -129,6 +136,22 @@ const desktopLinks = navLinks.filter((l) => l.href !== '#contact' && l.href !== 
       opacity 0.25s ease;
     pointer-events: none;
   }
+  /* Short accent bar under the active label. */
+  #nav-active-indicator::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 4px;
+    width: 1.1rem;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--brand-cream));
+    transform: translateX(-50%);
+    opacity: 0.9;
+  }
+  :global([data-theme="light"]) #nav-active-indicator::after {
+    background: linear-gradient(90deg, var(--accent), var(--accent-text));
+  }
   #nav-active-indicator.is-ready {
     opacity: 1;
     transform: translate3d(var(--nav-indicator-x, 0px), -50%, 0) scaleX(1);
@@ -137,8 +160,12 @@ const desktopLinks = navLinks.filter((l) => l.href !== '#contact' && l.href !== 
     isolation: isolate;
   }
   .nav-link.active {
+    color: var(--brand-cream);
+    text-shadow: 0 0 14px color-mix(in oklab, var(--accent) 45%, transparent);
+  }
+  :global([data-theme="light"]) .nav-link.active {
     color: var(--accent-text);
-    text-shadow: 0 0 18px color-mix(in oklab, var(--accent) 34%, transparent);
+    text-shadow: none;
   }
   .mobile-nav-link.active {
     background: color-mix(in oklab, var(--accent) 13%, transparent);

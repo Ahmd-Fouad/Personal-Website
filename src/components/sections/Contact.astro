@@ -5,7 +5,7 @@ import { contact, socials } from '@data/site';
 
 const infoCards = [
   { icon: 'fa6-solid:envelope', motion: 'floating', label: 'Email', value: contact.email, href: `mailto:${contact.email}` },
-  { icon: 'fa6-solid:phone', motion: 'floating-slow', label: 'Phone', value: contact.phone, href: `tel:${contact.phone}` },
+  { icon: 'fa6-solid:phone', motion: 'floating-slow', label: 'Phone', value: contact.phoneDisplay, href: `tel:${contact.phone}` },
   { icon: 'fa6-solid:location-dot', motion: 'floating-reverse', label: 'Location', value: contact.location },
 ];
 
@@ -109,6 +109,24 @@ const fields: {
       <div class="reveal order-1 mb-4 md:mb-0">
         <h3 class="mb-4 text-2xl font-semibold">Contact Information</h3>
         <div class="space-y-3">
+          <div class="neu-card rounded-xl p-6">
+            <h4 class="mb-4 font-bold">Connect with me</h4>
+            <div class="flex flex-wrap gap-3">
+              {
+                socials.map((social) => (
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 rounded-full bg-primary/20 px-5 py-3 font-semibold text-primary-text transition-all duration-300 hover:scale-105 hover:bg-primary hover:text-ink"
+                  >
+                    <Icon name={social.icon} class="h-5 w-5" aria-hidden="true" />
+                    {social.label}
+                  </a>
+                ))
+              }
+            </div>
+          </div>
           {
             infoCards.map((card) => (
               <div class="neu-card neu-card-hover flex items-start gap-4 rounded-xl p-6">
@@ -130,25 +148,6 @@ const fields: {
               </div>
             ))
           }
-
-          <div class="neu-card rounded-xl p-6">
-            <h4 class="mb-4 font-bold">Connect with me</h4>
-            <div class="flex flex-wrap gap-4">
-              {
-                socials.map((social) => (
-                  <a
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="grid h-12 w-12 place-items-center rounded-full bg-primary/20 text-primary-text transition-all duration-300 hover:scale-110 hover:bg-primary hover:text-ink"
-                    aria-label={social.label}
-                  >
-                    <Icon name={social.icon} class="h-5 w-5" aria-hidden="true" />
-                  </a>
-                ))
-              }
-            </div>
-          </div>
         </div>
       </div>
     </div>

@@ -7,8 +7,9 @@ export const site = {
   role: 'BIM Coordinator | Infrastructure Engineer',
   title: 'Ahmed Fouad | BIM Coordinator & Infrastructure Engineer',
   url: 'https://ahmed-fouad.netlify.app',
+  // Kept under ~160 characters so search results show it in full.
   description:
-    'BIM Coordinator and Infrastructure Engineer with 4+ years delivering coordinated road and utility models across 10+ UAE and GCC projects for clients including RTA and Aldar. ISO 19650, EIR compliance, BEP/MIDP, federated coordination, and Dynamo/C# automation.',
+    'BIM Coordinator and Infrastructure Engineer in Dubai: 4+ years of ISO 19650 BIM delivery for roads and utilities on 10+ UAE and GCC projects for RTA and Aldar.',
   keywords:
     'Ahmed Fouad, BIM Coordinator, Infrastructure Engineer, Civil Engineer, ISO 19650, EIR, BEP, MIDP, CDE, Clash Detection, BIM QA/QC, Wet Utilities, Dry Utilities, Roadworks, Dynamo, C#, Civil 3D, Navisworks, Revit, ACC, Asite, RTA, Aldar, Dubai, UAE, GCC Projects, BIM Infrastructure',
   author: 'Ahmed Fouad',
@@ -20,6 +21,7 @@ export const site = {
 export const contact = {
   email: 'Ahmd.O.Fouad@gmail.com',
   phone: '+971562959168',
+  phoneDisplay: '+971 56 295 9168',
   location: 'Dubai, UAE',
 } as const;
 
@@ -48,14 +50,12 @@ export interface SocialLink {
 export const socials: SocialLink[] = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ahmd-fouad', icon: 'fa6-brands:linkedin-in' },
   { label: 'GitHub', href: 'https://github.com/Ahmd-Fouad', icon: 'fa6-brands:github' },
-  { label: 'X (Twitter)', href: 'https://x.com/Ahmd_0sman', icon: 'fa6-brands:x-twitter' },
-  { label: 'Facebook', href: 'https://www.facebook.com/Ahmd0sman/', icon: 'fa6-brands:facebook-f' },
-  { label: 'Instagram', href: 'https://www.instagram.com/ahmd0sman/', icon: 'fa6-brands:instagram' },
 ];
 
 export const hero = {
   greeting: site.name,
-  headline: 'BIM Coordinator',
+  // Shown in full as static text (no typing animation) so the whole job title
+  // is always readable, including with reduced motion and on first paint.
   headlines: ['BIM Coordinator', 'Infrastructure Engineer'],
   tagline:
     'Coordinating ISO 19650 BIM delivery for roads and wet and dry utilities, from contractor-side modelling and shop drawings to consultant-side oversight of RTA infrastructure projects.',
@@ -78,5 +78,5 @@ export const about = {
 export const footer = {
   // Year is resolved at build time so the notice never goes stale.
   copyright: `© ${new Date().getFullYear()} Ahmed Fouad. All rights reserved.`,
-  tagline: 'Built with passion for BIM & Design Infrastructure',
+  tagline: 'Built with passion for BIM & Infrastructure Design',
 } as const;

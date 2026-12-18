@@ -7,11 +7,22 @@ import s5 from '../assets/images/s5.jpeg';
 import baniyas from '../assets/images/Baniyas West.png';
 import saadiyat from '../assets/images/Saadiyat-Lagoons.png';
 import balGhaiylam from '../assets/images/Bal Ghaiylam.png';
-import shura from '../assets/images/shura island.png';
 import alSader from '../assets/images/projects/al-sader.png';
 import alJurf from '../assets/images/projects/al-jurf-phase-3b.png';
 import r1121Pk01 from '../assets/images/projects/r1121-1-al-khail-hessa.jpg';
 import r1121Pk02 from '../assets/images/projects/r1121-2-jvc-access.jpg';
+
+// Where a cover image comes from, shown as a caption so visitors can tell the
+// developer's marketing renders apart from my own model and drawing work.
+export const imageCredits = {
+  developerRender: 'Developer’s project render, shown for context',
+  rtaVisual: 'Project visualisation from the RTA contract documents',
+} as const;
+
+export interface ProjectHighlight {
+  label: 'Scope' | 'Standards' | 'Coordination' | 'Deliverables' | 'Outcome';
+  text: string;
+}
 
 // Every cover image is a local asset run through Astro's image pipeline
 // (astro:assets / Sharp), so `image` is always resolved ImageMetadata.
@@ -20,37 +31,44 @@ export interface Project {
   title: string;
   modalTitle?: string; // when the modal heading differs from the card
   image: ImageMetadata;
+  /** Caption naming the image source (developer render, RTA visual, my work). */
+  imageCredit: string;
   /** Stretch the whole cover image to fill the detail popup instead of cropping it. */
   modalImageFit?: 'stretch';
   location: string;
   companyShort: string; // shown on the card
   company: string; // shown in the modal details
   role: string;
-  year: string;
+  /** Employment period with that company, e.g. 2022–2024. */
+  period: string;
   description: string;
-  contributions: string[];
+  /** 3–4 project-specific points: scope, standards, deliverables, outcome. */
+  highlights: ProjectHighlight[];
 }
+
+const parsons = { companyShort: 'Parsons', company: 'Parsons Corporation', role: 'BIM Coordinator', period: '2026–Present' };
+const innovo = { companyShort: 'Innovo Group', company: 'Innovo Group', role: 'BIM Coordinator', period: '2025–2026' };
+const ssh = { companyShort: 'SSH', company: 'SSH International', role: 'Infrastructure Design & BIM Engineer', period: '2024–2025' };
+const trojan = { companyShort: 'Trojan', company: 'Trojan Construction Group', role: 'BIM Infrastructure Engineer', period: '2022–2024' };
 
 // New projects first; previous project order remains preserved.
 export const projects: Project[] = [
   {
     id: 10,
-    title: 'Hessa Junction',
+    title: 'Hessa & Al Khail Junction',
     modalTitle: 'R1121-PK01: Development of the Junction Between Al Khail Road and Hessa Street',
     image: r1121Pk01,
+    imageCredit: imageCredits.rtaVisual,
     modalImageFit: 'stretch',
     location: 'Dubai, UAE',
-    companyShort: 'Parsons',
-    company: 'Parsons Corporation',
-    role: 'BIM Coordinator',
-    year: '2026',
+    ...parsons,
     description:
-      'Contract R1121-PK01 for Dubai’s Roads and Transport Authority (RTA) develops the junction between Hessa Street and Al Khail Road: road corridors and ramps, bridges, an underpass, and wet and dry utilities segregated by authority. The contractor delivers an LOD 400 construction model and an LOD 500 as-built and asset information model under ISO 19650, with Parsons as the consultant overseeing BIM delivery.',
-    contributions: [
-      'Review the contractor’s BIM Mobilization Plan, BEP and information delivery schedule against the EIR and ISO 19650.',
-      'Monitor LOD 400/500 compliance, CDE workflows and information exchange procedures.',
-      'Lead BIM coordination meetings and track implementation progress.',
-      'Issue technical review comments with corrective actions.',
+      'Contract R1121-PK01 for Dubai’s Roads and Transport Authority (RTA) develops the junction between Hessa Street and Al Khail Road. Parsons is the consultant overseeing the contractor’s BIM delivery.',
+    highlights: [
+      { label: 'Scope', text: 'Road corridors and ramps, bridges, an underpass, and wet and dry utilities segregated by authority.' },
+      { label: 'Standards', text: 'Contractor delivery checked against the EIR and ISO 19650: an LOD 400 construction model and an LOD 500 as-built and asset information model.' },
+      { label: 'Deliverables', text: 'Reviews of the contractor’s BIM Mobilization Plan, BEP and information delivery schedule; monitoring of CDE workflows and information exchange.' },
+      { label: 'Outcome', text: 'I lead the BIM coordination meetings, track implementation progress, and issue technical review comments with corrective actions.' },
     ],
   },
   {
@@ -58,188 +76,147 @@ export const projects: Project[] = [
     title: 'JVC Access',
     modalTitle: 'R1121-PK02: Development of Access to Jumeirah Village Circle from Hessa Street',
     image: r1121Pk02,
+    imageCredit: imageCredits.rtaVisual,
     modalImageFit: 'stretch',
     location: 'Dubai, UAE',
-    companyShort: 'Parsons',
-    company: 'Parsons Corporation',
-    role: 'BIM Coordinator',
-    year: '2026',
+    ...parsons,
     description:
-      'Contract R1121-PK02 for RTA improves access to Jumeirah Village Circle from Hessa Street, between Al Khail Road and Sheikh Mohammed Bin Zayed Road. The scope covers the IC02 and IC05 interchanges and their bridges, the IC4-UP1 underpass, road corridors, and eleven utility networks (four wet, seven dry), coordinated in one federated model georeferenced to Dubai Local TM.',
-    contributions: [
-      'Review the contractor’s BIM Mobilization Plan, BEP and information delivery schedule against the EIR and ISO 19650.',
-      'Monitor LOD 400/500 compliance, CDE workflows and information exchange procedures.',
-      'Lead BIM coordination meetings and track implementation progress.',
-      'Issue technical review comments with corrective actions.',
+      'Contract R1121-PK02 for RTA improves access to Jumeirah Village Circle from Hessa Street, between Al Khail Road and Sheikh Mohammed Bin Zayed Road. Parsons is the consultant overseeing the contractor’s BIM delivery.',
+    highlights: [
+      { label: 'Scope', text: 'The IC02 and IC05 interchanges and their bridges, the IC4-UP1 underpass, road corridors, and eleven utility networks (four wet, seven dry) in one federated model georeferenced to Dubai Local TM.' },
+      { label: 'Standards', text: 'Contractor delivery checked against the EIR and ISO 19650, with LOD 400 construction and LOD 500 as-built requirements.' },
+      { label: 'Deliverables', text: 'Reviews of the contractor’s BIM Mobilization Plan, BEP and information delivery schedule; monitoring of CDE workflows and information exchange.' },
+      { label: 'Outcome', text: 'I lead the BIM coordination meetings, track implementation progress, and issue technical review comments with corrective actions.' },
     ],
   },
   {
     id: 8,
-    title: 'Al-Sadr Housing',
+    title: 'Al-Sader',
+    modalTitle: 'Al-Sader National Housing',
     image: alSader,
+    imageCredit: imageCredits.developerRender,
     location: 'Abu Dhabi, UAE',
-    companyShort: 'Innovo Group',
-    company: 'Innovo Group',
-    role: 'BIM Coordinator',
-    year: '2026',
+    ...innovo,
     description:
-      'Al Sader National Housing is a large-scale infrastructure development in Abu Dhabi, developed by Aldar Projects on behalf of Abu Dhabi Housing Authority (ADHA). The project supports a modern residential community across 209.41 hectares, including 840 plots and 800 residential villas. Its scope covers roads, streetscapes, sidewalks, cycle tracks, stormwater, sewerage, water, electrical, and telecom networks.',
-    contributions: [
-      'Coordinated BIM workflows and project information delivery.',
-      'Prepared the MIDP for model deliverables and responsibilities.',
-      'Developed and updated the BEP based on project BIM requirements.',
-      'Created and managed Sheet Set Manager for organized drawing submissions.',
-      'Prepared and assigned property sets for accurate model information.',
-      'Supported multidisciplinary coordination and structured BIM delivery.',
+      'Al-Sader National Housing is a large-scale infrastructure development in Abu Dhabi, delivered by Aldar Projects for the Abu Dhabi Housing Authority (ADHA): a residential community of 840 plots and 800 villas across 209.41 hectares.',
+    highlights: [
+      { label: 'Scope', text: 'Roads, streetscapes, sidewalks, cycle tracks, stormwater, sewerage, water, electrical and telecom networks.' },
+      { label: 'Standards', text: 'BEP and MIDP prepared and maintained per ISO 19650 and Aldar EIR v3.0; property sets assigned so model elements carry the required information.' },
+      { label: 'Deliverables', text: 'The MIDP of model deliverables and responsibilities, BEP updates, and drawing sets organised and batch-published with Sheet Set Manager.' },
+      { label: 'Outcome', text: 'Federated coordination across disciplines, part of the 500+ clashes I resolved before client submissions at Innovo.' },
     ],
   },
   {
     id: 9,
-    title: 'Naseem Al-Jurf',
+    title: 'Qasr Al-Jurf',
+    modalTitle: 'Qasr Al-Jurf (Phase 3B)',
     image: alJurf,
+    imageCredit: imageCredits.developerRender,
     location: 'Abu Dhabi, UAE',
-    companyShort: 'Innovo Group',
-    company: 'Innovo Group',
-    role: 'BIM Coordinator',
-    year: '2025',
+    ...innovo,
     description:
-      'Naseem Al Jurf Phase 3B is an infrastructure development in Qasr Al Jurf, Ghantoot, Abu Dhabi. The project is part of IMKAN’s Al Jurf coastal community and covers approximately 226,547 m². It includes residential villas, apartment buildings, townhouses, retail areas, and infrastructure works supporting the wider development.',
-    contributions: [
-      'Coordinated BIM workflows for infrastructure project delivery.',
-      'Managed model coordination for roads, utilities, and infrastructure networks.',
-      'Supported shop drawings, coordination drawings, and as-built documentation.',
-      'Organized BIM documentation and project deliverables.',
-      'Reviewed model data and drawing outputs for consistency.',
-      'Supported multidisciplinary coordination and information management.',
+      'Qasr Al-Jurf (Phase 3B) is an infrastructure development in Ghantoot, Abu Dhabi, within IMKAN’s Al Jurf coastal community. It covers approximately 226,547 m² of villas, apartment buildings, townhouses and retail areas.',
+    highlights: [
+      { label: 'Scope', text: 'Model coordination for the roads, utilities and infrastructure networks serving Phase 3B.' },
+      { label: 'Standards', text: 'Information managed under ISO 19650 workflows in ACC, with model data and drawing outputs reviewed for consistency.' },
+      { label: 'Deliverables', text: 'Shop drawings, coordination drawings and as-built documentation.' },
+      { label: 'Outcome', text: 'Federated coordination across disciplines, part of the 500+ clashes I resolved before client submissions at Innovo.' },
     ],
   },
   {
     id: 5,
     title: 'Montage Wadi Safar',
     image: montage,
-    location: 'Riyadh, KSA',
-    companyShort: 'SSH',
-    company: 'SSH Consultant',
-    role: 'BIM Modeler',
-    year: '2025',
+    imageCredit: imageCredits.developerRender,
+    location: 'Riyadh, Saudi Arabia',
+    ...ssh,
     description:
-      'Montage Wadi Safar is an exclusive luxury development in the scenic Wadi Safar area of Riyadh, KSA. It blends modern elegance with natural beauty, featuring upscale villas, premium hospitality, and world-class amenities for a refined and serene lifestyle.',
-    contributions: [
-      'Modeled detailed 3D models for all networks and roads.',
-      'Used dynamo to assign all elements property sets.',
-      'Used ACC to Coordinate and deliver models and sheets.',
-      'Used Navisworks to deliver clash free models.',
-      'Created TIDP and SSM for smooth delivery.',
+      'Montage Wadi Safar is a luxury development in the Wadi Safar area of Riyadh, with villas, hospitality and resort amenities.',
+    highlights: [
+      { label: 'Scope', text: 'Detailed 3D models of all utility networks and roads.' },
+      { label: 'Standards', text: 'Delivery planned with a TIDP and Sheet Set Manager; Dynamo used to assign property sets to every model element.' },
+      { label: 'Deliverables', text: 'Coordinated models and sheets issued through ACC, plus the MIDP and utilities cross sections shown in the Visual Portfolio.' },
+      { label: 'Outcome', text: 'Clash-free models checked in Navisworks; part of the 300+ shop drawings and 15+ Dynamo scripts (~35% less manual modelling time) I delivered at SSH.' },
     ],
   },
   {
     id: 7,
-    title: 'Mina Al-Arab',
-    modalTitle: 'Mina Al-Arab Development',
+    title: 'Mina Al Arab',
     image: mina,
+    imageCredit: imageCredits.developerRender,
     location: 'Ras Al Khaimah, UAE',
-    companyShort: 'SSH',
-    company: 'SSH Consultant',
-    role: 'BIM Modeler',
-    year: '2025',
+    ...ssh,
     description:
-      'Mina Al Arab is a vibrant waterfront community in Ras Al Khaimah, UAE, offering a unique blend of modern living and natural beauty. Featuring scenic beaches, lush landscapes, and premium residential developments, it’s designed for a relaxed coastal lifestyle with world-class amenities.',
-    contributions: [
-      '2D and 3D models for wet utilities and roads.',
-      'Detailed shop drawings sheets for utilities and roads.',
-      'Used ACC to coordinate with other disciplines.',
-      'Zero clash models using Navisworks.',
+      'Mina Al Arab is a waterfront community in Ras Al Khaimah, with beaches, landscaped areas and residential developments.',
+    highlights: [
+      { label: 'Scope', text: '2D and 3D models of the wet utilities and roads, including the utilities corridor shown in the Visual Portfolio.' },
+      { label: 'Coordination', text: 'Coordinated with the other disciplines in ACC and checked in Navisworks to zero clashes before issue.' },
+      { label: 'Deliverables', text: 'Detailed shop drawing sheets for utilities and roads.' },
+      { label: 'Outcome', text: 'Zero-clash models at issue; part of the 300+ shop drawings I delivered at SSH, reducing potential RFIs.' },
     ],
   },
   {
     id: 6,
     title: 'S5 Development',
     image: s5,
-    location: 'Sabah Al-Ahmad, KW',
-    companyShort: 'SSH',
-    company: 'SSH Consultant',
-    role: 'BIM Modeler',
-    year: '2025',
+    imageCredit: imageCredits.developerRender,
+    location: 'Sabah Al-Ahmad, Kuwait',
+    ...ssh,
     description:
-      'S5 Development is a modern residential zone within Sabah Al Ahmad Residential City, Kuwait. Strategically located inland, it features organized layouts, wide roads, and essential infrastructure—offering strong potential for future growth and investment.',
-    contributions: [
-      '2D and 3D models for wet utilities and roads.',
-      'Detailed shop drawings sheets for utilities and roads.',
-      'Used ACC to coordinate with other disciplines.',
-      'Zero clash models using Navisworks.',
+      'S5 Development is a residential zone within Sabah Al-Ahmad Residential City, Kuwait, with organised layouts, wide roads and the infrastructure that serves them.',
+    highlights: [
+      { label: 'Scope', text: '2D and 3D models of the wet utilities and roads.' },
+      { label: 'Coordination', text: 'Coordinated with the other disciplines in ACC and checked in Navisworks to zero clashes before issue.' },
+      { label: 'Deliverables', text: 'Detailed shop drawing sheets for utilities and roads.' },
+      { label: 'Outcome', text: 'Zero-clash models at issue; part of the 300+ shop drawings I delivered at SSH, reducing potential RFIs.' },
     ],
   },
   {
     id: 2,
     title: 'Baniyas West',
     image: baniyas,
+    imageCredit: imageCredits.developerRender,
     location: 'Abu Dhabi, UAE',
-    companyShort: 'Trojan',
-    company: 'Trojan Company',
-    role: 'BIM Modeler',
-    year: '2024',
+    ...trojan,
     description:
-      'Baniyas West is a premier waterfront community by the Abu Dhabi Housing Authority, featuring over 4,000 villas along serene canals. Designed for UAE citizens, it offers lush parks, modern amenities, and a peaceful family lifestyle that blends contemporary living with natural beauty.',
-    contributions: [
-      'Created 2D models for zone 3 with no clashes.',
-      'Modeled detailed wet utilities for zone 3.',
-      'Installed profiles for wet utilities.',
-      'Solved all clashes between (sewer, storm, IRR, PW).',
+      'Baniyas West is a waterfront community by the Abu Dhabi Housing Authority, with over 4,000 villas along canals for UAE citizens.',
+    highlights: [
+      { label: 'Scope', text: 'Detailed wet utilities for Zone 3: sewer, storm, irrigation and potable water.' },
+      { label: 'Standards', text: 'Modelled in Civil 3D to LOD 400.' },
+      { label: 'Deliverables', text: 'Clash-free 2D models for Zone 3 and installed long-section profiles for the wet utility networks.' },
+      { label: 'Outcome', text: 'All clashes between sewer, storm, irrigation and potable water resolved before issue.' },
     ],
   },
   {
     id: 1,
     title: 'Saadiyat Lagoons',
     image: saadiyat,
+    imageCredit: imageCredits.developerRender,
     location: 'Abu Dhabi, UAE',
-    companyShort: 'Trojan',
-    company: 'Trojan Company',
-    role: 'BIM Modeler',
-    year: '2024',
+    ...trojan,
     description:
-      'Saadiyat Lagoons is a luxury residential community on Saadiyat Island, Abu Dhabi. Surrounded by mangroves and scenic lagoons, it offers modern living, sustainable design, and premium amenities in a tranquil natural setting. Designed to foster a close connection with nature.',
-    contributions: [
-      'Modeled wet and dry utilities for cluster 1A.',
-      'Clash detection for all models.',
-      'Delivered profiles with construction data.',
-      'Coordinated my cluster with other package clusters.',
+      'Saadiyat Lagoons is a residential community on Saadiyat Island, Abu Dhabi, set among mangroves and lagoons.',
+    highlights: [
+      { label: 'Scope', text: 'Wet and dry utilities for Cluster 1A.' },
+      { label: 'Standards', text: 'Modelled in Civil 3D to LOD 400, with clash detection run on all models.' },
+      { label: 'Deliverables', text: 'Profiles with construction data, the Navisworks checks and storm profile shown in the Visual Portfolio, and the model walkthrough in the showreel.' },
+      { label: 'Outcome', text: 'My cluster coordinated with the adjacent package clusters before federation.' },
     ],
   },
   {
     id: 3,
-    title: 'Bal Ghaiylam',
+    title: 'BalGhaiylam',
     image: balGhaiylam,
+    imageCredit: imageCredits.developerRender,
     location: 'Abu Dhabi, UAE',
-    companyShort: 'Trojan',
-    company: 'Trojan Company',
-    role: 'BIM Modeler',
-    year: '2024',
+    ...trojan,
     description:
-      'Balghaiylam is a premier residential development in Abu Dhabi by the Abu Dhabi Housing Authority, offering over 1,700 modern villas surrounded by green spaces and coastal views. The community is designed to provide families with a peaceful, sustainable, and high-quality lifestyle.',
-    contributions: [
-      'Solved all 2D clashes for all networks.',
-      'Modeled detailed wet utilities and telecom.',
-      'Clash detection for all cluster networks.',
-      'Detailed shop drawings for wet utilities.',
-      'Created 4D and 5D models and simulation video.',
-    ],
-  },
-  {
-    id: 4,
-    title: 'Shura Island',
-    image: shura,
-    location: 'Tabuk, KSA',
-    companyShort: 'Al-Dafe',
-    company: 'Al-Dafe Company',
-    role: 'BIM Modeler',
-    year: '2023',
-    description:
-      'Shura Island is the centerpiece of Saudi Arabia’s Red Sea Project, designed as a world-class luxury tourism destination. The island will feature exclusive resorts, pristine beaches, and sustainable design, blending modern architecture with the natural beauty of the Red Sea.',
-    contributions: [
-      'Modeled wet utilities for zone (2, 4, 7, 9).',
-      'Detailed 2D shop drawings for wet utilities.',
-      'Coordinated with other companies using BIM360.',
-      'Modeled precise excavation trenches.',
+      'BalGhaiylam is a residential development in Abu Dhabi by the Abu Dhabi Housing Authority, with over 1,700 villas, green spaces and coastal views.',
+    highlights: [
+      { label: 'Scope', text: 'Detailed wet utilities and telecom, with clash detection across all cluster networks.' },
+      { label: 'Standards', text: 'Modelled in Civil 3D to LOD 400.' },
+      { label: 'Deliverables', text: 'Detailed shop drawings for the wet utilities, plus 4D and 5D models and a construction simulation video.' },
+      { label: 'Outcome', text: 'All 2D clashes resolved across the networks before issue.' },
     ],
   },
 ];

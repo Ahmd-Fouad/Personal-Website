@@ -76,9 +76,9 @@ export const process: ProcessStep[] = [
       'Reviewing the EIR and project scope, then setting up the BEP, MIDP/TIDP, and CDE workflows the team delivers against.',
   },
   {
-    title: '3D Modeling & BIM Setup',
+    title: '3D Modelling & BIM Setup',
     description:
-      'Creating detailed 3D models in Civil3D with proper standards, families, and project templates.',
+      'Creating detailed 3D models in Civil 3D with proper standards, styles, and project templates.',
   },
   {
     title: 'Coordination & Clash Detection',

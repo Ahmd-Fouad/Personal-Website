@@ -4,8 +4,6 @@ import { Icon } from 'astro-icon/components';
 import { site, hero } from '@data/site';
 import heroImg from '../../assets/Hero-PImg.png';
 
-const headlineCharacterCount = Math.max(...hero.headlines.map((title) => title.length));
-const headlineLabels = hero.headlines.join(' / ');
 const heroImageWidths = [212, 240, 320, 360, 424, 480, 640, 720, 848, 960, 1122];
 ---
 
@@ -22,21 +20,8 @@ const heroImageWidths = [212, 240, 320, 360, 424, 480, 640, 720, 848, 960, 1122]
       >
         {hero.greeting}
       </h1>
-      <h2
-        class="hero-el hero-title text-gradient text-center font-bold 992:text-start"
-        aria-label={headlineLabels}
-      >
-        <span
-          class="typewriter-title"
-          data-typewriter
-          data-text={hero.headline}
-          data-texts={hero.headlines.join('|')}
-          style={`--typewriter-ch: ${headlineCharacterCount}`}
-          aria-hidden="true"
-        >
-          <span class="typewriter-text" data-typewriter-text>{hero.headline}</span>
-          <span class="typewriter-cursor" aria-hidden="true"></span>
-        </span>
+      <h2 class="hero-el hero-title text-gradient text-center font-bold 992:text-start">
+        {hero.headlines.map((title) => <span class="hero-title-part">{title}</span>)}
       </h2>
       <p
         class="hero-el hero-tagline mx-auto max-w-[650px] text-center text-base text-text-muted sm:text-lg 992:mx-0 992:text-start xl:text-2xl"
