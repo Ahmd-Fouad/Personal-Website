@@ -4,7 +4,7 @@ import { Icon } from 'astro-icon/components';
 import SectionHeading from '../ui/SectionHeading.astro';
 import { projects } from '@data/projects';
 
-// Card slot tops out around 767 CSS px (100vw below md) and the modal slot at
+// Card slot (max three per row) tops out around 767 CSS px (100vw below md) and the modal slot at
 // 800px, so 1600w covers 2× density on both; wider variants are never selected.
 const projectCardWidths = [320, 480, 640, 960, 1280, 1600];
 const projectModalWidths = [640, 800, 1200, 1600];
@@ -20,7 +20,7 @@ const imageWidths = (image: { width: number }, candidates: number[]) => {
   <div class="container-x">
     <SectionHeading lead="Featured" highlight="Projects" />
 
-    <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       {
         projects.map((project) => (
           <article class="neu-card neu-card-hover reveal group flex flex-col overflow-hidden rounded-2xl">
@@ -29,7 +29,7 @@ const imageWidths = (image: { width: number }, candidates: number[]) => {
                 src={project.image}
                 alt={`${project.title}: ${project.imageCredit}`}
                 widths={imageWidths(project.image, projectCardWidths)}
-                sizes="(min-width: 1280px) 25vw, (min-width: 768px) 50vw, 100vw"
+                sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                 quality={projectImageQuality}
                 loading="lazy"
                 class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
