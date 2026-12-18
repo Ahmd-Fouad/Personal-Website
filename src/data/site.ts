@@ -53,12 +53,16 @@ export const socials: SocialLink[] = [
 ];
 
 export const hero = {
-  // Small label line above the name, then the name set as three stacked lines.
-  eyebrow: ['BIM Coordinator', 'Infrastructure', 'Dubai, UAE'],
-  nameLines: ['Ahmed', 'Osman', 'Fouad'],
+  name: 'Ahmed Osman Fouad',
   title: 'BIM Coordinator & Infrastructure Engineer',
   tagline:
     'Coordinating ISO 19650 BIM delivery for roads and wet & dry utilities — from contractor-side modelling and shop drawings on Aldar and Modon projects to consultant-side oversight of RTA projects in Dubai.',
+  // Proof strip at the foot of the home section.
+  proof: [
+    { value: '4+ years', label: 'Infrastructure experience' },
+    { value: '10+ projects', label: 'Across the UAE and GCC' },
+    { value: 'Parsons / RTA', label: 'Consultant-side BIM oversight' },
+  ],
 } as const;
 
 // Headline figures from the CV, shown as a drawing title block under the

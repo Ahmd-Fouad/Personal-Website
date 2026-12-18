@@ -9,31 +9,13 @@ const heroImageWidths = [212, 240, 320, 360, 424, 480, 640, 720, 848, 960, 1122]
 
 <section
   id="home"
-  class="hero-gradient relative flex items-center justify-center overflow-hidden"
+  class="hero-gradient relative flex flex-col overflow-hidden"
 >
   <div
     class="hero-inner container-x z-10 flex flex-col-reverse items-center justify-center text-center 992:flex-row 992:justify-between 992:text-start"
   >
     <div class="hero-copy w-full max-w-[680px] 992:flex-1">
-      <p class="hero-el hero-eyebrow">
-        {
-          hero.eyebrow.map((item, i) => (
-            <span>
-              {i > 0 && <span class="hero-eyebrow-sep" aria-hidden="true">/</span>}
-              {item}
-            </span>
-          ))
-        }
-      </p>
-      <h1 class="hero-el hero-name font-heading">
-        {
-          hero.nameLines.map((line) => (
-            <>
-              <span class="hero-name-line">{line}</span>{' '}
-            </>
-          ))
-        }
-      </h1>
+      <h1 class="hero-el hero-name font-heading">{hero.name}</h1>
       <p class="hero-el hero-title text-gradient font-heading font-bold">{hero.title}</p>
       <p
         class="hero-el hero-tagline mx-auto max-w-[650px] text-center text-base text-text-muted sm:text-lg 992:mx-0 992:text-start xl:text-2xl"
@@ -84,9 +66,22 @@ const heroImageWidths = [212, 240, 320, 360, 424, 480, 640, 720, 848, 960, 1122]
     </div>
   </div>
 
+  <div class="container-x z-10">
+    <ul class="hero-el hero-proof" aria-label="At a glance">
+      {
+        hero.proof.map((item) => (
+          <li class="hero-proof-item">
+            <span class="hero-proof-value">{item.value}</span>
+            <span class="hero-proof-label">{item.label}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
   <a
     href="#about"
-    class="absolute bottom-[clamp(0.85rem,3svh,2.5rem)] left-1/2 z-10 -translate-x-1/2 animate-bounce text-text transition-transform duration-300 hover:scale-125 hover:text-primary-text"
+    class="hero-scroll z-10 mx-auto animate-bounce text-text transition-transform duration-300 hover:scale-125 hover:text-primary-text"
     aria-label="Scroll to About section"
   >
     <Icon name="fa6-solid:chevron-down" class="h-6 w-6" aria-hidden="true" />

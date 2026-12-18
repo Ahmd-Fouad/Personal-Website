@@ -485,11 +485,11 @@
      between. On exceptionally short screens the min-block-size lets the page
      scroll naturally rather than crushing content further. */
   .hero-inner {
-    min-block-size: 100svh;
+    flex: 1;
     gap: clamp(1.4rem, 3.2svh, 2.5rem);
     padding-block:
       calc(var(--nav-h, 4.5rem) + clamp(0.5rem, 1.5svh, 1.5rem))
-      clamp(3rem, 8svh, 5.5rem);
+      clamp(1.5rem, 4svh, 3rem);
   }
 
   .hero-copy {
@@ -865,47 +865,85 @@ html[data-doc-hidden] .soft-pulse {
 /* The name is the largest element in the hero (about 1.3x the role line)
    at every width. This unlayered rule intentionally outranks the utility
    text-size classes. */
+/* The name sits on one line at every width: its size follows the copy
+   column (cqi) so it shrinks with the screen instead of wrapping. */
 .hero-name {
-  font-size: clamp(2rem, min(12cqi, 6svh), 5.5rem);
+  font-size: min(clamp(1.4rem, 9cqi, 4.75rem), 8.5svh);
   font-weight: 700;
-  line-height: 0.92;
+  line-height: 1.05;
   letter-spacing: -0.005em;
-  text-transform: uppercase;
-}
-.hero-name-line {
-  display: block;
-}
-@media (min-width: 992px) {
-  .hero-name {
-    font-size: clamp(2.6rem, min(12cqi, 9svh), 5.5rem);
-  }
+  white-space: nowrap;
 }
 
-/* Small label line above the name: role / field / place. */
-.hero-eyebrow {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.25rem 0;
-  margin-block-end: clamp(0.6rem, 1.8svh, 1.1rem);
-  font-size: clamp(0.55rem, 2.75cqi, 0.82rem);
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-muted);
+/* Proof strip at the foot of the home section: hairline above and below,
+   three items split by hairlines; stacked rows on phones. */
+#home {
+  min-block-size: 100svh;
 }
-@media (min-width: 480px) {
-  .hero-eyebrow {
-    letter-spacing: 0.14em;
+.hero-proof {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block: 1px solid var(--border-strong);
+}
+.hero-proof-item {
+  display: grid;
+  grid-template-columns: 8.6rem 1fr;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding-block: 0.7rem;
+  text-align: start;
+}
+.hero-proof-item + .hero-proof-item {
+  border-block-start: 1px solid var(--border);
+}
+.hero-proof-value {
+  color: var(--text);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.hero-proof-label {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+.hero-scroll {
+  display: block;
+  margin-block: clamp(0.6rem, 2svh, 1.4rem);
+}
+@media (max-width: 339.98px) {
+  .hero-proof-item {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
   }
 }
-.hero-eyebrow-sep {
-  margin-inline: 0.6em;
-  color: var(--accent-text);
-}
-@media (min-width: 992px) {
-  .hero-eyebrow {
-    justify-content: flex-start;
+@media (min-width: 768px) {
+  .hero-proof {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-block: clamp(0.9rem, 2.2svh, 1.6rem);
+  }
+  .hero-proof-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.3rem clamp(1rem, 3vw, 2.5rem);
+  }
+  .hero-proof-item:first-child {
+    padding-inline-start: 0;
+  }
+  .hero-proof-item + .hero-proof-item {
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--border-strong);
+  }
+  .hero-proof-value {
+    font-size: clamp(1.3rem, 0.7rem + 1.3vw, 2.1rem);
+    line-height: 1.1;
+  }
+  .hero-proof-label {
+    font-size: clamp(0.88rem, 0.8rem + 0.25vw, 1.05rem);
   }
 }
 
