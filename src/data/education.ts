@@ -1,10 +1,3 @@
-export interface Credential {
-  name: string;
-  issuer: string;
-  year?: string;
-  verifyUrl?: string;
-}
-
 export const education = {
   academic: {
     icon: 'fa6-solid:graduation-cap',
@@ -16,26 +9,17 @@ export const education = {
       'Specialized in wet utility design and sanitary infrastructure projects, including water and wastewater treatment plants.',
     languages: ['Arabic (Native)', 'English (Advanced, C1)', 'French (Basic)'],
   },
-  // Certifications (issued credentials) are kept apart from training
-  // courses. Add `year` and `verifyUrl` once each credential is confirmed.
+  // Matches the "Certifications & Courses" section of the current CV word
+  // for word: same names, same order, no dates or links the CV does not give.
   certifications: {
     icon: 'fa6-solid:certificate',
-    title: 'Certifications',
+    title: 'Certifications & Courses',
     items: [
-      { name: 'Autodesk Certified Professional: Civil 3D', issuer: 'Autodesk' },
-      { name: 'Autodesk Certified Professional: Navisworks', issuer: 'Autodesk' },
-      { name: 'Autodesk Certified Professional: ACC', issuer: 'Autodesk' },
-      { name: 'EF SET English Certificate, C1 Advanced', issuer: 'EF SET' },
-    ] as Credential[],
-  },
-  courses: {
-    icon: 'fa6-solid:book-open',
-    title: 'Courses & Training',
-    items: [
-      'BIM Coordination Diploma (Niqat Global)',
-      'Advanced Dynamo for Civil 3D (Autodesk)',
-      'Advanced Civil 3D, Advanced Navisworks Manage, Revit Coordination Workshop (Niqat Global)',
-      'Web Development Diploma (Route Academy), supporting BIM tool development',
+      'BIM Coordination Diploma — Niqat Global',
+      'Advanced Dynamo for Civil 3D — Autodesk',
+      'Advanced Civil 3D, Advanced Navisworks Manage, Revit Coordination Workshop — Niqat Global',
+      'EF SET English Certificate, C1 Advanced',
+      'Web Development Diploma — Route Academy (supports BIM tool development)',
     ],
   },
   graduation: {
@@ -85,5 +69,11 @@ export const videoSlides: VideoSlide[] = [
     title: 'Roads and utilities model drive-through',
     subtitle: 'Federated road corridor and utility networks',
     coverTime: 4.5,
+  },
+  {
+    src: `${videoBase}Freelace.mp4`,
+    title: 'Freelance: building model from photos',
+    subtitle: 'Jeddah development, images turned into a 3D model',
+    coverTime: 2.5,
   },
 ];
