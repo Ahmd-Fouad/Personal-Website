@@ -2,96 +2,225 @@
 import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import { site, hero } from '@data/site';
+import CrossSection from '../ui/CrossSection.astro';
 import heroImg from '../../assets/Hero-PImg.png';
 
-const headlineCharacterCount = Math.max(...hero.headlines.map((title) => title.length));
-const headlineLabels = hero.headlines.join(' / ');
-const heroImageWidths = [212, 240, 320, 360, 424, 480, 640, 720, 848, 960, 1122];
+import { heroImageWidths, heroImageSizes } from '@data/heroImage';
 ---
 
-<section
-  id="home"
-  class="hero-gradient relative flex items-center justify-center overflow-hidden"
->
-  <div
-    class="hero-inner container-x z-10 flex flex-col-reverse items-center justify-center text-center 992:flex-row 992:justify-between 992:text-start"
-  >
-    <div class="hero-copy w-full max-w-[680px] 992:flex-1">
-      <h1
-        class="hero-el hero-name text-center font-heading text-3xl font-bold sm:text-4xl 992:text-start xl:text-5xl"
-      >
-        {hero.greeting}
-      </h1>
-      <h2
-        class="hero-el hero-title text-gradient text-center font-bold 992:text-start"
-        aria-label={headlineLabels}
-      >
-        <span
-          class="typewriter-title"
-          data-typewriter
-          data-text={hero.headline}
-          data-texts={hero.headlines.join('|')}
-          style={`--typewriter-ch: ${headlineCharacterCount}`}
-          aria-hidden="true"
-        >
-          <span class="typewriter-text" data-typewriter-text>{hero.headline}</span>
-          <span class="typewriter-cursor" aria-hidden="true"></span>
-        </span>
-      </h2>
-      <p
-        class="hero-el hero-tagline mx-auto max-w-[650px] text-center text-base text-text-muted sm:text-lg 992:mx-0 992:text-start xl:text-2xl"
-      >
-        {hero.tagline}
+<section id="home" class="hero">
+  <div class="container-x hero-top">
+    <div class="hero-copy">
+      <p class="hero-el anno hero-eyebrow text-text-muted">
+        {
+          hero.eyebrow.map((part, i) => (
+            <span>
+              {part}
+              {i < hero.eyebrow.length - 1 && <span class="text-text-faint" aria-hidden="true">/</span>}
+            </span>
+          ))
+        }
       </p>
-      <div
-        class="hero-el hero-actions flex w-full flex-wrap items-center justify-center gap-3 sm:gap-4 992:justify-start"
-      >
-        <a
-          href="#contact"
-          class="neu-btn hero-action w-full max-w-[15rem] rounded-full py-3 text-center text-lg font-semibold 480:w-52"
-        >
-          Contact Me
+      <h1 class="hero-name display">
+        {hero.name[0]}<br />{hero.name[1]}
+      </h1>
+      <p class="hero-el hero-lede">{hero.lede}</p>
+      <div class="hero-el hero-actions">
+        <a href="#projects" class="btn btn-solid">
+          See the projects
+          <Icon name="fa6-solid:arrow-right" class="btn-arrow h-3.5 w-3.5" aria-hidden="true" />
         </a>
-        <a
-          href={site.cvPath}
-          download={site.cvDownloadName}
-          class="neu-btn hero-action download-cv inline-flex w-full max-w-[15rem] items-center justify-center gap-2 rounded-full py-3 text-lg font-semibold 480:w-52"
-        >
+        <a href={site.cvPath} download={site.cvDownloadName} class="btn">
           Download CV
-          <Icon
-            name="fa6-solid:arrow-down"
-            class="download-icon h-4 w-4"
-            aria-hidden="true"
-          />
+          <Icon name="fa6-solid:arrow-down" class="btn-arrow btn-arrow-down h-3.5 w-3.5" aria-hidden="true" />
         </a>
       </div>
     </div>
 
-    <div
-      class="hero-el hero-img w-[min(64vw,13.25rem,27svh)] shrink-0 480:w-[min(15rem,30svh)] 992:w-[min(20rem,48svh)] lg:w-[min(22.5rem,50svh)] xl:w-[min(26.5rem,56svh)] 2xl:w-[min(30rem,56svh)]"
-    >
+    <figure class="hero-img">
       <div class="hero-img-frame">
-      <Image
-        src={heroImg}
-        alt={`${site.name} — ${site.role}`}
-        width={1122}
-        height={1402}
-        widths={heroImageWidths}
-        sizes="(min-width: 1536px) 480px, (min-width: 1280px) 424px, (min-width: 1024px) 360px, (min-width: 992px) 320px, (min-width: 480px) 240px, 64vw"
-        format="webp"
-        quality={88}
-        priority
-        class="hero-portrait"
-      />
+        <Image
+          src={heroImg}
+          alt={`Portrait of ${site.name}`}
+          width={1122}
+          height={1402}
+          widths={heroImageWidths}
+          sizes={heroImageSizes}
+          format="webp"
+          quality={86}
+          priority
+          class="hero-portrait"
+        />
       </div>
-    </div>
+    </figure>
   </div>
 
-  <a
-    href="#about"
-    class="absolute bottom-[clamp(0.85rem,3svh,2.5rem)] left-1/2 z-10 -translate-x-1/2 animate-bounce text-text transition-transform duration-300 hover:scale-125 hover:text-primary-text"
-    aria-label="Scroll to About section"
-  >
-    <Icon name="fa6-solid:chevron-down" class="h-6 w-6" aria-hidden="true" />
-  </a>
+  <div class="hero-xs">
+    <CrossSection />
+  </div>
+
+  <div class="container-x">
+    <dl class="title-block">
+      {
+        hero.record.map((item) => (
+          <div class="tb-cell">
+            <dt class="anno text-text-faint">{item.label}</dt>
+            <dd class="display tb-value">{item.value}</dd>
+          </div>
+        ))
+      }
+      <div class="tb-cell tb-now">
+        <dt class="anno text-text-faint">{hero.now.label}</dt>
+        <dd>
+          <span class="tb-now-value">{hero.now.value}</span>
+          <span class="block text-sm text-text-muted">{hero.now.note}</span>
+        </dd>
+      </div>
+    </dl>
+  </div>
 </section>
+
+<style>
+  .hero {
+    padding-block-start: calc(var(--nav-h, 4rem) + clamp(1.25rem, 4svh, 3rem));
+    padding-block-end: clamp(1rem, 3vw, 2rem);
+  }
+  .hero-top {
+    display: grid;
+    gap: 1.75rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+  .hero-copy {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .hero-img {
+    grid-row: 1;
+    margin: 0;
+    width: 6rem;
+  }
+  @media (min-width: 992px) {
+    .hero-top {
+      grid-template-columns: minmax(0, 1fr) 14rem;
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: end;
+    }
+    .hero-copy {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .hero-img {
+      grid-column: 2;
+      width: 100%;
+    }
+  }
+  @media (min-width: 1280px) {
+    .hero-top {
+      grid-template-columns: minmax(0, 1fr) 16.5rem;
+    }
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.6rem;
+    margin-block-end: 1.1rem;
+  }
+  .hero-eyebrow > span {
+    display: inline-flex;
+    gap: 0.6rem;
+  }
+  .hero-name {
+    font-size: clamp(2.15rem, 5.6vw, 5.4rem);
+    font-stretch: 125%;
+    font-weight: 850;
+    line-height: 0.9;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    text-wrap: initial;
+  }
+  .hero-lede {
+    max-width: 42rem;
+    margin-block-start: clamp(1.1rem, 2.6svh, 1.75rem);
+    font-size: clamp(1.05rem, 1.45vw, 1.25rem);
+    line-height: 1.55;
+    color: var(--text-muted);
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-block-start: clamp(1.5rem, 3.5svh, 2.25rem);
+  }
+
+  .hero-img-frame {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+  }
+  .hero-portrait {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(0.15) contrast(1.02);
+  }
+
+  .hero-xs {
+    margin-block-start: clamp(1.75rem, 5svh, 3rem);
+    border-top: 1px solid var(--line);
+    overflow: hidden;
+  }
+
+  /* Title block: label/value cells, ruled like the corner of a drawing sheet. */
+  .title-block {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+  }
+  .tb-cell {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 0.4rem;
+    padding: 0.9rem 1rem 1rem;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .tb-cell:nth-child(2n) {
+    border-right: 0;
+  }
+  .tb-value {
+    font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+    font-stretch: 110%;
+    line-height: 1;
+  }
+  .tb-now {
+    grid-column: 1 / -1;
+    flex-direction: column;
+    border-bottom: 0;
+  }
+  .tb-now-value {
+    display: block;
+    font-weight: 700;
+    font-size: 1.125rem;
+    color: var(--accent-text);
+  }
+  @media (min-width: 992px) {
+    .title-block {
+      grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.25fr);
+    }
+    .tb-cell {
+      border-bottom: 0;
+    }
+    .tb-cell:nth-child(2n) {
+      border-right: 1px solid var(--line);
+    }
+    .tb-now {
+      grid-column: auto;
+      border-right: 0 !important;
+    }
+  }
+</style>

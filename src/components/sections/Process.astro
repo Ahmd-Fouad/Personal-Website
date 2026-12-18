@@ -3,26 +3,83 @@ import SectionHeading from '../ui/SectionHeading.astro';
 import { process } from '@data/skills';
 ---
 
-<section id="process" class="section-pad relative">
+<section id="process" class="section-pad section-band">
   <div class="container-x">
-    <SectionHeading lead="Work" highlight="Process" />
+    <SectionHeading title="How a package moves" meta="ISO 19650 delivery, in order" />
 
-    <div class="mx-auto max-w-5xl space-y-4 sm:space-y-5">
+    <ol class="steps">
       {
         process.map((step, i) => (
-          <div class="reveal flex flex-col sm:flex-row sm:items-center sm:gap-6">
-            <div class="z-10 shrink-0 -translate-x-4 translate-y-6 sm:translate-x-0 sm:translate-y-0">
-              <div class="neu-chip grid h-14 w-14 place-items-center rounded-full lg:h-16 lg:w-16">
-                <span class="text-2xl font-bold text-primary-text">{i + 1}</span>
-              </div>
-            </div>
-            <div class="neu-card neu-card-hover flex-1 rounded-2xl p-6 text-center 480:text-start">
-              <h3 class="mb-2 text-xl font-bold sm:text-2xl">{step.title}</h3>
-              <p class="text-text-muted">{step.description}</p>
-            </div>
-          </div>
+          <li class="step reveal">
+            <span class="step-node" aria-hidden="true" />
+            <p class="anno text-primary-text">Step {String(i + 1).padStart(2, '0')}</p>
+            <h3 class="step-title">{step.title}</h3>
+            <p class="mt-2 text-[0.95rem] text-text-muted">{step.description}</p>
+          </li>
         ))
       }
-    </div>
+    </ol>
   </div>
 </section>
+
+<style>
+  .steps {
+    display: grid;
+    gap: 2rem;
+    position: relative;
+  }
+  .step {
+    position: relative;
+    padding-inline-start: 2rem;
+  }
+  /* A single run of pipe joining the steps, with a node at each one. */
+  .step::before {
+    content: '';
+    position: absolute;
+    left: 0.3rem;
+    top: 0.4rem;
+    bottom: -2rem;
+    width: 2px;
+    background: var(--line-strong);
+  }
+  .step:last-child::before {
+    display: none;
+  }
+  .step-node {
+    position: absolute;
+    left: 0;
+    top: 0.1rem;
+    width: calc(0.6rem + 2px);
+    height: calc(0.6rem + 2px);
+    border: 2px solid var(--accent);
+    background: var(--bg-2);
+    border-radius: 999px;
+  }
+  .step-title {
+    margin-block-start: 0.4rem;
+    font-weight: 700;
+    font-size: 1.125rem;
+    line-height: 1.25;
+  }
+  @media (min-width: 1024px) {
+    .steps {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1.75rem;
+    }
+    .step {
+      padding-inline-start: 0;
+      padding-block-start: 2rem;
+    }
+    .step::before {
+      left: 0.6rem;
+      right: -1.75rem;
+      top: 0.4rem;
+      bottom: auto;
+      width: auto;
+      height: 2px;
+    }
+    .step-node {
+      top: 0.1rem;
+    }
+  }
+</style>

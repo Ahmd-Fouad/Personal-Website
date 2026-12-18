@@ -1,73 +1,62 @@
 ---
-import { Icon } from 'astro-icon/components';
 import SectionHeading from '../ui/SectionHeading.astro';
 import { education } from '@data/education';
 
 const { academic, certifications, graduation } = education;
 ---
 
-<section id="education" class="section-pad relative">
+<section id="education" class="section-pad section-band">
   <div class="container-x">
-    <SectionHeading lead="Education" highlight="Journey" />
+    <SectionHeading title="Education" meta={academic.meta.replace(' | ', ' · ')} />
 
-    <div class="mx-auto grid max-w-5xl gap-8 md:grid-cols-2">
-      <!-- Academic -->
-      <div class="neu-card neu-card-hover reveal rounded-3xl p-6 xl:p-8">
-        <div class="floating mb-2 text-center text-3xl text-primary-text md:text-start">
-          <Icon name={academic.icon} class="inline-block h-8 w-8" aria-hidden="true" />
+    <div class="grid gap-12 lg:grid-cols-12">
+      <div class="reveal lg:col-span-7">
+        <h3 class="edu-degree">{academic.degree}</h3>
+        <p class="mt-1 text-text-muted">{academic.grade}</p>
+        <p class="mt-4 max-w-[60ch] text-text-muted">{academic.description}</p>
+
+        <div class="mt-8 border-t border-line pt-6">
+          <p class="anno text-text-faint">{graduation.title} · {graduation.subject}</p>
+          <p class="mt-1 font-semibold">{graduation.grade}</p>
+          <ul class="edu-points mt-3 space-y-2 text-text-muted">
+            {graduation.points.map((point) => <li>{point}</li>)}
+          </ul>
         </div>
-        <h3 class="mb-2 text-center text-2xl font-bold md:text-start">{academic.title}</h3>
-        <p class="text-lg font-semibold text-primary-text">{academic.degree}</p>
-        <p class="text-text-muted">{academic.meta}</p>
-        <p class="mb-4 text-text-muted">{academic.grade}</p>
-        <p class="text-text-muted">{academic.description}</p>
-        <p class="mt-4 text-text-muted">
-          <span class="font-semibold text-primary-text">Languages: </span>
-          {academic.languages.join(' · ')}
-        </p>
       </div>
 
-      <!-- Certifications -->
-      <div class="neu-card neu-card-hover reveal rounded-3xl p-6 md:order-2 xl:p-8">
-        <div class="floating-slow mb-2 text-center text-3xl text-primary-text md:text-start">
-          <Icon name={certifications.icon} class="inline-block h-8 w-8" aria-hidden="true" />
-        </div>
-        <h3 class="mb-4 text-center text-2xl font-bold md:text-start">{certifications.title}</h3>
-        <ul class="space-y-2 text-text-muted">
-          {
-            certifications.items.map((item) => (
-              <li class="flex items-baseline gap-2">
-                <Icon name="fa6-solid:award" class="shrink-0 text-primary-text" aria-hidden="true" />
-                <span>{item}</span>
-              </li>
-            ))
-          }
+      <div class="reveal lg:col-span-5">
+        <h3 class="anno border-b border-line-strong pb-2 text-text-faint">{certifications.title}</h3>
+        <ul>
+          {certifications.items.map((item) => <li class="border-b border-line py-3">{item}</li>)}
         </ul>
-      </div>
 
-      <!-- Graduation Project -->
-      <div class="neu-card neu-card-hover reveal rounded-3xl p-6 md:order-3 md:col-span-2 xl:p-8">
-        <div class="floating mb-2 text-center text-3xl text-primary-text md:text-start">
-          <Icon name={graduation.icon} class="inline-block h-8 w-8" aria-hidden="true" />
-        </div>
-        <h3 class="mb-2 text-center text-2xl font-bold md:text-start">{graduation.title}</h3>
-        <p class="text-lg font-semibold text-primary-text">{graduation.subject}</p>
-        <p class="mb-4 text-text-muted">{graduation.grade}</p>
-        <ul class="space-y-2 text-text-muted">
-          {
-            graduation.points.map((point) => (
-              <li class="flex items-baseline gap-2">
-                <Icon
-                  name="fa6-solid:chevron-right"
-                  class="mt-1 h-3 w-3 shrink-0 text-primary-text"
-                  aria-hidden="true"
-                />
-                <span>{point}</span>
-              </li>
-            ))
-          }
+        <h3 class="anno mt-8 border-b border-line-strong pb-2 text-text-faint">Languages</h3>
+        <ul>
+          {academic.languages.map((lang) => <li class="border-b border-line py-3">{lang}</li>)}
         </ul>
       </div>
     </div>
   </div>
 </section>
+
+<style>
+  .edu-degree {
+    font-family: var(--font-display);
+    font-stretch: 110%;
+    font-weight: 750;
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+  }
+  .edu-points li {
+    position: relative;
+    padding-inline-start: 1.25rem;
+  }
+  .edu-points li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.8em;
+    width: 0.6rem;
+    height: 1px;
+    background: var(--text-faint);
+  }
+</style>

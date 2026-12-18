@@ -1,23 +1,46 @@
 ---
-import { Icon } from 'astro-icon/components';
+// AutoCAD's two spaces: Model (dark background) and Layout (the plotted
+// sheet). One button switches between them; the active tab is highlighted.
 ---
 
 <button
   id="theme-toggle"
   type="button"
-  class="neu-btn grid h-10 w-10 place-items-center rounded-full text-primary-text"
-  aria-label="Toggle color theme"
+  class="theme-toggle anno"
+  aria-label="Light theme (Layout view)"
   aria-pressed="false"
 >
-  <Icon name="fa6-solid:moon" class="theme-icon-dark h-4 w-4" aria-hidden="true" />
-  <Icon name="fa6-solid:sun" class="theme-icon-light hidden h-4 w-4" aria-hidden="true" />
+  <span class="tt-tab tt-model" aria-hidden="true">Model</span>
+  <span class="tt-tab tt-layout" aria-hidden="true">Layout</span>
 </button>
 
 <style>
-  :global([data-theme='light']) .theme-icon-dark {
-    display: none;
+  .theme-toggle {
+    display: inline-flex;
+    align-items: stretch;
+    height: 2.25rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    overflow: hidden;
+    font-size: 0.625rem;
   }
-  :global([data-theme='light']) .theme-icon-light {
-    display: block;
+  .tt-tab {
+    display: grid;
+    place-items: center;
+    padding-inline: 0.65rem;
+    color: var(--text-faint);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .tt-layout {
+    border-left: 1px solid var(--line-strong);
+  }
+  :global([data-theme='dark']) .tt-model,
+  :global([data-theme='light']) .tt-layout {
+    background: var(--solid);
+    color: var(--solid-text);
+  }
+  :global([data-theme='dark']) .theme-toggle:hover .tt-layout,
+  :global([data-theme='light']) .theme-toggle:hover .tt-model {
+    color: var(--text);
   }
 </style>

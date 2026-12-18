@@ -48,89 +48,10 @@ export function initHeroAnimation(): void {
 
   timeline.from(copyEls, {
     autoAlpha: 0,
-    y: 28,
-    filter: 'blur(7px)',
-    duration: 0.66,
-    stagger: 0.06,
-    clearProps: 'filter',
+    y: 16,
+    duration: 0.6,
+    stagger: 0.08,
   });
-}
-
-/** Lightweight looping hero job-title typewriter with a reduced-motion fallback. */
-export function initTypewriterTitle(): void {
-  const shell = document.querySelector<HTMLElement>('[data-typewriter]');
-  const textEl = shell?.querySelector<HTMLElement>('[data-typewriter-text]');
-  if (!shell || !textEl || shell.dataset.typewriterStarted === 'true') return;
-
-  const texts = (shell.dataset.texts ?? '')
-    .split('|')
-    .map((item) => item.trim())
-    .filter(Boolean);
-  const fallbackText = shell.dataset.text?.trim() || textEl.textContent?.trim() || '';
-  if (!texts.length && fallbackText) texts.push(fallbackText);
-  if (!texts.length) return;
-
-  shell.dataset.typewriterStarted = 'true';
-
-  if (prefersReducedMotion) {
-    textEl.textContent = texts[0];
-    shell.classList.add('is-complete');
-    return;
-  }
-
-  const startDelay = 420;
-  const typeSpeed = 36;
-  const deleteSpeed = 22;
-  const holdDelay = 1450;
-  const loopDelay = 320;
-  let isActive = true;
-  let textIndex = 0;
-
-  const wait = (ms: number) =>
-    new Promise<void>((resolve) => {
-      window.setTimeout(resolve, ms);
-    });
-
-  const getTypingDelay = (text: string, index: number) => {
-    const current = text[index - 1] ?? '';
-    return current === ' ' ? typeSpeed * 0.6 : typeSpeed + (index % 4) * 4;
-  };
-
-  const runLoop = async () => {
-    await wait(startDelay);
-
-    while (isActive) {
-      const text = texts[textIndex % texts.length];
-
-      shell.classList.add('is-typing');
-      shell.classList.remove('is-deleting', 'is-complete');
-      for (let i = 1; i <= text.length && isActive; i += 1) {
-        textEl.textContent = text.slice(0, i);
-        await wait(getTypingDelay(text, i));
-      }
-
-      shell.classList.remove('is-typing');
-      shell.classList.add('is-complete');
-      await wait(holdDelay);
-
-      shell.classList.add('is-deleting');
-      shell.classList.remove('is-complete');
-      for (let i = text.length - 1; i >= 0 && isActive; i -= 1) {
-        textEl.textContent = text.slice(0, i);
-        await wait(text[i] === ' ' ? deleteSpeed * 0.65 : deleteSpeed);
-      }
-
-      shell.classList.remove('is-deleting');
-      textIndex += 1;
-      await wait(loopDelay);
-    }
-  };
-
-  textEl.textContent = '';
-  window.addEventListener('pagehide', () => {
-    isActive = false;
-  });
-  void runLoop();
 }
 
 /** Scroll-triggered reveals with a soft stagger per viewport batch. */
@@ -139,7 +60,7 @@ export function initScrollReveals(): void {
   if (!reveals.length) return;
 
   if (prefersReducedMotion) {
-    gsap.set(reveals, { opacity: 1, y: 0, scale: 1 });
+    gsap.set(reveals, { opacity: 1, y: 0 });
     return;
   }
 
@@ -147,7 +68,7 @@ export function initScrollReveals(): void {
   // `.reveal` rule in global.css); only hide it for the scroll-in animation
   // once GSAP/ScrollTrigger have actually initialized successfully.
   document.documentElement.classList.add('js-reveal-ready');
-  gsap.set(reveals, { opacity: 0, y: 32, scale: 0.985 });
+  gsap.set(reveals, { opacity: 0, y: 24 });
 
   ScrollTrigger.batch('.reveal', {
     start: 'top 88%',
@@ -158,31 +79,10 @@ export function initScrollReveals(): void {
       gsap.to(batch, {
         opacity: 1,
         y: 0,
-        scale: 1,
-        duration: 0.72,
+        duration: 0.6,
         ease: 'power3.out',
         stagger: 0.09,
         overwrite: true,
       }),
-  });
-}
-
-/** Animate skill meters to their data-width when scrolled into view. */
-export function initSkillBars(): void {
-  const bars = gsap.utils.toArray<HTMLElement>('.skill-fill');
-  bars.forEach((bar) => {
-    const width = bar.getAttribute('data-width') ?? '0';
-    if (prefersReducedMotion) {
-      bar.style.width = `${width}%`;
-      return;
-    }
-    ScrollTrigger.create({
-      trigger: bar,
-      start: 'top 92%',
-      once: true,
-      onEnter: () => {
-        bar.style.width = `${width}%`;
-      },
-    });
   });
 }

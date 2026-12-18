@@ -1,15 +1,15 @@
 ---
 interface Props {
-  lead: string;
-  highlight: string;
+  title: string;
+  /** A short, factual note about the section's contents (counts, places). */
+  meta?: string;
   class?: string;
+  id?: string;
 }
-const { lead, highlight, class: className = '' } = Astro.props;
+const { title, meta, class: className = '', id } = Astro.props;
 ---
 
-<h2
-  class={`section-heading reveal text-center font-heading text-4xl font-bold sm:text-5xl ${className}`}
->
-  {lead}{' '}
-  <span class="text-gradient">{highlight}</span>
-</h2>
+<header class={`section-head reveal ${className}`}>
+  <h2 id={id} class="display section-title">{title}</h2>
+  {meta && <p class="anno text-text-muted">{meta}</p>}
+</header>

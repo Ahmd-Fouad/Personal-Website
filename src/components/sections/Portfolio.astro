@@ -8,57 +8,62 @@ import { portfolioTiles, galleryImages, getGalleryIndex } from '@data/portfolio'
 // at 1000px, so 1600w/1920w cover 2× density; wider variants never get picked.
 const portfolioThumbWidths = [320, 480, 640, 960, 1280, 1600];
 const portfolioGalleryWidths = [720, 1080, 1440, 1920];
-const portfolioImageQuality = 92;
+const portfolioImageQuality = 90;
 const imageWidths = (image: { width: number }, candidates: number[]) => {
   const within = candidates.filter((width) => width <= image.width);
   return within.length ? within : [image.width];
 };
 ---
 
-<section id="portfolio" class="section-pad relative">
+<section id="portfolio" class="section-pad">
   <div class="container-x">
-    <SectionHeading lead="Visual" highlight="Portfolio" />
+    <SectionHeading title="Models & sheets" meta={`${portfolioTiles.length} of ${galleryImages.length} images`} />
 
-    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    <div class="grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
       {
         portfolioTiles.map((tile) => (
-          <figure class="neu-card neu-card-hover reveal group relative h-60 overflow-hidden rounded-3xl border border-border-strong">
-            <button
-              type="button"
-              class="gallery-thumb block h-full w-full cursor-zoom-in overflow-hidden rounded-3xl text-left"
-              data-gallery-open={getGalleryIndex(tile.galleryNumber)}
-              aria-label={`Open ${tile.title} portfolio image`}
-              aria-haspopup="dialog"
-            >
-              <Image
-                src={tile.image}
-                alt={`${tile.title} - ${tile.subtitle}`}
-                widths={imageWidths(tile.image, portfolioThumbWidths)}
-                sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw"
-                quality={portfolioImageQuality}
-                loading="lazy"
-                decoding="async"
-                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <span class="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-ink/70 text-center text-cream opacity-0 backdrop-blur-[2px] transition-opacity duration-300 group-hover:opacity-100">
-                <span class="text-xl font-bold">{tile.title}</span>
-                <span class="text-lg">{tile.subtitle}</span>
-              </span>
-            </button>
+          <figure class="grips-host reveal group m-0">
+            <div class="grips">
+              <span class="grip grip-tl" /><span class="grip grip-tr" /><span class="grip grip-mid" />
+              <span class="grip grip-bl" /><span class="grip grip-br" />
+              <button
+                type="button"
+                class="gallery-thumb block aspect-[4/3] w-full cursor-zoom-in overflow-hidden border border-line bg-surface text-left"
+                data-gallery-open={getGalleryIndex(tile.galleryNumber)}
+                aria-label={`Open ${tile.title}, ${tile.subtitle}, in the gallery`}
+                aria-haspopup="dialog"
+              >
+                <Image
+                  src={tile.image}
+                  alt={`${tile.title} - ${tile.subtitle}`}
+                  widths={imageWidths(tile.image, portfolioThumbWidths)}
+                  sizes="(min-width: 1024px) 24vw, (min-width: 640px) 48vw, 100vw"
+                  quality={portfolioImageQuality}
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </button>
+            </div>
+            <figcaption class="pt-3">
+              <span class="block font-semibold leading-snug">{tile.title}</span>
+              <span class="anno mt-1 block text-text-faint">{tile.subtitle}</span>
+            </figcaption>
           </figure>
         ))
       }
     </div>
 
-    <div class="reveal mt-10 text-center">
+    <div class="reveal mt-10">
       <button
         id="portfolio-btn"
         type="button"
-        class="neu-btn-accent rounded-full px-12 py-3 text-xl font-semibold"
+        class="btn"
         aria-haspopup="dialog"
         data-gallery-open="0"
       >
-        View More
+        Open the full gallery ({galleryImages.length} images)
+        <Icon name="fa6-solid:arrow-right" class="btn-arrow h-3.5 w-3.5" aria-hidden="true" />
       </button>
     </div>
   </div>
@@ -67,12 +72,12 @@ const imageWidths = (image: { width: number }, candidates: number[]) => {
 <!-- Portfolio gallery lightbox -->
 <div
   id="portfolio-modal"
-  class="project-modal fixed inset-0 z-[60] hidden items-center justify-center bg-ink/80 p-3 backdrop-blur-sm sm:p-4"
+  class="project-modal fixed inset-0 z-[60] hidden items-center justify-center bg-ink/85 p-3 sm:p-4"
   role="dialog"
   aria-modal="true"
   aria-label="Portfolio gallery"
 >
-  <div class="neu-card relative flex h-[92svh] w-full max-w-[min(96vw,92rem)] flex-col overflow-hidden rounded-3xl border border-border-strong">
+  <div class="modal-panel relative flex h-[92svh] w-full max-w-[min(96vw,92rem)] flex-col overflow-hidden">
     <button
       type="button"
       class="modal-close modal-icon-btn absolute end-4 top-4 z-20"
@@ -109,7 +114,7 @@ const imageWidths = (image: { width: number }, candidates: number[]) => {
                 loading="lazy"
                 decoding="async"
                 data-gallery-final
-                class="gallery-media-final max-h-full max-w-full rounded-xl object-contain shadow-2xl shadow-ink/30"
+                class="gallery-media-final max-h-full max-w-full object-contain"
               />
             </div>
           </div>
@@ -119,7 +124,7 @@ const imageWidths = (image: { width: number }, candidates: number[]) => {
 
     <p
       id="gallery-counter"
-      class="absolute bottom-4 left-1/2 z-20 -translate-x-1/2 rounded-full bg-ink/70 px-4 py-1 text-sm font-semibold text-cream"
+      class="anno absolute bottom-4 left-1/2 z-20 -translate-x-1/2 border border-line-strong bg-bg px-3 py-1 text-text"
       aria-live="polite"
     >
       1 / {galleryImages.length}

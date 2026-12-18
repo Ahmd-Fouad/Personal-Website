@@ -31,10 +31,10 @@ export interface NavLink {
 export const navLinks: NavLink[] = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
+  { label: 'Experience', href: '#experience' },
   { label: 'Portfolio', href: '#portfolio' },
+  { label: 'Skills', href: '#skills' },
   { label: 'Education', href: '#education' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -54,11 +54,18 @@ export const socials: SocialLink[] = [
 ];
 
 export const hero = {
-  greeting: site.name,
-  headline: 'BIM Coordinator',
-  headlines: ['BIM Coordinator', 'Infrastructure Engineer'],
-  tagline:
-    'Coordinating ISO 19650 BIM delivery for roads and wet and dry utilities, from contractor-side modelling and shop drawings to consultant-side oversight of RTA infrastructure projects.',
+  eyebrow: ['BIM Coordinator', 'Infrastructure', 'Dubai, UAE'],
+  name: ['Ahmed Osman', 'Fouad'],
+  lede:
+    'I coordinate road and utility models across disciplines so drawings reach site without clashes. I’m now on the consultant side with Parsons, overseeing contractor BIM delivery on RTA projects.',
+  // Headline evidence from the CV, shown as a drawing title block.
+  record: [
+    { value: '500+', label: 'Clashes resolved before submission' },
+    { value: '300+', label: 'Shop drawings delivered' },
+    { value: '~35%', label: 'Less modelling time with Dynamo' },
+    { value: '10+', label: 'Infrastructure projects in the UAE & GCC' },
+  ],
+  now: { label: 'Now', value: 'Parsons · RTA', note: 'Consultant-side BIM oversight' },
 } as const;
 
 export const about = {
@@ -67,11 +74,34 @@ export const about = {
     'I bring a rare combination of contractor-side BIM delivery and consultant-side oversight. My work covers EIR compliance, BEP and MIDP preparation and review, federated model coordination, CDE workflows in ACC and Asite, and BIM QA/QC under ISO 19650. Today I review contractor deliverables for LOD 400/500 compliance on RTA projects in Dubai.',
     'I build Dynamo and C# automation that has cut modelling time by ~35% and production time by ~30%, and I use Civil 3D, Navisworks Manage, Revit, and Inventor to turn complex infrastructure into coordinated, buildable models.',
   ],
-  highlights: [
-    { value: '10+', label: 'Projects Delivered' },
-    { value: '4+', label: 'Years Experience' },
-    { value: '500+', label: 'Clashes Resolved' },
-    { value: '300+', label: 'Shop Drawings' },
+  // The two sides of a BIM submission this career has covered.
+  sides: [
+    {
+      label: 'Delivery side',
+      period: '2022 – 2026',
+      summary: 'Modelling, coordinating and issuing: Civil 3D utility and road models, federated clash detection, shop drawings, and BEP/MIDP authoring.',
+      firms: ['Trojan Construction Group', 'SSH International', 'Innovo Group'],
+    },
+    {
+      label: 'Oversight side',
+      period: '2026 – now',
+      summary: 'Reviewing and enforcing: EIR and ISO 19650 compliance, BIM mobilization plans, LOD 400/500 checks, and review comments with corrective actions.',
+      firms: ['Parsons, for RTA'],
+    },
+  ],
+  competencies: [
+    'ISO 19650 information management',
+    'EIR compliance',
+    'BEP, MIDP, TIDP',
+    'CDE management (ACC, Asite)',
+    'Federated model coordination',
+    'Clash detection and resolution',
+    'BIM QA/QC and model auditing',
+    'LOD 300/400/500',
+    'Wet and dry utility modelling',
+    'Roadworks and grading',
+    'Shop drawings and as-builts',
+    'Dynamo and C# automation',
   ],
 } as const;
 

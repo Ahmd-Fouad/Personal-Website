@@ -15,9 +15,7 @@ import Contact from '@components/sections/Contact.astro';
 import Footer from '@components/Footer.astro';
 import heroImg from '../assets/Hero-PImg.png';
 
-const heroImageWidths = [212, 240, 320, 360, 424, 480, 640, 720, 848, 960, 1122];
-const heroImageSizes =
-  '(min-width: 1536px) 480px, (min-width: 1280px) 424px, (min-width: 1024px) 360px, (min-width: 992px) 320px, (min-width: 480px) 240px, 64vw';
+import { heroImageWidths, heroImageSizes } from '@data/heroImage';
 const heroImagePreload = await getImage({
   src: heroImg,
   width: 1122,
@@ -25,7 +23,7 @@ const heroImagePreload = await getImage({
   widths: heroImageWidths,
   sizes: heroImageSizes,
   format: 'webp',
-  quality: 88,
+  quality: 86,
 });
 ---
 
@@ -45,12 +43,12 @@ const heroImagePreload = await getImage({
   <main id="main" tabindex="-1">
     <Hero />
     <About />
-    <Experience />
-    <Skills />
-    <Process />
     <Projects />
+    <Experience />
+    <Process />
     <Portfolio />
     <VideoShowreel />
+    <Skills />
     <Education />
     <Contact />
   </main>
