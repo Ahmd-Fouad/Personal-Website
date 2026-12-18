@@ -55,7 +55,7 @@ const trojan = { companyShort: 'Trojan', company: 'Trojan Construction Group', r
 export const projects: Project[] = [
   {
     id: 10,
-    title: 'Hessa Junction',
+    title: 'Hessa & Al Khail Junction',
     modalTitle: 'R1121-PK01: Development of the Junction Between Al Khail Road and Hessa Street',
     image: r1121Pk01,
     imageCredit: imageCredits.rtaVisual,
