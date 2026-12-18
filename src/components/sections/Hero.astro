@@ -4,8 +4,6 @@ import { Icon } from 'astro-icon/components';
 import { site, hero } from '@data/site';
 import heroImg from '../../assets/Hero-PImg.png';
 
-const headlineCharacterCount = Math.max(...hero.headlines.map((title) => title.length));
-const headlineLabels = hero.headlines.join(' / ');
 const heroImageWidths = [212, 240, 320, 360, 424, 480, 640, 720, 848, 960, 1122];
 ---
 
@@ -17,27 +15,26 @@ const heroImageWidths = [212, 240, 320, 360, 424, 480, 640, 720, 848, 960, 1122]
     class="hero-inner container-x z-10 flex flex-col-reverse items-center justify-center text-center 992:flex-row 992:justify-between 992:text-start"
   >
     <div class="hero-copy w-full max-w-[680px] 992:flex-1">
-      <h1
-        class="hero-el hero-name text-center font-heading text-3xl font-bold sm:text-4xl 992:text-start xl:text-5xl"
-      >
-        {hero.greeting}
+      <p class="hero-el hero-eyebrow">
+        {
+          hero.eyebrow.map((item, i) => (
+            <span>
+              {i > 0 && <span class="hero-eyebrow-sep" aria-hidden="true">/</span>}
+              {item}
+            </span>
+          ))
+        }
+      </p>
+      <h1 class="hero-el hero-name font-heading">
+        {
+          hero.nameLines.map((line) => (
+            <>
+              <span class="hero-name-line">{line}</span>{' '}
+            </>
+          ))
+        }
       </h1>
-      <h2
-        class="hero-el hero-title text-gradient text-center font-bold 992:text-start"
-        aria-label={headlineLabels}
-      >
-        <span
-          class="typewriter-title"
-          data-typewriter
-          data-text={hero.headline}
-          data-texts={hero.headlines.join('|')}
-          style={`--typewriter-ch: ${headlineCharacterCount}`}
-          aria-hidden="true"
-        >
-          <span class="typewriter-text" data-typewriter-text>{hero.headline}</span>
-          <span class="typewriter-cursor" aria-hidden="true"></span>
-        </span>
-      </h2>
+      <p class="hero-el hero-title text-gradient font-heading font-bold">{hero.title}</p>
       <p
         class="hero-el hero-tagline mx-auto max-w-[650px] text-center text-base text-text-muted sm:text-lg 992:mx-0 992:text-start xl:text-2xl"
       >
@@ -68,7 +65,7 @@ const heroImageWidths = [212, 240, 320, 360, 424, 480, 640, 720, 848, 960, 1122]
     </div>
 
     <div
-      class="hero-el hero-img w-[min(56vw,11.5rem,23svh)] shrink-0 480:w-[min(13rem,26svh)] 992:w-[min(17.5rem,42svh)] lg:w-[min(19.5rem,44svh)] xl:w-[min(23rem,49svh)] 2xl:w-[min(26rem,49svh)]"
+      class="hero-el hero-img w-[min(44vw,9.5rem,19svh)] shrink-0 480:w-[min(13rem,26svh)] 992:w-[min(17.5rem,42svh)] lg:w-[min(19.5rem,44svh)] xl:w-[min(23rem,49svh)] 2xl:w-[min(26rem,49svh)]"
     >
       <div class="hero-img-frame">
       <Image

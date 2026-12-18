@@ -53,9 +53,10 @@ export const socials: SocialLink[] = [
 ];
 
 export const hero = {
-  greeting: site.name,
-  headline: 'BIM Coordinator',
-  headlines: ['BIM Coordinator', 'Infrastructure Engineer'],
+  // Small label line above the name, then the name set as three stacked lines.
+  eyebrow: ['BIM Coordinator', 'Infrastructure', 'Dubai, UAE'],
+  nameLines: ['Ahmed', 'Osman', 'Fouad'],
+  title: 'BIM Coordinator & Infrastructure Engineer',
   tagline:
     'Coordinating ISO 19650 BIM delivery for roads and wet & dry utilities — from contractor-side modelling and shop drawings on Aldar and Modon projects to consultant-side oversight of RTA projects in Dubai.',
 } as const;
