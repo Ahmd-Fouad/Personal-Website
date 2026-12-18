@@ -21,8 +21,8 @@ export const experience: Experience[] = [
       'Lead BIM coordination meetings, track implementation progress, and issue technical review comments with corrective actions.',
     ],
     keyProjects: [
-      'R1121-PK01: Junction Between Al Khail Road and Hessa Street (RTA)',
-      'R1121-PK02: Access to Jumeirah Village Circle from Hessa Street (RTA)',
+      'R1121-PK01: Development of the Junction Between Al Khail Road and Hessa Street (RTA)',
+      'R1121-PK02: Development of Access to Jumeirah Village Circle from Hessa Street (RTA)',
     ],
   },
   {
