@@ -1,6 +1,6 @@
-# Ahmed Fouad — Infrastructure BIM Engineer Portfolio
+# Ahmed Fouad — BIM Coordinator Portfolio
 
-Static portfolio for Ahmed Osman Fouad, an Infrastructure BIM Engineer. The site presents professional experience, technical skills, infrastructure projects, visual work, education, and contact information.
+Static portfolio for Ahmed Osman Fouad, a BIM Coordinator and Infrastructure Engineer. The site presents professional experience, technical skills, infrastructure projects, visual work, education, and contact information.
 
 Production: [https://ahmed-fouad.netlify.app](https://ahmed-fouad.netlify.app)
 

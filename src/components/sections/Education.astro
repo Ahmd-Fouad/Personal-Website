@@ -21,6 +21,10 @@ const { academic, certifications, graduation } = education;
         <p class="text-text-muted">{academic.meta}</p>
         <p class="mb-4 text-text-muted">{academic.grade}</p>
         <p class="text-text-muted">{academic.description}</p>
+        <p class="mt-4 text-text-muted">
+          <span class="font-semibold text-primary-text">Languages: </span>
+          {academic.languages.join(' · ')}
+        </p>
       </div>
 
       <!-- Certifications -->

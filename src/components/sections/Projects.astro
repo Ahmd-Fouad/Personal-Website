@@ -114,7 +114,13 @@ const imageWidths = (image: { width: number }, candidates: number[]) => {
               card <img>) while the modal-sized candidate loads underneath and
               fades in once decoded. The final image's fixed height keeps the
               box stable in every state. */}
-          <div class="modal-media relative mb-4 overflow-hidden rounded-2xl" data-modal-media>
+          <div
+            class:list={[
+              'modal-media relative mb-4 overflow-hidden rounded-2xl',
+              project.modalImageFit === 'stretch' && 'modal-media--stretch',
+            ]}
+            data-modal-media
+          >
             <img data-modal-preview alt="" aria-hidden="true" class="modal-media-preview" hidden />
             <Image
               src={project.image}
@@ -125,7 +131,12 @@ const imageWidths = (image: { width: number }, candidates: number[]) => {
               loading="lazy"
               decoding="async"
               data-modal-final
-              class="modal-media-final h-[clamp(10rem,32vh,18rem)] w-full object-cover"
+              class:list={[
+                'modal-media-final w-full',
+                project.modalImageFit === 'stretch'
+                  ? 'h-auto object-fill md:h-[clamp(14rem,45vh,26rem)]'
+                  : 'h-[clamp(10rem,32vh,18rem)] object-cover',
+              ]}
             />
           </div>
           <p class="mb-4 text-text-muted">{project.description}</p>

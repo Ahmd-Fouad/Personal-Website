@@ -4,23 +4,23 @@
 export const site = {
   name: 'Ahmed Osman Fouad',
   shortName: 'A.FOUAD',
-  role: 'Infrastructure BIM Engineer',
-  title: 'Ahmed Fouad | Infrastructure BIM Engineer',
+  role: 'BIM Coordinator | Infrastructure Engineer',
+  title: 'Ahmed Fouad | BIM Coordinator & Infrastructure Engineer',
   url: 'https://ahmed-fouad.netlify.app',
   description:
-    'Infrastructure Design and BIM Engineer with GCC experience in utility network design, road works, clash detection, and BIM workflows. Skilled in Civil 3D, Revit, Dynamo, and ISO 19650 compliance.',
+    'BIM Coordinator and Infrastructure Engineer with 4+ years delivering coordinated road and utility models across 10+ UAE and GCC projects for clients including RTA and Aldar. ISO 19650, EIR compliance, BEP/MIDP, federated coordination, and Dynamo/C# automation.',
   keywords:
-    'Ahmed Fouad, Civil Engineer, BIM, Wet Utilities, Water Treatment, Sewage Treatment, Dynamo Scripts, Civil 3D, Revit, Infrastructure Design, ACC, AutoCAD, UAE, GCC Projects, BIM Roads, BIM Infrastructure',
+    'Ahmed Fouad, BIM Coordinator, Infrastructure Engineer, Civil Engineer, ISO 19650, EIR, BEP, MIDP, CDE, Clash Detection, BIM QA/QC, Wet Utilities, Dry Utilities, Roadworks, Dynamo, C#, Civil 3D, Navisworks, Revit, ACC, Asite, RTA, Aldar, Dubai, UAE, GCC Projects, BIM Infrastructure',
   author: 'Ahmed Fouad',
   googleSiteVerification: 'NCm2X4ABNu66XOHAQMHYevCKYvW5QCOu0kex3LxWbGw',
   cvPath: '/cv.pdf',
-  cvDownloadName: 'Ahmed-Fouad_Infrastructure-Engineer_CV.pdf',
+  cvDownloadName: 'Ahmed-Fouad_BIM-Coordinator_CV.pdf',
 } as const;
 
 export const contact = {
   email: 'Ahmd.O.Fouad@gmail.com',
   phone: '+971562959168',
-  location: 'Abu Dhabi, UAE',
+  location: 'Dubai, UAE',
 } as const;
 
 export interface NavLink {
@@ -46,7 +46,7 @@ export interface SocialLink {
 }
 
 export const socials: SocialLink[] = [
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ahmd-osman', icon: 'fa6-brands:linkedin-in' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ahmd-fouad', icon: 'fa6-brands:linkedin-in' },
   { label: 'GitHub', href: 'https://github.com/Ahmd-Fouad', icon: 'fa6-brands:github' },
   { label: 'X (Twitter)', href: 'https://x.com/Ahmd_0sman', icon: 'fa6-brands:x-twitter' },
   { label: 'Facebook', href: 'https://www.facebook.com/Ahmd0sman/', icon: 'fa6-brands:facebook-f' },
@@ -55,21 +55,23 @@ export const socials: SocialLink[] = [
 
 export const hero = {
   greeting: site.name,
-  headline: site.role,
-  headlines: [site.role, 'Infrastructure BIM Coordinator'],
+  headline: 'BIM Coordinator',
+  headlines: ['BIM Coordinator', 'Infrastructure Engineer'],
   tagline:
-    'Designing, Modeling, Coordinating, and Shop Drawing Production for wet and dry utilities and road works to deliver accurate, clash-free BIM solutions.',
+    'Coordinating ISO 19650 BIM delivery for roads and wet and dry utilities, from contractor-side modelling and shop drawings to consultant-side oversight of RTA infrastructure projects.',
 } as const;
 
 export const about = {
   paragraphs: [
-    "I’m an Infrastructure Design & BIM Engineer with over 4 years of experience delivering precise, data-driven solutions for major GCC infrastructure projects. I specialize in the design, 3D modeling, coordination, and shop drawing production of wet and dry utility networks and road works, ensuring accurate, clash-free BIM deliverables that connect design to construction.",
-    'Working with both consultants and contractors has given me a comprehensive understanding of all project stages, from concept and detailed design to coordination and documentation. I have a solid understanding of BIM Execution Plans (BEP), creating Master Information Delivery Plans (MIDP), and using Sheet Set Manager workflows, while applying ISO 19650 standards to support consistent and efficient project outputs.',
-    'I leverage my expertise in Civil 3D, Navisworks, Dynamo, Inventor, AutoCAD, and Revit, using advanced BIM methodologies to transform complex infrastructure concepts into coordinated, accurate, and buildable models.',
+    'I’m a BIM Coordinator and Infrastructure Engineer with 4+ years of experience delivering coordinated road and utility models across 10+ major infrastructure projects in the UAE and GCC, for clients including RTA and Aldar.',
+    'I bring a rare combination of contractor-side BIM delivery and consultant-side oversight. My work covers EIR compliance, BEP and MIDP preparation and review, federated model coordination, CDE workflows in ACC and Asite, and BIM QA/QC under ISO 19650. Today I review contractor deliverables for LOD 400/500 compliance on RTA projects in Dubai.',
+    'I build Dynamo and C# automation that has cut modelling time by ~35% and production time by ~30%, and I use Civil 3D, Navisworks Manage, Revit, and Inventor to turn complex infrastructure into coordinated, buildable models.',
   ],
   highlights: [
     { value: '10+', label: 'Projects Delivered' },
     { value: '4+', label: 'Years Experience' },
+    { value: '500+', label: 'Clashes Resolved' },
+    { value: '300+', label: 'Shop Drawings' },
   ],
 } as const;
 
