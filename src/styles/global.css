@@ -395,35 +395,29 @@
     border: 1px solid var(--border-strong);
   }
 
-  /* Skill level: three-step indicator plus a text label (no percentages). */
-  .skill-level-dots {
-    display: inline-flex;
-    gap: 3px;
-  }
-  .skill-level-dot {
-    inline-size: 14px;
-    block-size: 7px;
-    border-radius: 999px;
+  /* Skill meter */
+  .skill-track {
     background: color-mix(in oklab, var(--accent) 20%, transparent);
     box-shadow: var(--nu-inset-sm);
-  }
-  .skill-level-dot.is-on {
-    background: linear-gradient(90deg, var(--accent), var(--brand-cream));
-    box-shadow: none;
-  }
-  .skill-level {
-    min-inline-size: 5.5rem;
     border-radius: 999px;
-    padding: 0.1rem 0.6rem;
-    font-size: 0.8rem;
-    font-weight: 600;
-    text-align: center;
-    color: var(--text-muted);
-    border: 1px solid var(--border-strong);
+    height: 9px;
+    overflow: hidden;
   }
-  .skill-level--expert {
-    color: var(--accent-text);
-    border-color: color-mix(in oklab, var(--accent) 55%, transparent);
+  .skill-fill {
+    height: 100%;
+    width: 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--brand-cream));
+    transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+  }
+  .skill-fill::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    left: -100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: shimmer 2.2s infinite;
   }
 
   /* Image source captions: always visible (not hover-only) for touch users. */
@@ -798,6 +792,9 @@
 @keyframes floatReverse {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(12px); }
+}
+@keyframes shimmer {
+  100% { left: 100%; }
 }
 @keyframes gradientShift {
   0% { background-position: 0% 50%; }

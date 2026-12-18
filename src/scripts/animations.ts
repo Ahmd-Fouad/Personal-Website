@@ -89,3 +89,23 @@ export function initScrollReveals(): void {
       }),
   });
 }
+
+/** Animate skill meters to their data-width when scrolled into view. */
+export function initSkillBars(): void {
+  const bars = gsap.utils.toArray<HTMLElement>('.skill-fill');
+  bars.forEach((bar) => {
+    const width = bar.getAttribute('data-width') ?? '0';
+    if (prefersReducedMotion) {
+      bar.style.width = `${width}%`;
+      return;
+    }
+    ScrollTrigger.create({
+      trigger: bar,
+      start: 'top 92%',
+      once: true,
+      onEnter: () => {
+        bar.style.width = `${width}%`;
+      },
+    });
+  });
+}
