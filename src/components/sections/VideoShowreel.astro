@@ -31,6 +31,7 @@ import { videoSlides } from '@data/education';
                   preload="none"
                   controlslist="nodownload noplaybackrate noremoteplayback"
                   disablepictureinpicture
+                  draggable="false"
                   aria-label={slide.title}
                   data-cover-time={slide.coverTime}
                 >
@@ -188,3 +189,15 @@ import { videoSlides } from '@data/education';
     }
   }
 </style>
+
+<script>
+  // Discourage casual saving: no "Save video as…" context menu and no drag
+  // out of the frame (the download control is removed via controlslist).
+  const reel = document.getElementById('showreel');
+  reel?.addEventListener('contextmenu', (e) => {
+    if (e.target instanceof Element && e.target.closest('.video-frame')) e.preventDefault();
+  });
+  reel?.addEventListener('dragstart', (e) => {
+    if (e.target instanceof Element && e.target.closest('.video-frame')) e.preventDefault();
+  });
+</script>
