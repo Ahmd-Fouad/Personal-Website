@@ -1,11 +1,15 @@
 ---
-import SectionHeading from '../ui/SectionHeading.astro';
 import { process } from '@data/skills';
 ---
 
 <section id="process" class="section-pad relative">
   <div class="container-x">
-    <SectionHeading lead="Work" highlight="Process" />
+    <header class="process-head reveal">
+      <h2 class="section-heading font-heading text-4xl font-bold sm:text-5xl">
+        Work <span class="text-gradient">Process</span>
+      </h2>
+      <p class="process-meta">ISO 19650 delivery, in order</p>
+    </header>
 
     <!-- One run of pipe joining the steps, with a node at each one:
          vertical on phones and tablets, horizontal from 1024px. -->
@@ -25,12 +29,33 @@ import { process } from '@data/skills';
 </section>
 
 <style>
+  /* Same header as the showreel: title left, a short note right, over a rule. */
+  .process-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    margin-block-end: var(--heading-gap);
+    padding-block-end: 1rem;
+    border-bottom: 1px solid var(--border-strong);
+  }
+  .process-head .section-heading {
+    margin: 0;
+    text-align: start;
+  }
+  .process-meta {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
   .steps {
     position: relative;
     display: grid;
     gap: 2rem;
-    max-width: 40rem;
-    margin-inline: auto;
+    max-width: 44rem;
   }
   .step {
     position: relative;

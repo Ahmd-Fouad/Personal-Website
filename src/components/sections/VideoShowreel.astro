@@ -29,6 +29,9 @@ import { videoSlides } from '@data/education';
                   playsinline
                   muted
                   preload="none"
+                  controlslist="nodownload noplaybackrate noremoteplayback"
+                  disablepictureinpicture
+                  disableremoteplayback
                   aria-label={slide.title}
                   data-cover-time={slide.coverTime}
                 >
@@ -155,6 +158,15 @@ import { videoSlides } from '@data/education';
       linear-gradient(to top, rgba(10, 8, 6, 0.45), transparent 55%),
       radial-gradient(circle at 50% 50%, transparent 30%, rgba(10, 8, 6, 0.3));
     cursor: pointer;
+  }
+  /* The clips are silent: keep play/pause, the timeline and fullscreen, and
+     drop the sound control (the download/more menu is removed through
+     controlslist and disablepictureinpicture on the element). */
+  .video-el::-webkit-media-controls-mute-button,
+  .video-el::-webkit-media-controls-volume-slider,
+  .video-el::-webkit-media-controls-volume-control-container,
+  .video-el::-webkit-media-controls-overflow-button {
+    display: none !important;
   }
   .video-slide.is-started .video-cover {
     display: none;
