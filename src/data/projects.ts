@@ -10,6 +10,8 @@ import balGhaiylam from '../assets/images/Bal Ghaiylam.png';
 import shura from '../assets/images/shura island.png';
 import alSader from '../assets/images/projects/al-sader.png';
 import alJurf from '../assets/images/projects/al-jurf-phase-3b.png';
+import r1121Pk01 from '../assets/images/projects/r1121-1-al-khail-hessa.jpg';
+import r1121Pk02 from '../assets/images/projects/r1121-2-jvc-access.jpg';
 
 // Every cover image is a local asset run through Astro's image pipeline
 // (astro:assets / Sharp), so `image` is always resolved ImageMetadata.
@@ -30,8 +32,47 @@ export interface Project {
 // New projects first; previous project order remains preserved.
 export const projects: Project[] = [
   {
+    id: 10,
+    title: 'Al Khail Road & Hessa Street Junction',
+    modalTitle: 'R1121-PK01: Development of the Junction Between Al Khail Road and Hessa Street',
+    image: r1121Pk01,
+    location: 'Dubai, UAE',
+    companyShort: 'Parsons',
+    company: 'Parsons Corporation',
+    role: 'BIM Coordinator (Consultant)',
+    year: '2026',
+    description:
+      'Contract R1121-PK01 for Dubai’s Roads and Transport Authority (RTA) develops the junction between Hessa Street and Al Khail Road: road corridors and ramps, bridges, an underpass, and wet and dry utilities segregated by authority. The contractor delivers an LOD 400 construction model and an LOD 500 as-built and asset information model under ISO 19650, with Parsons as the consultant overseeing BIM delivery.',
+    contributions: [
+      'Review the contractor’s BIM Mobilization Plan, BEP and information delivery schedule against the EIR and ISO 19650.',
+      'Monitor LOD 400/500 compliance, CDE workflows and information exchange procedures.',
+      'Lead BIM coordination meetings and track implementation progress.',
+      'Issue technical review comments with corrective actions.',
+    ],
+  },
+  {
+    id: 11,
+    title: 'Hessa Street Access to JVC',
+    modalTitle: 'R1121-PK02: Development of Access to Jumeirah Village Circle from Hessa Street',
+    image: r1121Pk02,
+    location: 'Dubai, UAE',
+    companyShort: 'Parsons',
+    company: 'Parsons Corporation',
+    role: 'BIM Coordinator (Consultant)',
+    year: '2026',
+    description:
+      'Contract R1121-PK02 for RTA improves access to Jumeirah Village Circle from Hessa Street, between Al Khail Road and Sheikh Mohammed Bin Zayed Road. The scope covers the IC02 and IC05 interchanges and their bridges, the IC4-UP1 underpass, road corridors, and twelve utility networks, coordinated in one federated model georeferenced to Dubai Local TM.',
+    contributions: [
+      'Review the contractor’s BIM Mobilization Plan, BEP and information delivery schedule against the EIR and ISO 19650.',
+      'Monitor LOD 400/500 compliance, CDE workflows and information exchange procedures.',
+      'Lead BIM coordination meetings and track implementation progress.',
+      'Issue technical review comments with corrective actions.',
+    ],
+  },
+  {
     id: 8,
-    title: 'Al-Sadr Housing',
+    title: 'Al-Sader',
+    modalTitle: 'Al-Sader National Housing',
     image: alSader,
     location: 'Abu Dhabi, UAE',
     companyShort: 'Innovo Group',
@@ -51,7 +92,8 @@ export const projects: Project[] = [
   },
   {
     id: 9,
-    title: 'Naseem Al-Jurf',
+    title: 'Qasr Al-Jurf (Phase 3B)',
+    modalTitle: 'Naseem Al Jurf Phase 3B, Qasr Al Jurf',
     image: alJurf,
     location: 'Abu Dhabi, UAE',
     companyShort: 'Innovo Group',
@@ -73,10 +115,10 @@ export const projects: Project[] = [
     id: 5,
     title: 'Montage Wadi Safar',
     image: montage,
-    location: 'Riyadh, KSA',
-    companyShort: 'SSH',
+    location: 'Riyadh, Saudi Arabia',
+    companyShort: 'SSH International',
     company: 'SSH International',
-    role: 'BIM Modeler',
+    role: 'Infrastructure Design & BIM Engineer',
     year: '2025',
     description:
       'Montage Wadi Safar is an exclusive luxury development in the scenic Wadi Safar area of Riyadh, KSA. It blends modern elegance with natural beauty, featuring upscale villas, premium hospitality, and world-class amenities for a refined and serene lifestyle.',
@@ -90,13 +132,13 @@ export const projects: Project[] = [
   },
   {
     id: 7,
-    title: 'Mina Al-Arab',
-    modalTitle: 'Mina Al-Arab Development',
+    title: 'Mina Al Arab',
+    modalTitle: 'Mina Al Arab Development',
     image: mina,
     location: 'Ras Al Khaimah, UAE',
-    companyShort: 'SSH',
+    companyShort: 'SSH International',
     company: 'SSH International',
-    role: 'BIM Modeler',
+    role: 'Infrastructure Design & BIM Engineer',
     year: '2025',
     description:
       'Mina Al Arab is a vibrant waterfront community in Ras Al Khaimah, UAE, offering a unique blend of modern living and natural beauty. Featuring scenic beaches, lush landscapes, and premium residential developments, it’s designed for a relaxed coastal lifestyle with world-class amenities.',
@@ -111,10 +153,10 @@ export const projects: Project[] = [
     id: 6,
     title: 'S5 Development',
     image: s5,
-    location: 'Sabah Al-Ahmad, KW',
-    companyShort: 'SSH',
+    location: 'Sabah Al-Ahmad, Kuwait',
+    companyShort: 'SSH International',
     company: 'SSH International',
-    role: 'BIM Modeler',
+    role: 'Infrastructure Design & BIM Engineer',
     year: '2025',
     description:
       'S5 Development is a modern residential zone within Sabah Al Ahmad Residential City, Kuwait. Strategically located inland, it features organized layouts, wide roads, and essential infrastructure—offering strong potential for future growth and investment.',
@@ -132,7 +174,7 @@ export const projects: Project[] = [
     location: 'Abu Dhabi, UAE',
     companyShort: 'Trojan',
     company: 'Trojan Construction Group',
-    role: 'BIM Modeler',
+    role: 'BIM Infrastructure Engineer',
     year: '2024',
     description:
       'Baniyas West is a premier waterfront community by the Abu Dhabi Housing Authority, featuring over 4,000 villas along serene canals. Designed for UAE citizens, it offers lush parks, modern amenities, and a peaceful family lifestyle that blends contemporary living with natural beauty.',
@@ -150,7 +192,7 @@ export const projects: Project[] = [
     location: 'Abu Dhabi, UAE',
     companyShort: 'Trojan',
     company: 'Trojan Construction Group',
-    role: 'BIM Modeler',
+    role: 'BIM Infrastructure Engineer',
     year: '2024',
     description:
       'Saadiyat Lagoons is a luxury residential community on Saadiyat Island, Abu Dhabi. Surrounded by mangroves and scenic lagoons, it offers modern living, sustainable design, and premium amenities in a tranquil natural setting. Designed to foster a close connection with nature.',
@@ -163,12 +205,12 @@ export const projects: Project[] = [
   },
   {
     id: 3,
-    title: 'Bal Ghaiylam',
+    title: 'BalGhaiylam',
     image: balGhaiylam,
     location: 'Abu Dhabi, UAE',
     companyShort: 'Trojan',
     company: 'Trojan Construction Group',
-    role: 'BIM Modeler',
+    role: 'BIM Infrastructure Engineer',
     year: '2024',
     description:
       'Balghaiylam is a premier residential development in Abu Dhabi by the Abu Dhabi Housing Authority, offering over 1,700 modern villas surrounded by green spaces and coastal views. The community is designed to provide families with a peaceful, sustainable, and high-quality lifestyle.',
@@ -184,7 +226,7 @@ export const projects: Project[] = [
     id: 4,
     title: 'Shura Island',
     image: shura,
-    location: 'Tabuk, KSA',
+    location: 'Tabuk, Saudi Arabia',
     companyShort: 'Al-Dafe',
     company: 'Al-Dafe Company',
     role: 'BIM Modeler',

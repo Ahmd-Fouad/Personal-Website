@@ -1,66 +1,21 @@
-export interface Skill {
-  name: string;
-  level: number;
-}
-
+// Grouped exactly as in the CV's Technical Skills section.
 export interface SkillGroup {
   title: string;
-  icon: string; // astro-icon name (fa6-solid)
-  motion: 'floating' | 'floating-slow' | 'floating-reverse';
-  skills: Skill[];
+  skills: string[];
 }
 
 export const skillGroups: SkillGroup[] = [
   {
     title: 'BIM & Modelling',
-    icon: 'fa6-solid:cube',
-    motion: 'floating',
-    skills: [
-      { name: 'Civil 3D', level: 85 },
-      { name: 'Navisworks Manage', level: 90 },
-      { name: 'Revit', level: 75 },
-      { name: 'AutoCAD', level: 95 },
-      { name: 'Inventor', level: 70 },
-      { name: 'Civil 3D Part Builder', level: 80 },
-    ],
+    skills: ['Civil 3D', 'AutoCAD', 'Revit', 'Navisworks Manage', 'Inventor', 'Civil 3D Part Builder'],
   },
   {
     title: 'Automation & Information Management',
-    icon: 'fa6-solid:diagram-project',
-    motion: 'floating-reverse',
-    skills: [
-      { name: 'Dynamo', level: 90 },
-      { name: 'C#', level: 70 },
-      { name: 'Autodesk Construction Cloud (ACC)', level: 95 },
-      { name: 'Asite', level: 80 },
-      { name: 'Autodesk Forma', level: 65 },
-      { name: 'Sheet Set Manager (SSM)', level: 90 },
-    ],
-  },
-  {
-    title: 'Coordination & Standards',
-    icon: 'fa6-solid:compass-drafting',
-    motion: 'floating-slow',
-    skills: [
-      { name: 'ISO 19650 Information Management', level: 85 },
-      { name: 'EIR Compliance, BEP, MIDP & TIDP', level: 85 },
-      { name: 'Federated Coordination & Clash Detection', level: 90 },
-      { name: 'BIM QA/QC & Model Auditing', level: 85 },
-      { name: 'Shop Drawings & As-builts', level: 90 },
-      { name: '4D Construction Simulation', level: 85 },
-    ],
+    skills: ['Dynamo', 'C#', 'Autodesk Construction Cloud (ACC)', 'Asite', 'Autodesk Forma', 'Sheet Set Manager'],
   },
   {
     title: 'Engineering & Reporting',
-    icon: 'fa6-solid:chart-line',
-    motion: 'floating',
-    skills: [
-      { name: 'WaterGEMS', level: 75 },
-      { name: 'SewerGEMS', level: 80 },
-      { name: 'Quantity Take-offs (Cut/Fill)', level: 80 },
-      { name: 'Power BI', level: 70 },
-      { name: 'Microsoft Office', level: 95 },
-    ],
+    skills: ['WaterGEMS', 'SewerGEMS', 'Power BI', 'Microsoft Office'],
   },
 ];
 

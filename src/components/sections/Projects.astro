@@ -9,11 +9,8 @@ import { projects } from '@data/projects';
 const projectCardWidths = [320, 480, 640, 960, 1280, 1600];
 const projectModalWidths = [640, 800, 1200, 1600];
 const projectImageQuality = 90;
-// e.g. "UAE · KSA · Kuwait", in order of first appearance.
-const countryNames: Record<string, string> = { UAE: 'UAE', KSA: 'KSA', KW: 'Kuwait' };
-const countries = [...new Set(projects.map((p) => p.location.split(',').pop()!.trim()))]
-  .map((code) => countryNames[code] ?? code)
-  .join(' · ');
+// e.g. "UAE · Saudi Arabia · Kuwait", in order of first appearance.
+const countries = [...new Set(projects.map((p) => p.location.split(',').pop()!.trim()))].join(' · ');
 const imageWidths = (image: { width: number }, candidates: number[]) => {
   const within = candidates.filter((width) => width <= image.width);
   return within.length ? within : [image.width];

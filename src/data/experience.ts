@@ -21,8 +21,8 @@ export const experience: Experience[] = [
       'Lead BIM coordination meetings, track implementation progress, and issue technical review comments with corrective actions.',
     ],
     keyProjects: [
-      'R1121-PK01: Junction Between Al Khail Road and Hessa Street (RTA)',
-      'R1121-PK02: Access to Jumeirah Village Circle from Hessa Street (RTA)',
+      'R1121-PK01: Development of the Junction Between Al Khail Road and Hessa Street (RTA)',
+      'R1121-PK02: Development of Access to Jumeirah Village Circle from Hessa Street (RTA)',
     ],
   },
   {
@@ -37,7 +37,7 @@ export const experience: Experience[] = [
       'Built roadworks and rough-grading models, extracted cut/fill quantities, and streamlined shop-drawing creation and batch publishing with Sheet Set Manager.',
       'Managed model review, issue tracking, and CDE workflows in Navisworks Manage and ACC.',
     ],
-    keyProjects: ['Qasr Al-Jurf (Phase 3B)', 'Al-Sader'],
+    keyProjects: ['Qasr Al-Jurf (Phase 3B), Abu Dhabi', 'Al-Sader, Abu Dhabi'],
   },
   {
     company: 'SSH International',
@@ -50,7 +50,7 @@ export const experience: Experience[] = [
       'Delivered 300+ shop drawings across wet utilities, dry utilities, and roadworks, reducing potential RFIs.',
       'Developed 15+ Dynamo scripts for Civil 3D, cutting manual modelling time by ~35%.',
     ],
-    keyProjects: ['Montage Wadi Safar, Riyadh', 'S5 Development, Kuwait', 'Mina Al Arab, Ras Al Khaimah'],
+    keyProjects: ['Montage Wadi Safar, Riyadh, Saudi Arabia', 'S5 Development, Sabah Al-Ahmad, Kuwait', 'Mina Al Arab, Ras Al Khaimah, UAE'],
   },
   {
     company: 'Trojan Construction Group',
@@ -63,6 +63,6 @@ export const experience: Experience[] = [
       'Automated repetitive Civil 3D tasks with custom Dynamo scripts, cutting production time by ~30%.',
       'Delivered a clash-free federated model in Navisworks Manage and a 4D construction-sequencing simulation.',
     ],
-    keyProjects: ['Baniyas West', 'BalGhaiylam', 'Saadiyat Lagoons'],
+    keyProjects: ['Baniyas West, Abu Dhabi', 'BalGhaiylam, Abu Dhabi', 'Saadiyat Lagoons, Abu Dhabi'],
   },
 ];

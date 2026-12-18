@@ -5,14 +5,15 @@ export const education = {
     degree: 'BSc Civil Engineering',
     meta: 'Zagazig University, Egypt | 2017 - 2022',
     grade: 'Grade: Very Good with Honours (84.6%)',
-    description:
-      'Specialized in wet utility design and sanitary infrastructure projects, including water and wastewater treatment plants.',
     languages: ['Arabic (Native)', 'English (Advanced, C1)', 'French (Basic)'],
   },
   certifications: {
     icon: 'fa6-solid:certificate',
     title: 'Certifications & Courses',
     items: [
+      'Autodesk Certified Professional: Civil 3D',
+      'Autodesk Certified Professional: Navisworks',
+      'Autodesk Certified Professional: ACC',
       'BIM Coordination Diploma (Niqat Global)',
       'Advanced Dynamo for Civil 3D (Autodesk)',
       'Advanced Civil 3D, Advanced Navisworks Manage, Revit Coordination Workshop (Niqat Global)',
@@ -23,13 +24,10 @@ export const education = {
   graduation: {
     icon: 'fa6-solid:graduation-cap',
     title: 'Graduation Project',
-    subject: 'Sanitary Engineering',
-    grade: 'Grade: Excellent With Honor (94%)',
+    subject: 'Complete water-cycle system',
+    grade: 'Grade: Excellent',
     points: [
-      'Designed a complete water cycle system covering collection, purification, distribution, and sewage treatment processes.',
-      'Developed water and wastewater networks to transport treated water from the source to consumers and collect sewage for treatment.',
-      'Integrated Water Treatment Plant (WTP) and Wastewater Treatment Plant (WWTP) designs to ensure sustainable reuse and safe disposal.',
-      'Utilized AutoCAD, Civil 3D, SewerGEMS, WaterCAD, and ArcGIS for modeling, analysis, and hydraulic design.',
+      'Collection, purification, distribution and sewage treatment, designed using AutoCAD, SewerGEMS, WaterCAD, Civil 3D and ArcGIS.',
     ],
   },
 } as const;
