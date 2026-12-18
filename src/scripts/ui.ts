@@ -777,6 +777,14 @@ export function initShowreel(): void {
     const url = item.source.dataset.src;
     if (!url) return;
     item.sourceAttached = true;
+    // Listen only once a real URL is attached: a <source> without src fires
+    // "error" during the browser's initial resource selection, which is not a
+    // load failure. A genuine failure leaves the element with no usable source.
+    item.source.addEventListener('error', () => {
+      if (item.video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+        setStatus(item, 'Video failed to load.');
+      }
+    });
     item.source.src = item.coverTime > 0 ? `${url}#t=${item.coverTime}` : url;
     item.video.preload = 'metadata';
     item.video.load();
@@ -814,8 +822,8 @@ export function initShowreel(): void {
     item.video.addEventListener('waiting', () => {
       if (!item.video.paused) setStatus(item, 'Buffering video…');
     });
-    item.video.addEventListener('error', () => setStatus(item, 'Video failed to load.'));
-    item.source.addEventListener('error', () => setStatus(item, 'Video failed to load.'));
+    // Clear any stale message once real media data arrives.
+    item.video.addEventListener('loadeddata', () => setStatus(item, ''));
   });
 
   if ('IntersectionObserver' in window) {
