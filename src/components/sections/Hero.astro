@@ -1,94 +1,330 @@
 ---
 import { Image } from 'astro:assets';
-import { Icon } from 'astro-icon/components';
 import { site, hero } from '@data/site';
 import heroImg from '../../assets/Hero-PImg.png';
 
-const heroImageWidths = [212, 240, 320, 360, 424, 480, 640, 720, 848, 960, 1122];
+// Keep in step with the preload in src/pages/index.astro.
+const heroImageWidths = [240, 320, 400, 480, 640, 800];
+const heroImageSizes = '(min-width: 1280px) 304px, (min-width: 768px) 24vw, 15rem';
 ---
 
-<section
-  id="home"
-  class="hero-gradient relative flex items-center justify-center overflow-hidden"
->
-  <div
-    class="hero-inner container-x z-10 flex flex-col-reverse items-center justify-center text-center 992:flex-row 992:justify-between 992:text-start"
-  >
-    <div class="hero-copy w-full max-w-[680px] 992:flex-1">
-      <p class="hero-el hero-eyebrow">
-        {
-          hero.eyebrow.map((item, i) => (
-            <span>
-              {i > 0 && <span class="hero-eyebrow-sep" aria-hidden="true">/</span>}
-              {item}
-            </span>
-          ))
-        }
-      </p>
-      <h1 class="hero-el hero-name font-heading">
-        {
-          hero.nameLines.map((line) => (
-            <>
-              <span class="hero-name-line">{line}</span>{' '}
-            </>
-          ))
-        }
-      </h1>
-      <p class="hero-el hero-title text-gradient font-heading font-bold">{hero.title}</p>
-      <p
-        class="hero-el hero-tagline mx-auto max-w-[650px] text-center text-base text-text-muted sm:text-lg 992:mx-0 992:text-start xl:text-2xl"
-      >
-        {hero.tagline}
-      </p>
-      <div
-        class="hero-el hero-actions flex w-full flex-col items-center justify-center gap-3 480:flex-row 480:flex-nowrap sm:gap-4 992:justify-start"
-      >
-        <a
-          href="#projects"
-          class="neu-btn hero-action inline-flex w-full max-w-72 items-center justify-center rounded-full whitespace-nowrap px-3 py-3 text-center text-base font-semibold 480:w-auto 480:min-w-0 480:max-w-52 480:flex-1 480:basis-0 480:text-lg"
-        >
-          View Projects
-        </a>
-        <a
-          href={site.cvPath}
-          download={site.cvDownloadName}
-          class="neu-btn hero-action download-cv inline-flex w-full max-w-72 items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 py-3 text-base font-semibold 480:w-auto 480:min-w-0 480:max-w-52 480:flex-1 480:basis-0 480:text-lg"
-        >
+<section id="home" class="hero" aria-labelledby="hero-name">
+  <div class="hero-main container-x">
+    <div class="hero-copy">
+      <p class="hero-el hero-location">{hero.location}</p>
+      <h1 id="hero-name" class="hero-name">{hero.name}</h1>
+      <p class="hero-el hero-title">{hero.title}</p>
+      <p class="hero-el hero-tagline">{hero.tagline}</p>
+      <div class="hero-el hero-actions">
+        <a href="#projects" class="hero-btn hero-btn--solid">View Projects</a>
+        <a href={site.cvPath} download={site.cvDownloadName} class="hero-btn hero-btn--line">
           Download CV
-          <Icon
-            name="fa6-solid:arrow-down"
-            class="download-icon h-4 w-4"
-            aria-hidden="true"
-          />
         </a>
       </div>
     </div>
 
-    <div
-      class="hero-el hero-img w-[min(44vw,9.5rem,19svh)] shrink-0 480:w-[min(13rem,26svh)] 992:w-[min(17.5rem,42svh)] lg:w-[min(19.5rem,44svh)] xl:w-[min(23rem,49svh)] 2xl:w-[min(26rem,49svh)]"
-    >
-      <div class="hero-img-frame">
-      <Image
-        src={heroImg}
-        alt={`${site.name} — ${site.role}`}
-        width={1122}
-        height={1402}
-        widths={heroImageWidths}
-        sizes="(min-width: 1536px) 480px, (min-width: 1280px) 424px, (min-width: 1024px) 360px, (min-width: 992px) 320px, (min-width: 480px) 240px, 64vw"
-        format="webp"
-        quality={88}
-        priority
-        class="hero-portrait"
-      />
+    <div class="hero-img">
+      <div class="hero-photo">
+        <Image
+          src={heroImg}
+          alt={`${site.name}, ${site.role}`}
+          width={800}
+          height={1000}
+          widths={heroImageWidths}
+          sizes={heroImageSizes}
+          format="webp"
+          quality={88}
+          priority
+          class="hero-portrait"
+        />
       </div>
     </div>
   </div>
 
-  <a
-    href="#about"
-    class="absolute bottom-[clamp(0.85rem,3svh,2.5rem)] left-1/2 z-10 -translate-x-1/2 animate-bounce text-text transition-transform duration-300 hover:scale-125 hover:text-primary-text"
-    aria-label="Scroll to About section"
-  >
-    <Icon name="fa6-solid:chevron-down" class="h-6 w-6" aria-hidden="true" />
-  </a>
+  <div class="container-x">
+    <ul class="hero-el hero-proof" aria-label="At a glance">
+      {
+        hero.proof.map((item) => (
+          <li class="hero-proof-item">
+            <span class="hero-proof-value">{item.value}</span>
+            <span class="hero-proof-label">{item.label}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
 </section>
+
+<style>
+  .hero {
+    --h-bg: #faf3ea;
+    --h-ink: #231e1a;
+    --h-muted: #4f453b;
+    --h-accent: #94541f;
+    --h-rule: rgba(160, 112, 68, 0.38);
+    --h-card: #f4e9dc;
+    --h-photo: #efe2d2;
+    --h-grid: rgba(166, 122, 80, 0.13);
+    --h-on-ink: #faf3ea;
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-block-size: 100svh;
+    padding-block: calc(var(--nav-h, 4.5rem) + clamp(1rem, 3svh, 2rem)) clamp(1.25rem, 3svh, 2.25rem);
+    background: var(--h-bg);
+    color: var(--h-ink);
+  }
+
+  :global([data-theme='dark']) .hero {
+    --h-bg: #15120f;
+    --h-ink: #f4ece1;
+    --h-muted: rgba(244, 236, 225, 0.76);
+    --h-accent: #d9a877;
+    --h-rule: rgba(217, 168, 119, 0.28);
+    --h-card: #1c1814;
+    --h-photo: #241f1a;
+    --h-grid: rgba(217, 168, 119, 0.07);
+    --h-on-ink: #15120f;
+  }
+
+  .hero-main {
+    display: grid;
+    flex: 1;
+    align-content: center;
+    align-items: center;
+    gap: clamp(2rem, 5svh, 3rem);
+    padding-block: clamp(0.5rem, 3svh, 2.5rem);
+  }
+
+  .hero-copy {
+    min-inline-size: 0;
+  }
+
+  .hero-location {
+    margin: 0 0 clamp(0.6rem, 1.6svh, 1rem);
+    color: var(--h-accent);
+    font-family: var(--font-sans);
+    font-size: clamp(0.8rem, 0.75rem + 0.3vw, 1rem);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .hero-name {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: clamp(2.5rem, 1.4rem + 4.6vw, 5.25rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    color: var(--h-ink);
+  }
+
+  .hero-title {
+    margin: clamp(0.75rem, 2svh, 1.4rem) 0 0;
+    font-family: var(--font-sans);
+    font-size: clamp(1.2rem, 0.95rem + 1.1vw, 2.05rem);
+    font-weight: 700;
+    line-height: 1.22;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .hero-tagline {
+    max-inline-size: 38rem;
+    margin: clamp(0.9rem, 2.4svh, 1.5rem) 0 0;
+    color: var(--h-muted);
+    font-size: clamp(1rem, 0.94rem + 0.3vw, 1.2rem);
+    line-height: 1.62;
+    text-wrap: pretty;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-block-start: clamp(1.4rem, 3.6svh, 2.25rem);
+  }
+
+  .hero-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 3.25rem;
+    padding: 0 1.9rem;
+    border: 1.5px solid var(--h-ink);
+    border-radius: 999px;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition:
+      transform 200ms ease,
+      background-color 200ms ease,
+      color 200ms ease;
+  }
+
+  .hero-btn--solid {
+    background: var(--h-ink);
+    color: var(--h-on-ink);
+  }
+
+  .hero-btn--line {
+    background: transparent;
+    color: var(--h-ink);
+  }
+
+  .hero-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .hero-btn--line:hover {
+    background: color-mix(in oklab, var(--h-ink) 7%, transparent);
+  }
+
+  .hero-btn:focus-visible {
+    outline: 2px solid var(--h-accent);
+    outline-offset: 3px;
+  }
+
+  /* Portrait: hairline card with a faint drawing grid, the cut-out photo in
+     an inner frame. */
+  .hero-img {
+    justify-self: center;
+    inline-size: min(100%, 16rem);
+    padding: clamp(1.75rem, 3.2vw, 3.25rem) clamp(1.5rem, 2.8vw, 3.5rem);
+    border: 1px solid var(--h-rule);
+    border-radius: 1.6rem;
+    background-color: var(--h-card);
+    background-image:
+      linear-gradient(var(--h-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--h-grid) 1px, transparent 1px);
+    background-size: 2.1rem 2.1rem;
+    background-position: -1px -1px;
+  }
+
+  .hero-photo {
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border: 1px solid var(--h-rule);
+    border-radius: 1.1rem;
+    background: var(--h-photo);
+  }
+
+  .hero-portrait {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: 50% 12%;
+  }
+
+  /* Proof strip: hairline above and below, stacked rows on phones. */
+  .hero-proof {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-block: 1px solid var(--h-rule);
+  }
+
+  .hero-proof-item {
+    display: grid;
+    grid-template-columns: 8.6rem 1fr;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding-block: 0.8rem;
+  }
+
+  .hero-proof-item + .hero-proof-item {
+    border-block-start: 1px solid var(--h-rule);
+  }
+
+  .hero-proof-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .hero-proof-label {
+    color: var(--h-muted);
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+
+  @media (max-width: 479.98px) {
+    .hero-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+    }
+    .hero-btn {
+      padding-inline: 0.75rem;
+      font-size: 1rem;
+    }
+  }
+
+  @media (max-width: 339.98px) {
+    .hero-actions {
+      grid-template-columns: 1fr;
+    }
+    .hero-proof-item {
+      grid-template-columns: 1fr;
+      gap: 0.1rem;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .hero-main {
+      grid-template-columns: minmax(0, 1fr) minmax(14rem, 0.36fr);
+      column-gap: clamp(2rem, 5vw, 5.5rem);
+    }
+
+    .hero-img {
+      justify-self: end;
+      inline-size: 100%;
+      max-inline-size: 24rem;
+    }
+
+    .hero-proof {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding-block: clamp(1.1rem, 2.6svh, 1.9rem);
+    }
+
+    .hero-proof-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding: 0.35rem clamp(1rem, 3vw, 2.5rem);
+    }
+
+    .hero-proof-item:first-child {
+      padding-inline-start: 0;
+    }
+
+    .hero-proof-item + .hero-proof-item {
+      border-block-start: 0;
+      border-inline-start: 1px solid var(--h-rule);
+    }
+
+    .hero-proof-value {
+      font-size: clamp(1.35rem, 0.7rem + 1.5vw, 2.4rem);
+      line-height: 1.1;
+    }
+
+    .hero-proof-label {
+      font-size: clamp(0.9rem, 0.8rem + 0.3vw, 1.15rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-btn {
+      transition: none;
+    }
+    .hero-btn:hover {
+      transform: none;
+    }
+  }
+</style>

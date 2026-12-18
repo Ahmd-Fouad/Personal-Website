@@ -16,13 +16,13 @@ import Contact from '@components/sections/Contact.astro';
 import Footer from '@components/Footer.astro';
 import heroImg from '../assets/Hero-PImg.png';
 
-const heroImageWidths = [212, 240, 320, 360, 424, 480, 640, 720, 848, 960, 1122];
-const heroImageSizes =
-  '(min-width: 1536px) 480px, (min-width: 1280px) 424px, (min-width: 1024px) 360px, (min-width: 992px) 320px, (min-width: 480px) 240px, 64vw';
+// Keep in step with src/components/sections/Hero.astro.
+const heroImageWidths = [240, 320, 400, 480, 640, 800];
+const heroImageSizes = '(min-width: 1280px) 304px, (min-width: 768px) 24vw, 15rem';
 const heroImagePreload = await getImage({
   src: heroImg,
-  width: 1122,
-  height: 1402,
+  width: 800,
+  height: 1000,
   widths: heroImageWidths,
   sizes: heroImageSizes,
   format: 'webp',

@@ -477,127 +477,6 @@
     .container-x { padding-inline: 2.25rem; }
   }
 
-  /* The hero must fit the first viewport on common laptops and phones, where
-     mobile browser chrome makes the *small* viewport (svh) the real budget.
-     Vertical padding, gaps, and media size therefore scale with svh (never
-     width alone): the top guard clears the fixed navbar, the bottom guard
-     reserves room for the scroll indicator, and content stays centered in
-     between. On exceptionally short screens the min-block-size lets the page
-     scroll naturally rather than crushing content further. */
-  .hero-inner {
-    min-block-size: 100svh;
-    gap: clamp(1.4rem, 3.2svh, 2.5rem);
-    padding-block:
-      calc(var(--nav-h, 4.5rem) + clamp(0.5rem, 1.5svh, 1.5rem))
-      clamp(3rem, 8svh, 5.5rem);
-  }
-
-  .hero-copy {
-    container-type: inline-size;
-  }
-
-  .hero-name {
-    margin-block-end: clamp(0.5rem, 1.6svh, 0.95rem);
-    letter-spacing: 0;
-    text-wrap: balance;
-    text-shadow: 0 16px 42px rgba(0, 0, 0, 0.24);
-  }
-
-  .hero-title {
-    margin-block: clamp(0.6rem, 1.8svh, 1.1rem) clamp(0.75rem, 2svh, 1.35rem);
-    font-size: clamp(1rem, 4.6cqi, 1.9rem);
-    line-height: 1.2;
-    letter-spacing: 0;
-    max-inline-size: 100%;
-    text-wrap: balance;
-    filter: drop-shadow(0 10px 28px color-mix(in oklab, var(--accent) 24%, transparent));
-  }
-
-  .hero-tagline {
-    margin-block-end: clamp(1.15rem, 3svh, 2.2rem);
-    line-height: 1.72;
-    text-wrap: pretty;
-  }
-
-  .hero-actions {
-    row-gap: clamp(0.65rem, 1.5svh, 0.85rem);
-  }
-
-  .hero-action {
-    min-block-size: clamp(2.75rem, 6svh, 3.15rem);
-    isolation: isolate;
-  }
-
-  .hero-action:hover {
-    border-color: color-mix(in oklab, var(--accent) 34%, transparent);
-    box-shadow: var(--nu-lg), 0 14px 34px -24px var(--accent);
-    transform: translateY(-3px);
-  }
-
-  .hero-action:active {
-    transform: translateY(-1px);
-  }
-
-  .hero-img {
-    position: relative;
-    isolation: isolate;
-  }
-
-  .hero-img::before {
-    content: "";
-    position: absolute;
-    inset: -14% -18%;
-    z-index: -2;
-    border-radius: 999px;
-    background:
-      radial-gradient(circle at 50% 38%, color-mix(in oklab, var(--accent) 38%, transparent), transparent 42%),
-      radial-gradient(circle at 54% 56%, color-mix(in oklab, var(--brand-slate) 36%, transparent), transparent 62%);
-    filter: blur(24px);
-    opacity: 0.78;
-  }
-
-  .hero-img::after {
-    content: "";
-    position: absolute;
-    inset: 5%;
-    z-index: -1;
-    border-radius: 2.2rem;
-    background: color-mix(in oklab, var(--accent) 12%, transparent);
-    box-shadow: 0 24px 70px -44px var(--accent);
-  }
-
-  .hero-img-frame {
-    position: relative;
-    aspect-ratio: 4 / 5;
-    overflow: hidden;
-    border: 1px solid color-mix(in oklab, var(--accent) 26%, transparent);
-    border-radius: 2rem;
-    background:
-      linear-gradient(145deg, color-mix(in oklab, var(--surface-hi) 72%, transparent), color-mix(in oklab, var(--surface-lo) 88%, transparent));
-    box-shadow:
-      var(--nu-lg),
-      inset 0 0 0 1px color-mix(in oklab, var(--brand-cream) 7%, transparent),
-      0 26px 70px -48px var(--accent);
-  }
-
-  .hero-img-frame::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background:
-      linear-gradient(135deg, color-mix(in oklab, var(--brand-cream) 14%, transparent), transparent 34%),
-      radial-gradient(circle at 50% 14%, color-mix(in oklab, var(--accent) 12%, transparent), transparent 38%);
-    pointer-events: none;
-  }
-
-  .hero-portrait {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 50%;
-  }
-
   .download-icon {
     transform: translate3d(0, 0, 0);
     transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -751,13 +630,6 @@
     transform: translateY(0) scale(1);
   }
 
-  @media (min-width: 992px) {
-    .hero-img-frame,
-    .hero-img::after {
-      border-radius: 2.45rem;
-    }
-  }
-
   /* Shared natural rhythm around section dividers. Anchor landing is
      compensated separately by the scroll-margin rule below. */
   .section-pad {
@@ -854,69 +726,6 @@ html[data-doc-hidden] .soft-pulse {
   animation-play-state: paused;
 }
 
-/* Short-viewport hero compaction: phones with collapsed browser chrome and
-   short screens tighten the hero copy so the buttons and scroll indicator
-   stay inside the first viewport. Unlayered on purpose — these overrides must
-   outrank the Tailwind text-size utilities in the markup, which live in the
-   later `utilities` cascade layer. Text stays comfortably readable. */
-/* The name and animated role share the same container-relative scale on
-   phones/tablets, with the primary heading held about 10% larger. This
-   unlayered rule intentionally outranks the utility text-size classes. */
-/* The name is the largest element in the hero (about 1.3x the role line)
-   at every width. This unlayered rule intentionally outranks the utility
-   text-size classes. */
-.hero-name {
-  font-size: clamp(2rem, min(12cqi, 6svh), 5.5rem);
-  font-weight: 700;
-  line-height: 0.92;
-  letter-spacing: -0.005em;
-  text-transform: uppercase;
-}
-.hero-name-line {
-  display: block;
-}
-@media (min-width: 992px) {
-  .hero-name {
-    font-size: clamp(2.6rem, min(12cqi, 9svh), 5.5rem);
-  }
-}
-
-/* Small label line above the name: role / field / place. */
-.hero-eyebrow {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.25rem 0;
-  margin-block-end: clamp(0.6rem, 1.8svh, 1.1rem);
-  font-size: clamp(0.55rem, 2.75cqi, 0.82rem);
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-@media (min-width: 480px) {
-  .hero-eyebrow {
-    letter-spacing: 0.14em;
-  }
-}
-.hero-eyebrow-sep {
-  margin-inline: 0.6em;
-  color: var(--accent-text);
-}
-@media (min-width: 992px) {
-  .hero-eyebrow {
-    justify-content: flex-start;
-  }
-}
-
-@media (max-height: 760px) and (max-width: 991.98px) {
-
-  .hero-tagline {
-    font-size: 0.95rem;
-    line-height: 1.55;
-  }
-}
-
 /* Laptop/desktop About composition: approximately one usable viewport tall,
    with readable body copy and a larger portrait. min-height never clips —
    short screens can grow naturally when the content needs more room. */
@@ -976,7 +785,7 @@ html[data-doc-hidden] .soft-pulse {
   }
 }
 
-/* Animated hero backdrop using the brand gradient */
+/* Animated backdrop using the brand gradient (success page) */
 .hero-gradient {
   background: linear-gradient(-45deg, var(--bg-2), var(--brand-slate), var(--brand-secondary), var(--bg));
   background-size: 400% 400%;
@@ -1023,7 +832,6 @@ html.no-js [data-modal-overlay] {
     scroll-behavior: auto !important;
   }
   .reveal { opacity: 1 !important; transform: none !important; }
-  .hero-img { animation: none !important; opacity: 1 !important; transform: none !important; }
   .floating, .floating-slow, .floating-reverse, .soft-pulse, .download-icon { animation: none !important; }
   .download-icon { transform: none !important; }
   .project-modal,
