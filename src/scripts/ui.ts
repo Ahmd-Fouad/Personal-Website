@@ -83,7 +83,9 @@ export function initNavbar(lenis: Lenis | null): void {
   };
 
   const moveActiveIndicator = (activeLink: HTMLAnchorElement | undefined) => {
-    if (!desktopNav || !navIndicator || !activeLink) {
+    // A link can be hidden at some widths (e.g. Portfolio on tablets), and
+    // the whole desktop nav is hidden on phones: nothing to highlight then.
+    if (!desktopNav || !navIndicator || !activeLink || activeLink.getClientRects().length === 0) {
       hideActiveIndicator();
       return;
     }

@@ -3,7 +3,7 @@ import { Icon } from 'astro-icon/components';
 import { site, navLinks } from '@data/site';
 import ThemeToggle from './ui/ThemeToggle.astro';
 
-// Desktop keeps the compact pill nav; Contact is the CTA and Education is mobile-only.
+// Pill nav shows from 720px; Portfolio and the text CTA join at lg (1024px). Contact is the CTA and Education is menu-only.
 const desktopLinks = navLinks.filter((l) => l.href !== '#contact' && l.href !== '#education');
 ---
 
@@ -26,15 +26,15 @@ const desktopLinks = navLinks.filter((l) => l.href !== '#contact' && l.href !== 
     </a>
 
     <!-- Desktop nav -->
-    <div id="desktop-nav" class="relative hidden lg:block">
+    <div id="desktop-nav" class="relative hidden min-[720px]:block">
       <span id="nav-active-indicator" aria-hidden="true"></span>
-      <ul class="relative z-10 flex items-center gap-2 text-sm uppercase tracking-wider xl:gap-3">
+      <ul class="relative z-10 flex items-center gap-0.5 text-[0.8125rem] uppercase tracking-wide lg:gap-2 lg:text-sm lg:tracking-wider xl:gap-3">
         {
           desktopLinks.map((link) => (
-            <li>
+            <li class={link.href === '#portfolio' ? 'hidden lg:block' : undefined}>
               <a
                 href={link.href}
-                class="nav-link relative block rounded-full px-3 py-2 text-text-muted transition-colors duration-300 hover:text-primary-text xl:px-4"
+                class="nav-link relative block rounded-full px-2.5 py-2 text-text-muted transition-colors duration-300 hover:text-primary-text lg:px-3 xl:px-4"
               >
                 {link.label}
               </a>
@@ -55,7 +55,7 @@ const desktopLinks = navLinks.filter((l) => l.href !== '#contact' && l.href !== 
       <!-- Small screens: the contact action stays in the bar as an icon. -->
       <a
         href="#contact"
-        class="neu-btn nav-cta-link grid h-10 w-10 place-items-center rounded-full text-primary-text lg:hidden"
+        class="neu-btn nav-cta-link grid h-10 w-10 shrink-0 place-items-center rounded-full text-primary-text lg:hidden"
         aria-label="Get in touch"
         title="Get in touch"
       >
@@ -65,7 +65,7 @@ const desktopLinks = navLinks.filter((l) => l.href !== '#contact' && l.href !== 
       <button
         id="mobile-menu-btn"
         type="button"
-        class="neu-btn grid h-10 w-10 place-items-center rounded-full text-primary-text lg:hidden"
+        class="neu-btn grid h-10 w-10 place-items-center rounded-full text-primary-text min-[720px]:hidden"
         aria-label="Open menu"
         aria-expanded="false"
         aria-controls="mobile-menu"
@@ -79,7 +79,7 @@ const desktopLinks = navLinks.filter((l) => l.href !== '#contact' && l.href !== 
   <!-- Mobile menu -->
   <div
     id="mobile-menu"
-    class="hidden border-t border-border bg-bg/95 backdrop-blur-xl lg:hidden"
+    class="hidden border-t border-border bg-bg/95 backdrop-blur-xl min-[720px]:hidden"
   >
     <ul class="container-x flex flex-col gap-2 py-4 text-center">
       {
