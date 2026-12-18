@@ -7,7 +7,6 @@ import s5 from '../assets/images/s5.jpeg';
 import baniyas from '../assets/images/Baniyas West.png';
 import saadiyat from '../assets/images/Saadiyat-Lagoons.png';
 import balGhaiylam from '../assets/images/Bal Ghaiylam.png';
-import shura from '../assets/images/shura island.png';
 import alSader from '../assets/images/projects/al-sader.png';
 import alJurf from '../assets/images/projects/al-jurf-phase-3b.png';
 import r1121Pk01 from '../assets/images/projects/r1121-1-al-khail-hessa.jpg';
@@ -217,24 +216,6 @@ export const projects: Project[] = [
       { label: 'Standards', text: 'Modelled in Civil 3D to LOD 400.' },
       { label: 'Deliverables', text: 'Detailed shop drawings for the wet utilities, plus 4D and 5D models and a construction simulation video.' },
       { label: 'Outcome', text: 'All 2D clashes resolved across the networks before issue.' },
-    ],
-  },
-  {
-    id: 4,
-    title: 'Shura Island',
-    image: shura,
-    imageCredit: imageCredits.developerRender,
-    location: 'Tabuk, Saudi Arabia',
-    companyShort: 'Al-Dafe',
-    company: 'Al-Dafe Company',
-    role: 'BIM Modeller',
-    period: '2023',
-    description:
-      'Shura Island is the centrepiece of Saudi Arabia’s Red Sea Project, planned as a luxury tourism destination with resorts and beaches.',
-    highlights: [
-      { label: 'Scope', text: 'Wet utilities for Zones 2, 4, 7 and 9, including precise excavation trenches.' },
-      { label: 'Coordination', text: 'Coordinated with the other companies on the project in BIM 360.' },
-      { label: 'Deliverables', text: 'Detailed 2D shop drawings for the wet utilities.' },
     ],
   },
 ];

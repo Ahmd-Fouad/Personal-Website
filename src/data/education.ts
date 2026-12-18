@@ -86,10 +86,4 @@ export const videoSlides: VideoSlide[] = [
     subtitle: 'Federated road corridor and utility networks',
     coverTime: 4.5,
   },
-  {
-    src: `${videoBase}Freelace.mp4`,
-    title: 'Freelance: building model from photos',
-    subtitle: 'Jeddah development, images turned into a 3D model',
-    coverTime: 2.5,
-  },
 ];
