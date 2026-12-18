@@ -7,47 +7,62 @@ export interface Experience {
   keyProjects?: string[];
 }
 
-// Content sourced from the CV (Ahmed Osman Fouad_CV.pdf).
+// Content sourced from the CV (public/cv.pdf).
 export const experience: Experience[] = [
   {
+    company: 'Parsons Corporation',
+    role: 'BIM Coordinator (Consultant)',
+    period: 'Jul 2026 - Present',
+    location: 'Dubai, UAE',
+    points: [
+      'Oversee BIM implementation across RTA infrastructure projects, monitoring contractor compliance with EIR, ISO 19650, and contractual BIM requirements.',
+      'Review contractors’ BIM Mobilization Plans and information delivery schedules, and coordinate BEP preparation and submission.',
+      'Monitor LOD 400/500 compliance, CDE workflows, and information exchange procedures.',
+      'Lead BIM coordination meetings, track implementation progress, and issue technical review comments with corrective actions.',
+    ],
+    keyProjects: [
+      'R1121-PK01: Junction Between Al Khail Road and Hessa Street (RTA)',
+      'R1121-PK02: Access to Jumeirah Village Circle from Hessa Street (RTA)',
+    ],
+  },
+  {
     company: 'Innovo Group',
-    role: 'Infrastructure BIM Coordinator',
-    period: '08/2025 - Present',
+    role: 'BIM Coordinator',
+    period: 'May 2025 - Jul 2026',
     location: 'Abu Dhabi, UAE',
     points: [
       'Led infrastructure BIM coordination for major Abu Dhabi developments, covering roads, grading, wet and dry utilities, and architectural and MEP interfaces.',
-      'Prepared BIM Execution Plans (BEP) and Master Information Delivery Plans (MIDP) in accordance with Aldar EIR v3.0 and ISO 19650 requirements.',
-      'Coordinated federated models across 5 disciplines and resolved 500+ clashes before client submission, improving model quality and reducing coordination comments.',
-      'Developed roadworks and rough grading models, including cut/fill quantity extraction and design coordination with utility networks.',
-      'Managed model review workflows in Navisworks and ACC, ensuring compliance with client digital delivery standards.',
+      'Prepared and maintained BIM Execution Plans (BEP) and Master Information Delivery Plans (MIDP) per ISO 19650 and Aldar EIR v3.0.',
+      'Coordinated federated models across five disciplines, resolving 500+ clashes before client submissions.',
+      'Built roadworks and rough-grading models, extracted cut/fill quantities, and streamlined shop-drawing creation and batch publishing with Sheet Set Manager.',
+      'Managed model review, issue tracking, and CDE workflows in Navisworks Manage and ACC.',
     ],
-    keyProjects: ['Qasr Al-Jurf (Phase 3B)', 'Al-Sader', 'Bloom'],
+    keyProjects: ['Qasr Al-Jurf (Phase 3B)', 'Al-Sader'],
   },
   {
-    company: 'SSH International Consultant',
+    company: 'SSH International',
     role: 'Infrastructure Design & BIM Engineer',
-    period: '09/2024 - 08/2025',
+    period: 'Feb 2024 - Apr 2025',
     location: 'Cairo, Egypt',
     points: [
-      'Designed wet utility networks (Sewer, Storm, Water, Irrigation) using SewerGEMS / WaterGEMS, ensuring compliance with project standards.',
-      'Developed detailed 3D utility models for wet and dry utilities and coordinated reviews in Navisworks for effective clash detection.',
-      'Delivered 300+ shop drawings across wet and dry utilities and roadworks, improving design coordination and reducing potential RFIs.',
-      'Developed 15+ advanced Dynamo scripts for utility network generation, cutting manual utility modeling time by ~35% per project.',
-      'Authored the Master Information Delivery Plan (MIDP) to standardize drawing production in line with ISO 19650.',
+      'Designed sewerage, stormwater, potable water, and irrigation networks in SewerGEMS and WaterGEMS.',
+      'Built detailed Civil 3D wet and dry utility models and ran Navisworks review cycles for clash detection and resolution.',
+      'Delivered 300+ shop drawings across wet utilities, dry utilities, and roadworks, reducing potential RFIs.',
+      'Developed 15+ Dynamo scripts for Civil 3D, cutting manual modelling time by ~35%.',
     ],
-    keyProjects: ['Montage Wadi Safar', 'S5 Development', 'Mina Al Arab Development'],
+    keyProjects: ['Montage Wadi Safar, Riyadh', 'S5 Development, Kuwait', 'Mina Al Arab, Ras Al Khaimah'],
   },
   {
     company: 'Trojan Construction Group',
     role: 'BIM Infrastructure Engineer',
-    period: '11/2022 - 09/2024',
+    period: 'Nov 2022 - Feb 2024',
     location: 'Cairo, Egypt',
     points: [
-      'Prepared detailed 2D shop drawings for wet and dry utilities, ensuring accuracy and compliance.',
-      'Modeled and delivered comprehensive wet and dry utility networks in Civil 3D, achieving LOD 450 standards.',
-      'Wrote Dynamo scripts to automate repetitive Civil 3D tasks, reducing production time by 30% and enhancing efficiency by ~25%.',
-      'Delivered a clash-free federated Navisworks model and a 4D Navisworks simulation video.',
+      'Modelled complete wet and dry utility networks in Civil 3D to LOD 400 across three Abu Dhabi master developments.',
+      'Produced coordinated 2D shop drawings, resolving model discrepancies before issue.',
+      'Automated repetitive Civil 3D tasks with custom Dynamo scripts, cutting production time by ~30%.',
+      'Delivered a clash-free federated model in Navisworks Manage and a 4D construction-sequencing simulation.',
     ],
-    keyProjects: ['Baniyas West', 'BalGhaiylam', 'Saadiyat Lagoons', 'Reem Hills'],
+    keyProjects: ['Baniyas West', 'BalGhaiylam', 'Saadiyat Lagoons'],
   },
 ];

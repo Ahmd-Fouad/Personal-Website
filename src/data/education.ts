@@ -2,21 +2,22 @@ export const education = {
   academic: {
     icon: 'fa6-solid:graduation-cap',
     title: 'Academic Education',
-    degree: 'Bachelor of Civil Engineering',
-    meta: 'University Of Zagazig | 2017 - 2022',
-    grade: 'Grade: Very Good With Honor (84%)',
+    degree: 'BSc Civil Engineering',
+    meta: 'Zagazig University, Egypt | 2017 - 2022',
+    grade: 'Grade: Very Good with Honours (84.6%)',
     description:
       'Specialized in wet utility design and sanitary infrastructure projects, including water and wastewater treatment plants.',
+    languages: ['Arabic (Native)', 'English (Advanced, C1)', 'French (Basic)'],
   },
   certifications: {
     icon: 'fa6-solid:certificate',
-    title: 'Certifications',
+    title: 'Certifications & Courses',
     items: [
-      'Autodesk Certified Professional: Civil3D',
-      'Autodesk Certified Professional: Navisworks',
-      'Autodesk Certified Professional: ACC',
-      'Dynamo for Civil3D Advanced',
-      'FrontEnd Developer from Route Academy',
+      'BIM Coordination Diploma (Niqat Global)',
+      'Advanced Dynamo for Civil 3D (Autodesk)',
+      'Advanced Civil 3D, Advanced Navisworks Manage, Revit Coordination Workshop (Niqat Global)',
+      'EF SET English Certificate, C1 Advanced',
+      'Web Development Diploma (Route Academy), supporting BIM tool development',
     ],
   },
   graduation: {

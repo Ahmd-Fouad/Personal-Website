@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "private": true,
   "packageManager": "pnpm@10.34.5",
-  "description": "Portfolio of Ahmed Osman Fouad — Infrastructure BIM Engineer. Astro + Tailwind CSS v4.",
+  "description": "Portfolio of Ahmed Osman Fouad — BIM Coordinator and Infrastructure Engineer. Astro + Tailwind CSS v4.",
   "engines": {
     "node": ">=24.4.0 <25"
   },

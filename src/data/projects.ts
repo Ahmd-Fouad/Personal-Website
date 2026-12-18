@@ -75,7 +75,7 @@ export const projects: Project[] = [
     image: montage,
     location: 'Riyadh, KSA',
     companyShort: 'SSH',
-    company: 'SSH Consultant',
+    company: 'SSH International',
     role: 'BIM Modeler',
     year: '2025',
     description:
@@ -95,7 +95,7 @@ export const projects: Project[] = [
     image: mina,
     location: 'Ras Al Khaimah, UAE',
     companyShort: 'SSH',
-    company: 'SSH Consultant',
+    company: 'SSH International',
     role: 'BIM Modeler',
     year: '2025',
     description:
@@ -113,7 +113,7 @@ export const projects: Project[] = [
     image: s5,
     location: 'Sabah Al-Ahmad, KW',
     companyShort: 'SSH',
-    company: 'SSH Consultant',
+    company: 'SSH International',
     role: 'BIM Modeler',
     year: '2025',
     description:
@@ -131,7 +131,7 @@ export const projects: Project[] = [
     image: baniyas,
     location: 'Abu Dhabi, UAE',
     companyShort: 'Trojan',
-    company: 'Trojan Company',
+    company: 'Trojan Construction Group',
     role: 'BIM Modeler',
     year: '2024',
     description:
@@ -149,7 +149,7 @@ export const projects: Project[] = [
     image: saadiyat,
     location: 'Abu Dhabi, UAE',
     companyShort: 'Trojan',
-    company: 'Trojan Company',
+    company: 'Trojan Construction Group',
     role: 'BIM Modeler',
     year: '2024',
     description:
@@ -167,7 +167,7 @@ export const projects: Project[] = [
     image: balGhaiylam,
     location: 'Abu Dhabi, UAE',
     companyShort: 'Trojan',
-    company: 'Trojan Company',
+    company: 'Trojan Construction Group',
     role: 'BIM Modeler',
     year: '2024',
     description:
